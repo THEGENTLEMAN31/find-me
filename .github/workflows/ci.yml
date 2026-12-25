@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer PyTorch CPU
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+
+      - name: Installer les dépendances
+        run: |
+          pip install opencv-python-headless numpy transformers safetensors tqdm pillow pytest
+
+      - name: Lancer les tests (sans GPU ni téléchargement de poids)
+        run: python -m pytest -q
+
+      - name: Vérifier la CLI
+        run: |
+          python -m findme.cli --version
+          python -m findme.cli bench --help > /dev/null
+          python -m findme.cli search --help > /dev/null
+          python -m findme.cli index --help > /dev/null
+          python -m findme.cli serve --help > /dev/null

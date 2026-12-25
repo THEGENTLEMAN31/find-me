@@ -319,14 +319,16 @@ class Index:
     # --- recherche -----------------------------------------------------------
     def search(self, qvec: np.ndarray, top_k: int = 20, *,
                spaces: tuple[str, ...] | list[str] | None = None,
-               fusion: str = "weighted",
+               fusion: str = "context",
                weights: dict | None = None,
                dedup: bool = True,
                dedup_gap: float = DEDUP_GAP,
                max_per_media: int | None = None,
                media_kind: str | None = None,
                kind: str | None = None,
-               label: str | None = None) -> list[dict]:
+               label: str | None = None,
+               sort: str = "relevance",
+               with_total: bool = False):
         """Recherche top-k avec fusion objet/frame optionnelle et dédoublonnage.
 
         fusion:
@@ -338,13 +340,20 @@ class Index:
           - "zscore"   : z-score par espace puis poids
         """
         if top_k <= 0:
-            return []
+            return ([], 0) if with_total else []
+        if sort not in ("relevance", "recent", "name"):
+            raise ValueError(f"tri inconnu: {sort!r}")
+        if fusion not in ("max", "weighted", "context", "rrf", "zscore"):
+            raise ValueError(f"fusion inconnue: {fusion!r}")
         q = np.asarray(qvec, dtype=np.float32).reshape(-1)
         norm = float(np.linalg.norm(q))
         if norm < 1e-12:
-            return []
+            return ([], 0) if with_total else []
         q = q / norm
         spaces = tuple(spaces) if spaces else VALID_SPACES
+        invalid = [sp for sp in spaces if sp not in VALID_SPACES]
+        if invalid:
+            raise ValueError(f"espace inconnu: {invalid[0]!r}")
         weights = dict(weights or {})
         cache = self._load_vectors()
         segs = self._load_segments()
@@ -411,8 +420,8 @@ class Index:
             if "frame" in raw:
                 for sid, s in zip(ids_by_space["frame"], raw["frame"]):
                     frame_scores[int(sid)] = float(s)
-            w_obj = w("object", 0.65)
-            w_ctx = w("context", 0.35)
+            w_obj = w("object", 0.6)
+            w_ctx = w("context", 0.4)
             w_frame = w("frame", 1.0)
             for sp in ids_by_space:
                 ids = ids_by_space[sp][masks[sp]]
@@ -442,50 +451,55 @@ class Index:
 
         order = sorted(scored.items(), key=lambda kv: (-kv[1][0], kv[0]))
         if not dedup:
-            out = []
-            for sid, (val, raws, sp) in order[:top_k]:
+            out = [self._record(segs[sid], val, raws, sp)
+                   for sid, (val, raws, sp) in order if sid in segs]
+        else:
+            kept: list[dict] = []
+            per_media: dict[int, list[tuple[float, float] | None]] = {}
+            for sid, (val, raws, sp) in order:
                 sg = segs.get(sid)
-                if sg is not None:
-                    out.append(self._record(sg, val, raws, sp))
-            return out
+                if sg is None:
+                    continue
+                mid = sg["media_id"]
+                if max_per_media is not None and len(per_media.get(mid, [])) >= max_per_media:
+                    continue
+                if sg["media_kind"] == "image":
+                    if per_media.get(mid):
+                        continue
+                    interval = None
+                else:
+                    t0 = sg["t_start"] if sg["t_start"] is not None else -1.0
+                    t1 = sg["t_end"] if sg["t_end"] is not None else t0
+                    interval = (min(t0, t1), max(t0, t1))
+                    dup = False
+                    for other in per_media.get(mid, []):
+                        if other is None:
+                            dup = True
+                            break
+                        if (interval[0] - dedup_gap <= other[1]
+                                and other[0] - dedup_gap <= interval[1]):
+                            dup = True
+                            break
+                    if dup:
+                        continue
+                kept.append(self._record(sg, val, raws, sp))
+                per_media.setdefault(mid, []).append(interval)
+            out = kept
 
-        kept: list[dict] = []
-        per_media: dict[int, list[tuple[float, float] | None]] = {}
-        for sid, (val, raws, sp) in order:
-            sg = segs.get(sid)
-            if sg is None:
-                continue
-            mid = sg["media_id"]
-            if max_per_media is not None and len(per_media.get(mid, [])) >= max_per_media:
-                continue
-            if sg["media_kind"] == "image":
-                if per_media.get(mid):
-                    continue
-                interval = None
-            else:
-                t0 = sg["t_start"] if sg["t_start"] is not None else -1.0
-                t1 = sg["t_end"] if sg["t_end"] is not None else t0
-                interval = (min(t0, t1), max(t0, t1))
-                dup = False
-                for other in per_media.get(mid, []):
-                    if other is None:
-                        dup = True
-                        break
-                    if interval[0] - dedup_gap <= other[1] and other[0] - dedup_gap <= interval[1]:
-                        dup = True
-                        break
-                if dup:
-                    continue
-            kept.append(self._record(sg, val, raws, sp))
-            per_media.setdefault(mid, []).append(interval)
-            if len(kept) >= top_k:
-                break
-        return kept
+        total = len(out)
+        if sort == "recent":
+            out.sort(key=lambda r: (-(r.get("added") or 0), -r["score"], r["seg_id"]))
+        elif sort == "name":
+            out.sort(key=lambda r: (str(r.get("media_path", "")).lower(),
+                                    -r["score"], r["seg_id"]))
+        result = out[:top_k]
+        return (result, total) if with_total else result
 
     def label_facets(self, limit: int = 30) -> list[dict]:
-        rows = self.db.execute(
-            "SELECT label, COUNT(*) FROM segments WHERE kind='object' "
-            "GROUP BY label ORDER BY COUNT(*) DESC, label").fetchall()
+        with self._lock:
+            rows = self.db.execute(
+                "SELECT label, COUNT(*) FROM segments WHERE kind='object' "
+                "GROUP BY label ORDER BY COUNT(*) DESC, label").fetchall()
         return [{"id": r[0], "count": int(r[1])} for r in rows[:limit]]
 
 
