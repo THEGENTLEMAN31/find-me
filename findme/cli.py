@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from .config import CORPUS_DIR, INDEX_DIR, SAMPLE_FPS
+from .config import CORPUS_DIR, INDEX_DIR, SAMPLE_FPS, DEFAULT_TOP, __version__
 from .index import Index, Indexer
 
 
@@ -47,8 +47,11 @@ def cmd_search(args) -> int:
     index = Index(args.index)
     embedder = Embedder(_device(args.device))
     t0 = __import__("time").time()
+    from .bench import resolve_spaces
     q = embedder.embed_text([args.query])
-    results = index.search(q, top_k=args.top)
+    results = index.search(q, top_k=args.top, fusion=args.fusion,
+                           spaces=resolve_spaces(args.spaces),
+                           dedup=not args.no_dedup)
     dt = (__import__("time").time() - t0) * 1000
     if args.json:
         print(json.dumps({"query": args.query, "ms": round(dt, 1), "results": results},
@@ -71,6 +74,39 @@ def cmd_stats(args) -> int:
     return 0
 
 
+def cmd_bench(args) -> int:
+    from .bench import (format_summary, load_queries, parse_weights, run_bench,
+                        write_report)
+    from .embed import Embedder
+
+    queries = load_queries(args.queries)
+    weights = parse_weights(args.weights)
+    index = Index(args.index)
+    embedder = Embedder(_device(args.device))
+    t0 = __import__("time").time()
+    report = run_bench(
+        index, embedder, queries, split=args.split, top_k=args.top,
+        spaces=args.spaces, fusion=args.fusion, weights=weights,
+        dedup=not args.no_dedup)
+    report["elapsed_s"] = round(__import__("time").time() - t0, 2)
+    lines = [format_summary(report)]
+    if not args.summary:
+        for q in report["queries"]:
+            lines.append(
+                f"  [{q['id']:2}] {q['query']!r:55s} "
+                f"{'OK ' if q['hit@5'] else 'MISS'} rank={q['first_hit_rank']} "
+                f"R@10={q['recall_targets@10']*100:.0f}% ap={q['ap']:.2f} "
+                f"dup={q['duplicates']*100:.0f}%")
+    print("\n".join(lines))
+    if args.out:
+        write_report(report, args.out)
+        print(f"Rapport JSON: {args.out}")
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    index.close()
+    return 0
+
+
 def cmd_serve(args) -> int:
     from .web import serve
     serve(index_dir=Path(args.index), host=args.host, port=args.port,
@@ -81,7 +117,7 @@ def cmd_serve(args) -> int:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="findme", description="Recherche visuelle locale par langage naturel.")
-    ap.add_argument("--version", action="version", version="findme 0.1.0")
+    ap.add_argument("--version", action="version", version=f"findme {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     ix = sub.add_parser("index", help="Indexer un dossier d'images et de vidéos")
@@ -95,11 +131,32 @@ def build_parser() -> argparse.ArgumentParser:
 
     se = sub.add_parser("search", help="Chercher dans l'index")
     se.add_argument("query")
-    se.add_argument("--top", type=int, default=20)
+    se.add_argument("--top", type=int, default=DEFAULT_TOP)
     se.add_argument("--index", default=str(INDEX_DIR))
     se.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
+    se.add_argument("--fusion", choices=["max", "weighted", "context", "rrf", "zscore"],
+                    default="context")
+    se.add_argument("--spaces", choices=["both", "object", "frame"], default="both")
+    se.add_argument("--no-dedup", action="store_true")
     se.add_argument("--json", action="store_true")
     se.set_defaults(func=cmd_search)
+
+    bn = sub.add_parser("bench", help="Évaluer la recherche sur benchmark/queries.json")
+    bn.add_argument("--queries", default="benchmark/queries.json")
+    bn.add_argument("--index", default=str(INDEX_DIR))
+    bn.add_argument("--split", choices=["all", "dev", "test"], default="all")
+    bn.add_argument("--top", type=int, default=10)
+    bn.add_argument("--spaces", choices=["both", "object", "frame"], default="both")
+    bn.add_argument("--fusion", choices=["max", "weighted", "context", "rrf", "zscore"],
+                    default="context")
+    bn.add_argument("--weights", default=None,
+                    help='poids de fusion, ex. "object=0.65,context=0.35,frame=1.0"')
+    bn.add_argument("--no-dedup", action="store_true")
+    bn.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
+    bn.add_argument("--out", default=None, help="écrit le rapport JSON détaillé")
+    bn.add_argument("--summary", action="store_true", help="masque le détail par requête")
+    bn.add_argument("--json", action="store_true", help="imprime aussi le JSON complet")
+    bn.set_defaults(func=cmd_bench)
 
     st = sub.add_parser("stats", help="Statistiques de l'index")
     st.add_argument("--index", default=str(INDEX_DIR))

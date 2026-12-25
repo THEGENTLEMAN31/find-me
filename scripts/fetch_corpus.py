@@ -2,14 +2,17 @@
 
     ./.venv/bin/python scripts/fetch_corpus.py
     ./.venv/bin/python scripts/fetch_corpus.py --images-only --images 300
+    ./.venv/bin/python scripts/fetch_corpus.py --videos-only --sleep 2
 
 Les fichiers sont enregistrés dans corpus/videos et corpus/images avec un
-manifeste JSON (titre, page, licence, auteur). Aucune image n'est utilisée
-hors de ce corpus de démonstration, crédité dans docs/CREDITS.md.
+manifeste JSON (titre, page, licence, auteur). Les requêtes sont espacées et
+réessayées avec backoff exponentiel (HTTP 429 Wikimedia). Aucune image n'est
+utilisée hors de ce corpus de démonstration, crédité dans docs/CREDITS.md.
 """
 import argparse
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -44,19 +47,43 @@ IMAGE_CATEGORIES = [
     "Category:Women wearing dresses",
 ]
 
+SLEEP = 1.0
+
+
+def _open(url: str, timeout: int = 60) -> bytes:
+    """GET avec retries exponentiels sur 429/5xx (API et téléchargements)."""
+    last = None
+    for attempt in range(6):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as exc:
+            last = exc
+            if exc.code not in (429, 500, 502, 503, 504):
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            wait = float(retry_after) if retry_after and retry_after.isdigit() else 2.0 * (2 ** attempt)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last = exc
+            wait = 2.0 * (2 ** attempt)
+        print(f"  [retry {attempt + 1}/6 dans {wait:.0f}s] {last}")
+        time.sleep(min(wait, 60))
+    raise last  # type: ignore[misc]
+
 
 def api(params: dict) -> dict:
     params.update(format="json")
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
-        return json.loads(r.read())
+    time.sleep(SLEEP)
+    return json.loads(_open(url, timeout=40))
 
 
 def download(url: str, dst: Path) -> bool:
     try:
         dst.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
-            dst.write_bytes(r.read())
+        data = _open(url, timeout=180)
+        dst.write_bytes(data)
         return dst.stat().st_size > 1000
     except Exception as exc:  # noqa: BLE001
         print("  [WARN]", exc)
@@ -72,6 +99,15 @@ def pick_derivative(vi: dict) -> str | None:
             if best is None or w > (best.get("width") or 0):
                 best = d
     return (best or {}).get("src")
+
+
+def _save_manifest(manifest: list) -> None:
+    """Déduplique par fichier (dernière entrée gagnante) et écrit le manifeste."""
+    by_file = {m["file"]: m for m in manifest}
+    out = [by_file[k] for k in sorted(by_file)]
+    tmp = CORPUS / "manifest.json.tmp"
+    tmp.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    tmp.replace(CORPUS / "manifest.json")
 
 
 def fetch_videos(manifest: list) -> None:
@@ -101,7 +137,7 @@ def fetch_videos(manifest: list) -> None:
                     "artist": md.get("Artist", {}).get("value", "")[:200],
                     "duration": vi.get("duration"),
                 })
-                time.sleep(0.3)
+                _save_manifest(manifest)
 
 
 def fetch_images(manifest: list, limit: int) -> None:
@@ -121,11 +157,15 @@ def fetch_images(manifest: list, limit: int) -> None:
         for i in range(0, len(titles), 20):
             if len([m for m in manifest if m["file"].startswith("images/")]) >= limit:
                 break
-            info = api({"action": "query", "titles": "|".join(titles[i:i + 20]),
-                        "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 640})
+            try:
+                info = api({"action": "query", "titles": "|".join(titles[i:i + 20]),
+                            "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 640})
+            except Exception as exc:  # noqa: BLE001
+                print("info erreur", cat, exc)
+                continue
             for p in info.get("query", {}).get("pages", {}).values():
                 title = p["title"]
-                if title in seen:
+                if title in seen or "missing" in p:
                     continue
                 ii = (p.get("imageinfo") or [{}])[0]
                 md = ii.get("extmetadata", {})
@@ -143,24 +183,30 @@ def fetch_images(manifest: list, limit: int) -> None:
                         "license": md.get("LicenseShortName", {}).get("value", "?"),
                         "artist": md.get("Artist", {}).get("value", "")[:200],
                     })
-        time.sleep(0.3)
+                    _save_manifest(manifest)
 
 
 def main() -> int:
+    global SLEEP
     ap = argparse.ArgumentParser()
     ap.add_argument("--images", type=int, default=300)
     ap.add_argument("--videos-only", action="store_true")
     ap.add_argument("--images-only", action="store_true")
+    ap.add_argument("--sleep", type=float, default=1.0,
+                    help="pause entre requêtes API (secondes)")
     args = ap.parse_args()
+    SLEEP = max(0.0, args.sleep)
     corpus = CORPUS
     corpus.mkdir(parents=True, exist_ok=True)
     mpath = corpus / "manifest.json"
     manifest = json.loads(mpath.read_text()) if mpath.exists() else []
+    # dédoublonne un manifeste historique avant de compléter
+    manifest = list({m["file"]: m for m in manifest}.values())
     if not args.images_only:
         fetch_videos(manifest)
     if not args.videos_only:
         fetch_images(manifest, args.images)
-    mpath.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
+    _save_manifest(manifest)
     n_v = sum(1 for m in manifest if m["file"].startswith("videos/"))
     n_i = sum(1 for m in manifest if m["file"].startswith("images/"))
     print(f"[OK] corpus: {n_v} vidéos, {n_i} images -> {corpus}")

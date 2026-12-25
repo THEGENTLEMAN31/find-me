@@ -6,7 +6,7 @@ from torchvision.models.detection import (
     fasterrcnn_mobilenet_v3_large_320_fpn,
 )
 
-from .config import DETECT_SCORE, CROP_MIN_SIDE
+from .config import CROP_MIN_SIDE, DETECT_MAX, DETECT_SCORE
 
 
 class Detector:
@@ -38,4 +38,5 @@ class Detector:
                 continue
             dets.append({"label": self.categories[int(label)], "score": s,
                          "box": (x0, y0, x1, y1)})
-        return dets
+        dets.sort(key=lambda d: d["score"], reverse=True)
+        return dets[:DETECT_MAX]
