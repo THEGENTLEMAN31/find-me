@@ -186,16 +186,82 @@ def fetch_images(manifest: list, limit: int) -> None:
                     _save_manifest(manifest)
 
 
+def fetch_from_manifest(manifest_file: Path) -> int:
+    """Télécharge exactement les fichiers d'un manifeste existant (démo reproductible)."""
+    global SLEEP
+    entries = json.loads(Path(manifest_file).read_text())
+    by_title = {e.get("title"): e for e in entries}
+    normalized = {str(e.get("title", "")).replace("_", " ").casefold(): e
+                  for e in entries}
+    downloaded = skipped = failed = 0
+    groups = [
+        ("video", [e for e in entries if e["file"].startswith("videos/")],
+         "videoinfo", "url|derivatives|extmetadata"),
+        ("image", [e for e in entries if e["file"].startswith("images/")],
+         "imageinfo", "url|extmetadata"),
+    ]
+    for kind, group, prop, infoprop in groups:
+        for start in range(0, len(group), 20):
+            batch = group[start:start + 20]
+            titles = "|".join(e["title"] for e in batch)
+            params = {"action": "query", "titles": titles, "prop": prop,
+                      "viprop" if kind == "video" else "iiprop": infoprop}
+            if kind == "image":
+                params["iiurlwidth"] = 640
+            try:
+                data = api(params)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[WARN] API {titles[:60]}: {exc}")
+                failed += len(batch)
+                continue
+            for p in data.get("query", {}).get("pages", {}).values():
+                if "missing" in p:
+                    continue
+                entry = by_title.get(p.get("title"))
+                if entry is None:
+                    entry = normalized.get(str(p.get("title", "")).replace("_", " ").casefold())
+                if entry is None:
+                    continue
+                dst = CORPUS / entry["file"]
+                if dst.exists() and dst.stat().st_size > 1000:
+                    skipped += 1
+                    continue
+                if kind == "video":
+                    vi = (p.get("videoinfo") or [{}])[0]
+                    src = pick_derivative(vi) or vi.get("url")
+                else:
+                    ii = (p.get("imageinfo") or [{}])[0]
+                    src = ii.get("thumburl") or ii.get("url")
+                if not src:
+                    failed += 1
+                    continue
+                print(f"{kind} {entry['file']}")
+                if download(src, dst):
+                    downloaded += 1
+                else:
+                    failed += 1
+    CORPUS.mkdir(parents=True, exist_ok=True)
+    (CORPUS / "manifest.json").write_text(
+        json.dumps(entries, indent=2, ensure_ascii=False))
+    print(f"[OK] manifeste: {downloaded} téléchargés, {skipped} déjà présents, "
+          f"{failed} échecs -> {CORPUS}")
+    return 0 if failed == 0 else 1
+
+
 def main() -> int:
     global SLEEP
     ap = argparse.ArgumentParser()
     ap.add_argument("--images", type=int, default=300)
     ap.add_argument("--videos-only", action="store_true")
     ap.add_argument("--images-only", action="store_true")
+    ap.add_argument("--manifest", default=None,
+                    help="télécharge exactement les fichiers listés dans ce manifeste JSON")
     ap.add_argument("--sleep", type=float, default=1.0,
                     help="pause entre requêtes API (secondes)")
     args = ap.parse_args()
     SLEEP = max(0.0, args.sleep)
+    if args.manifest:
+        return fetch_from_manifest(Path(args.manifest))
     corpus = CORPUS
     corpus.mkdir(parents=True, exist_ok=True)
     mpath = corpus / "manifest.json"

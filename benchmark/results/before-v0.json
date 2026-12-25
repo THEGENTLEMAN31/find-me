@@ -1,0 +1,98 @@
+{
+ "dev": {
+  "all": {
+   "queries": 20,
+   "R@1": 0.5,
+   "R@5": 0.7,
+   "R@10": 0.7,
+   "mAP@10": 0.3996924603174603,
+   "duplicates@10": 0.47000000000000003,
+   "temporal_error_median_s": 0.0,
+   "temporal_errors_n": 6,
+   "latency_embed_ms_median": 10.292032005963847,
+   "latency_search_ms_median": 0.4728639905806631,
+   "latency_search_ms_p95": 2.182682561397087,
+   "latency_total_ms_median": 11.096690985141322,
+   "latency_total_ms_p95": 23.91280301526438
+  },
+  "common": {
+   "queries": 14,
+   "R@1": 0.7142857142857143,
+   "R@5": 1.0,
+   "R@10": 1.0,
+   "mAP@10": 0.5709892290249433,
+   "duplicates@10": 0.5285714285714286,
+   "temporal_error_median_s": 0.0,
+   "temporal_errors_n": 6,
+   "latency_embed_ms_median": 10.156219490454532,
+   "latency_search_ms_median": 0.44234997767489403,
+   "latency_search_ms_p95": 1.0284810516168363,
+   "latency_total_ms_median": 10.643298490322195,
+   "latency_total_ms_p95": 11.506449601438362
+  },
+  "common_ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "test": {
+  "all": {
+   "queries": 20,
+   "R@1": 0.65,
+   "R@5": 0.7,
+   "R@10": 0.7,
+   "mAP@10": 0.5563095238095238,
+   "duplicates@10": 0.45499999999999996,
+   "temporal_error_median_s": 0.0,
+   "temporal_errors_n": 6,
+   "latency_embed_ms_median": 10.196275005000643,
+   "latency_search_ms_median": 0.4381574835861102,
+   "latency_search_ms_p95": 0.79742050729692,
+   "latency_total_ms_median": 10.76893050048966,
+   "latency_total_ms_p95": 11.061090460862033
+  },
+  "common": {
+   "queries": 14,
+   "R@1": 0.8571428571428571,
+   "R@5": 0.9285714285714286,
+   "R@10": 0.9285714285714286,
+   "mAP@10": 0.7590136054421769,
+   "duplicates@10": 0.5,
+   "temporal_error_median_s": 0.0,
+   "temporal_errors_n": 5,
+   "latency_embed_ms_median": 10.39841549936682,
+   "latency_search_ms_median": 0.42806500277947634,
+   "latency_search_ms_p95": 1.5634710944141261,
+   "latency_total_ms_median": 10.973214491968974,
+   "latency_total_ms_p95": 11.664496245793998
+  },
+  "common_ids": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   36
+  ]
+ }
+}

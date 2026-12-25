@@ -1,0 +1,271 @@
+{
+ "description": "Baseline CLIP ViT-B/32 (openai/clip-vit-base-patch32) ré-encodée sur les mêmes segments/crops que l'index Find-me. Requêtes FR brutes et traductions EN ; protocole D-004 (20 dev / 20 test).",
+ "model": "openai/clip-vit-base-patch32",
+ "device": "cuda",
+ "configs": {
+  "frame-only": {
+   "dev": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.65,
+     "R@5": 0.9,
+     "R@10": 0.95,
+     "mAP@10": 0.6280901675485009,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 11,
+     "latency_embed_ms_median": 8.848430501529947,
+     "latency_search_ms_median": 3.680642490508035,
+     "latency_search_ms_p95": 6.43653398874452,
+     "latency_total_ms_median": 12.527451981441118,
+     "latency_total_ms_p95": 21.564407585538106
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.75,
+     "R@5": 0.95,
+     "R@10": 0.95,
+     "mAP@10": 0.7538765432098765,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 11,
+     "latency_embed_ms_median": 8.930496507673524,
+     "latency_search_ms_median": 3.615147012169473,
+     "latency_search_ms_p95": 3.8264972172328275,
+     "latency_total_ms_median": 12.582158509758301,
+     "latency_total_ms_p95": 13.1983417813899
+    }
+   },
+   "test": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.65,
+     "R@5": 0.7,
+     "R@10": 0.8,
+     "mAP@10": 0.5739285714285713,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 10,
+     "latency_embed_ms_median": 8.689640497323126,
+     "latency_search_ms_median": 3.6185700009809807,
+     "latency_search_ms_p95": 4.212339520745445,
+     "latency_total_ms_median": 12.434752483386546,
+     "latency_total_ms_p95": 13.291486160596833
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.75,
+     "R@5": 0.8,
+     "R@10": 0.9,
+     "mAP@10": 0.6517559523809524,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 13,
+     "latency_embed_ms_median": 8.762661498622037,
+     "latency_search_ms_median": 3.5682140151038766,
+     "latency_search_ms_p95": 3.7141365610295907,
+     "latency_total_ms_median": 12.372073499136604,
+     "latency_total_ms_p95": 12.751013714296278
+    }
+   }
+  },
+  "object-only": {
+   "dev": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.4,
+     "R@5": 0.55,
+     "R@10": 0.6,
+     "mAP@10": 0.3156104497354497,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 5,
+     "latency_embed_ms_median": 10.756708012195304,
+     "latency_search_ms_median": 7.514910990721546,
+     "latency_search_ms_p95": 8.785555194481278,
+     "latency_total_ms_median": 18.265737482579425,
+     "latency_total_ms_p95": 20.07347171456786
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.4,
+     "R@5": 0.65,
+     "R@10": 0.75,
+     "mAP@10": 0.39108002645502643,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 7,
+     "latency_embed_ms_median": 11.73937800922431,
+     "latency_search_ms_median": 7.9995470005087554,
+     "latency_search_ms_p95": 9.107216105621774,
+     "latency_total_ms_median": 19.997116003651172,
+     "latency_total_ms_p95": 21.013194712577388
+    }
+   },
+   "test": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.6,
+     "R@5": 0.65,
+     "R@10": 0.7,
+     "mAP@10": 0.4630059523809524,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 9,
+     "latency_embed_ms_median": 12.112162497942336,
+     "latency_search_ms_median": 7.916263013612479,
+     "latency_search_ms_p95": 9.048568388971036,
+     "latency_total_ms_median": 20.171499010757543,
+     "latency_total_ms_p95": 21.41854060901096
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.65,
+     "R@5": 0.7,
+     "R@10": 0.8,
+     "mAP@10": 0.5670337301587302,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 11,
+     "latency_embed_ms_median": 11.292480994598009,
+     "latency_search_ms_median": 7.393016494461335,
+     "latency_search_ms_p95": 8.228768304979894,
+     "latency_total_ms_median": 19.066897002630867,
+     "latency_total_ms_p95": 20.773078429920133
+    }
+   }
+  },
+  "both-max": {
+   "dev": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.65,
+     "R@5": 0.9,
+     "R@10": 0.95,
+     "mAP@10": 0.648348544973545,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 11,
+     "latency_embed_ms_median": 11.141240494907834,
+     "latency_search_ms_median": 12.933135498315096,
+     "latency_search_ms_p95": 23.561204038560497,
+     "latency_total_ms_median": 24.526452994905412,
+     "latency_total_ms_p95": 34.507962864881954
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.8,
+     "R@5": 0.95,
+     "R@10": 1.0,
+     "mAP@10": 0.7770780423280423,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 12,
+     "latency_embed_ms_median": 11.351566485245712,
+     "latency_search_ms_median": 12.800184500520118,
+     "latency_search_ms_p95": 14.941881052800454,
+     "latency_total_ms_median": 25.534148007864133,
+     "latency_total_ms_p95": 26.238148802076466
+    }
+   },
+   "test": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.7,
+     "R@5": 0.75,
+     "R@10": 0.9,
+     "mAP@10": 0.6042857142857143,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 12,
+     "latency_embed_ms_median": 11.35397249890957,
+     "latency_search_ms_median": 13.410024999757297,
+     "latency_search_ms_p95": 17.17520000820515,
+     "latency_total_ms_median": 26.146780481212772,
+     "latency_total_ms_p95": 33.71344067709288
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.75,
+     "R@5": 0.85,
+     "R@10": 0.95,
+     "mAP@10": 0.6593253968253968,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 14,
+     "latency_embed_ms_median": 11.214529004064389,
+     "latency_search_ms_median": 13.071006993413903,
+     "latency_search_ms_p95": 14.987580206070561,
+     "latency_total_ms_median": 24.553105016821064,
+     "latency_total_ms_p95": 26.370642066467553
+    }
+   }
+  },
+  "context-0.6-0.4": {
+   "dev": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.65,
+     "R@5": 0.9,
+     "R@10": 0.95,
+     "mAP@10": 0.6579700176366843,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 11,
+     "latency_embed_ms_median": 11.287104498478584,
+     "latency_search_ms_median": 14.473243485554121,
+     "latency_search_ms_p95": 16.531267714162823,
+     "latency_total_ms_median": 26.12686851352919,
+     "latency_total_ms_p95": 27.48640169738792
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.75,
+     "R@5": 0.95,
+     "R@10": 0.95,
+     "mAP@10": 0.7780681216931217,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 11,
+     "latency_embed_ms_median": 11.414118504035287,
+     "latency_search_ms_median": 14.362226502271369,
+     "latency_search_ms_p95": 17.200924933422364,
+     "latency_total_ms_median": 25.81757798907347,
+     "latency_total_ms_p95": 28.51779115735554
+    }
+   },
+   "test": {
+    "fr": {
+     "queries": 20,
+     "R@1": 0.65,
+     "R@5": 0.7,
+     "R@10": 0.8,
+     "mAP@10": 0.5739285714285713,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 10,
+     "latency_embed_ms_median": 11.410856997827068,
+     "latency_search_ms_median": 15.23606400587596,
+     "latency_search_ms_p95": 18.10766504786443,
+     "latency_total_ms_median": 27.440303994808346,
+     "latency_total_ms_p95": 29.104563311557285
+    },
+    "en": {
+     "queries": 20,
+     "R@1": 0.8,
+     "R@5": 0.85,
+     "R@10": 0.95,
+     "mAP@10": 0.7029464285714286,
+     "duplicates@10": 0.0,
+     "temporal_error_median_s": 0.0,
+     "temporal_errors_n": 14,
+     "latency_embed_ms_median": 11.273215495748445,
+     "latency_search_ms_median": 15.628651497536339,
+     "latency_search_ms_p95": 17.63669575448148,
+     "latency_total_ms_median": 27.676344485371374,
+     "latency_total_ms_p95": 29.729342300561257
+    }
+   }
+  }
+ }
+}

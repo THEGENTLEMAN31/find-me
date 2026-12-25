@@ -1,0 +1,303 @@
+{
+ "description": "Baselines SigLIP 2 (google/siglip2-base-patch16-256) sur le corpus Find-me (index final, décodage ffmpeg), 20 requêtes dev / 20 test. Cibles images exhaustives, vidéos ±2 s.",
+ "configs": {
+  "object-only": {
+   "config": {
+    "spaces": "object",
+    "fusion": "max"
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.4,
+    "R@5": 0.8,
+    "R@10": 0.8,
+    "mAP@10": 0.48721924603174604,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 8,
+    "latency_embed_ms_median": 10.529679988394491,
+    "latency_search_ms_median": 8.136823496897705,
+    "latency_search_ms_p95": 20.995114695688276,
+    "latency_total_ms_median": 18.889146493165754,
+    "latency_total_ms_p95": 46.01460359990615
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.55,
+    "R@5": 0.85,
+    "R@10": 0.85,
+    "mAP@10": 0.5629464285714285,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 11,
+    "latency_embed_ms_median": 10.304666007868946,
+    "latency_search_ms_median": 7.809725502738729,
+    "latency_search_ms_p95": 9.255903886514718,
+    "latency_total_ms_median": 18.337096000323072,
+    "latency_total_ms_p95": 19.74354833510006
+   }
+  },
+  "frame-only": {
+   "config": {
+    "spaces": "frame",
+    "fusion": "max"
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.85,
+    "R@5": 0.95,
+    "R@10": 1.0,
+    "mAP@10": 0.7496339285714286,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 10.335891507565975,
+    "latency_search_ms_median": 5.925374498474412,
+    "latency_search_ms_p95": 7.686727790860459,
+    "latency_total_ms_median": 16.351846992620267,
+    "latency_total_ms_p95": 17.767455551074818
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.8,
+    "R@5": 0.9,
+    "R@10": 0.9,
+    "mAP@10": 0.7010912698412699,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 13,
+    "latency_embed_ms_median": 10.486258499440737,
+    "latency_search_ms_median": 5.856363000930287,
+    "latency_search_ms_p95": 6.739223966724239,
+    "latency_total_ms_median": 16.490328504005447,
+    "latency_total_ms_p95": 17.54678260331275
+   }
+  },
+  "both-max-nodedup": {
+   "config": {
+    "spaces": "both",
+    "fusion": "max",
+    "dedup": false
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.65,
+    "R@5": 0.95,
+    "R@10": 0.95,
+    "mAP@10": 0.6400154320987654,
+    "duplicates@10": 0.48,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 11,
+    "latency_embed_ms_median": 10.616733503411524,
+    "latency_search_ms_median": 11.833818003651686,
+    "latency_search_ms_p95": 12.951166108541656,
+    "latency_total_ms_median": 22.333531000185758,
+    "latency_total_ms_p95": 23.793470204691406
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.7,
+    "R@5": 0.95,
+    "R@10": 0.95,
+    "mAP@10": 0.6400595238095238,
+    "duplicates@10": 0.42000000000000004,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 10.568041994702071,
+    "latency_search_ms_median": 11.78729798994027,
+    "latency_search_ms_p95": 13.964364244020544,
+    "latency_total_ms_median": 22.49418498831801,
+    "latency_total_ms_p95": 24.240587306849193
+   }
+  },
+  "both-max": {
+   "config": {
+    "spaces": "both",
+    "fusion": "max"
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.65,
+    "R@5": 0.95,
+    "R@10": 1.0,
+    "mAP@10": 0.7186111111111111,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 10.560228998656385,
+    "latency_search_ms_median": 13.605552012450062,
+    "latency_search_ms_p95": 14.328131498768926,
+    "latency_total_ms_median": 24.276992000523023,
+    "latency_total_ms_p95": 25.33039077097783
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.7,
+    "R@5": 0.95,
+    "R@10": 0.95,
+    "mAP@10": 0.6641836734693878,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 14,
+    "latency_embed_ms_median": 10.83265501074493,
+    "latency_search_ms_median": 13.531905016861856,
+    "latency_search_ms_p95": 17.88212113606278,
+    "latency_total_ms_median": 24.51712951005902,
+    "latency_total_ms_p95": 32.38341804681113
+   }
+  },
+  "weighted-0.6-0.4": {
+   "config": {
+    "spaces": "both",
+    "fusion": "weighted",
+    "weights": {
+     "object": 0.6,
+     "frame": 0.4
+    }
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.45,
+    "R@5": 0.9,
+    "R@10": 0.9,
+    "mAP@10": 0.577219246031746,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 10,
+    "latency_embed_ms_median": 10.707162495236844,
+    "latency_search_ms_median": 13.262607491924427,
+    "latency_search_ms_p95": 14.885047639836557,
+    "latency_total_ms_median": 24.107438992359675,
+    "latency_total_ms_p95": 25.66347734828014
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.55,
+    "R@5": 0.9,
+    "R@10": 0.9,
+    "mAP@10": 0.5879464285714285,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 11,
+    "latency_embed_ms_median": 10.725117012043484,
+    "latency_search_ms_median": 13.580158003605902,
+    "latency_search_ms_p95": 15.65675263118465,
+    "latency_total_ms_median": 24.32914901874028,
+    "latency_total_ms_p95": 26.88996137148934
+   }
+  },
+  "context-0.6-0.4": {
+   "config": {
+    "spaces": "both",
+    "fusion": "context",
+    "weights": {
+     "object": 0.6,
+     "context": 0.4,
+     "frame": 1.0
+    }
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.9,
+    "R@5": 0.95,
+    "R@10": 1.0,
+    "mAP@10": 0.8253859126984127,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 11.018575503840111,
+    "latency_search_ms_median": 15.285359986592084,
+    "latency_search_ms_p95": 15.893727299408056,
+    "latency_total_ms_median": 26.182265501120128,
+    "latency_total_ms_p95": 26.93059418379562
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.8,
+    "R@5": 0.95,
+    "R@10": 0.95,
+    "mAP@10": 0.7069246031746032,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 13,
+    "latency_embed_ms_median": 10.716652497649193,
+    "latency_search_ms_median": 15.23730500775855,
+    "latency_search_ms_p95": 16.630667755089235,
+    "latency_total_ms_median": 25.880548491841182,
+    "latency_total_ms_p95": 28.399413601437118
+   }
+  },
+  "rrf": {
+   "config": {
+    "spaces": "both",
+    "fusion": "rrf"
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.6,
+    "R@5": 0.95,
+    "R@10": 0.95,
+    "mAP@10": 0.6483531746031745,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 11,
+    "latency_embed_ms_median": 10.38221750059165,
+    "latency_search_ms_median": 16.999022496747784,
+    "latency_search_ms_p95": 17.854597508267037,
+    "latency_total_ms_median": 27.492871522554196,
+    "latency_total_ms_p95": 28.582924054353498
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.7,
+    "R@5": 0.95,
+    "R@10": 0.95,
+    "mAP@10": 0.6517517006802721,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 13,
+    "latency_embed_ms_median": 10.323518494260497,
+    "latency_search_ms_median": 16.89413249550853,
+    "latency_search_ms_p95": 19.971902103861794,
+    "latency_total_ms_median": 27.971054980298504,
+    "latency_total_ms_p95": 29.960942508478183
+   }
+  },
+  "zscore": {
+   "config": {
+    "spaces": "both",
+    "fusion": "zscore"
+   },
+   "dev": {
+    "queries": 20,
+    "R@1": 0.6,
+    "R@5": 0.95,
+    "R@10": 1.0,
+    "mAP@10": 0.6905753968253968,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 10.217748495051637,
+    "latency_search_ms_median": 13.762208007392474,
+    "latency_search_ms_p95": 16.877111802750736,
+    "latency_total_ms_median": 23.982801503734663,
+    "latency_total_ms_p95": 27.530942569137558
+   },
+   "test": {
+    "queries": 20,
+    "R@1": 0.65,
+    "R@5": 0.9,
+    "R@10": 0.95,
+    "mAP@10": 0.646077097505669,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 10.233536508167163,
+    "latency_search_ms_median": 13.61605548299849,
+    "latency_search_ms_p95": 15.274845967360307,
+    "latency_total_ms_median": 23.87701849511359,
+    "latency_total_ms_p95": 25.387498261989094
+   }
+  }
+ }
+}
