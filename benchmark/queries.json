@@ -1,0 +1,854 @@
+{
+ "queries": [
+  {
+   "split": "dev",
+   "query": "un chien",
+   "targets": [
+    {
+     "media": "images/Aspin dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/555chris9275 dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A happy dog sits in a field of tall grass_ looking.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Alert brown Indian pariah dog close portrait in pa.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A Dog looking up.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A girl and a dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A dog with dark-circles.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A black dog with expressive eyes sits quietly_ loo.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A happy dog in Namsai_ Arunachal Pradesh.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A dog with a thick coat peers.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A local Lombok dog is in the meadow.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A brown dog is comfortably lying.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Alagu dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A cheerful brown dog with a wagging tongue.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A dog in SM MoA.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A little girl with a dog next to it with sunset in.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 1
+  },
+  {
+   "split": "dev",
+   "query": "une foule de personnes",
+   "targets": [
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 13.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 18.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 7.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 16.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 4.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 5.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 8.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 12.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 14.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 2.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 17.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 6.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 10.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 3.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 15.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 11.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 2
+  },
+  {
+   "split": "dev",
+   "query": "une robe",
+   "targets": [
+    {
+     "media": "images/Lenny Kuhr 1969 Eurovision dress.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Afternoon dress MET 49.46.17a-b threequarter front.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/1970s Laura Ashley dresses 03.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Bindalli dress_ late 19th century_ belonged to Pol.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A two dresses in dresses shop at western market.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Bindalli dress_ late 19th century_ silk_ metal tre.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Afternoon dress MET 43.220.5a-b front CP1.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/1970s silk taffeta YSL dress.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Afternoon dress MET 83.46a-b front CP4.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/African wax dress.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 3
+  },
+  {
+   "split": "dev",
+   "query": "une robe rouge",
+   "targets": [
+    {
+     "media": "images/Black high-heeled shoes under a red floor-length d.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Blusaroja.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 4
+  },
+  {
+   "split": "dev",
+   "query": "des chaussures à talons",
+   "targets": [
+    {
+     "media": "images/Black high-heeled shoes under a red floor-length d.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 5
+  },
+  {
+   "split": "dev",
+   "query": "une rue",
+   "targets": [
+    {
+     "media": "images/Rua Vitor Cordon_ Belas. 02-20 _03_.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Rua de Nossa Senhora Auxiliadora_ Conceição da Abó.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Rua Visconde de Cairú - Rua Abilio Paulo Criciuma.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Rua Vitor Cordon_ Belas. 02-20 _02_.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/_Street scene with advertising hoardings_ but wher.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 6
+  },
+  {
+   "split": "dev",
+   "query": "un portrait de femme",
+   "targets": [
+    {
+     "media": "images/_Portrait of woman_ _LOC_.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Mary of Teck _1923_.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Mary of Teck crop.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/016798 - Letizia - Flickr - M.Peinado.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 7
+  },
+  {
+   "split": "dev",
+   "query": "une rue enneigée",
+   "targets": [
+    {
+     "media": "images/2012 _Seegfrörni_ - Pfäffikersee - Strandbad Ausli.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2012 _Seegfrörni_ - Pfäffikersee 2012-02-12 14-06-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2012 _Seegfrörni_ - Pfäffikersee - Pfäffikon 2012-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2012 _Seegfrörni_ - Zürichsee - Rapperswil Hafen 2.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 8
+  },
+  {
+   "split": "dev",
+   "query": "un cône de signalisation orange",
+   "targets": [
+    {
+     "media": "videos/18. ADAC Stormarn Classic_ Luetjensee _P1045374_.webm",
+     "t0": 0,
+     "t1": 7
+    }
+   ],
+   "id": 9
+  },
+  {
+   "split": "dev",
+   "query": "une voiture noire qui roule",
+   "targets": [
+    {
+     "media": "videos/18. ADAC Stormarn Classic_ Luetjensee _P1045374_.webm",
+     "t0": 4,
+     "t1": 7
+    }
+   ],
+   "id": 10
+  },
+  {
+   "split": "dev",
+   "query": "un homme avec un parapluie dans la neige",
+   "targets": [
+    {
+     "media": "videos/2013-01-20 neige_ Paris 06.webm",
+     "t0": 11,
+     "t1": 23
+    }
+   ],
+   "id": 11
+  },
+  {
+   "split": "dev",
+   "query": "une voiture de sport décapotable turquoise",
+   "targets": [
+    {
+     "media": "videos/2025-02-05 Retromobile Abarth 208 Boano 005.webm",
+     "t0": 0,
+     "t1": 6
+    }
+   ],
+   "id": 12
+  },
+  {
+   "split": "dev",
+   "query": "un train rouge",
+   "targets": [
+    {
+     "media": "videos/20260720 183051 Xuetian Road Level Crossing.webm",
+     "t0": 18,
+     "t1": 36
+    }
+   ],
+   "id": 13
+  },
+  {
+   "split": "dev",
+   "query": "une rue piétonne avec beaucoup de monde",
+   "targets": [
+    {
+     "media": "videos/Calle Preciados Madrid.webm",
+     "t0": 0,
+     "t1": 44
+    }
+   ],
+   "id": 14
+  },
+  {
+   "split": "dev",
+   "query": "un couloir de centre commercial",
+   "targets": [
+    {
+     "media": "videos/Pasejo en Hong Kong Island _2014_.webm",
+     "t0": 0,
+     "t1": 11
+    }
+   ],
+   "id": 15
+  },
+  {
+   "split": "test",
+   "query": "un chien dans l'herbe",
+   "targets": [
+    {
+     "media": "images/A happy dog sits in a field of tall grass_ looking.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 16
+  },
+  {
+   "split": "test",
+   "query": "une foule en Inde",
+   "targets": [
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 13.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 18.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 7.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 16.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 4.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 5.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 8.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 12.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 14.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 2.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 17.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 6.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 10.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 3.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 15.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2019 Feb 04 - Kumbh Mela - Mauni Amavasya Crowd 11.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 17
+  },
+  {
+   "split": "test",
+   "query": "une rue étroite",
+   "targets": [
+    {
+     "media": "images/Rua Vitor Cordon_ Belas. 02-20 _03_.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Rua de Nossa Senhora Auxiliadora_ Conceição da Abó.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Rua Visconde de Cairú - Rua Abilio Paulo Criciuma.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 18
+  },
+  {
+   "split": "test",
+   "query": "un portrait ancien en noir et blanc",
+   "targets": [
+    {
+     "media": "images/_Portrait of woman_ _LOC_.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/_Portrait of Bob Cooper_ 1947 or 1948_ _LOC_ _5020.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/_Portrait of June Christy_ 1947 or 1948_ _LOC_ _51.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 19
+  },
+  {
+   "split": "test",
+   "query": "un lac gelé",
+   "targets": [
+    {
+     "media": "images/2012 _Seegfrörni_ - Pfäffikersee - Strandbad Ausli.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2012 _Seegfrörni_ - Pfäffikersee 2012-02-12 14-06-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2012 _Seegfrörni_ - Pfäffikersee - Pfäffikon 2012-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/2012 _Seegfrörni_ - Zürichsee - Rapperswil Hafen 2.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 20
+  },
+  {
+   "split": "test",
+   "query": "une voiture de course sur une route forestière",
+   "targets": [
+    {
+     "media": "videos/2019-10-04 Veritas RS on Classic-car.webm",
+     "t0": 4,
+     "t1": 9
+    }
+   ],
+   "id": 21
+  },
+  {
+   "split": "test",
+   "query": "une voiture ancienne",
+   "targets": [
+    {
+     "media": "videos/2025-02-05 Retromobile Abarth 208 Boano 005.webm",
+     "t0": 0,
+     "t1": 9
+    },
+    {
+     "media": "videos/2019-10-04 Veritas RS on Classic-car.webm",
+     "t0": 4,
+     "t1": 9
+    }
+   ],
+   "id": 22
+  },
+  {
+   "split": "test",
+   "query": "un passage à niveau",
+   "targets": [
+    {
+     "media": "videos/20260720 183051 Xuetian Road Level Crossing.webm",
+     "t0": 0,
+     "t1": 46
+    }
+   ],
+   "id": 23
+  },
+  {
+   "split": "test",
+   "query": "des personnes qui marchent dans la rue",
+   "targets": [
+    {
+     "media": "videos/Calle Preciados Madrid.webm",
+     "t0": 0,
+     "t1": 44
+    },
+    {
+     "media": "videos/Pasejo en Hong Kong Island _2014_.webm",
+     "t0": 0,
+     "t1": 11
+    }
+   ],
+   "id": 24
+  },
+  {
+   "split": "test",
+   "query": "une femme qui marche dans un couloir",
+   "targets": [
+    {
+     "media": "videos/Pasejo en Hong Kong Island _2014_.webm",
+     "t0": 0,
+     "t1": 11
+    }
+   ],
+   "id": 25
+  },
+  {
+   "split": "test",
+   "query": "la neige qui tombe",
+   "targets": [
+    {
+     "media": "videos/2013-01-20 neige_ Paris 06.webm",
+     "t0": 0,
+     "t1": 37
+    }
+   ],
+   "id": 26
+  },
+  {
+   "split": "test",
+   "query": "l'intérieur d'une voiture ancienne",
+   "targets": [
+    {
+     "media": "videos/2025-02-05 Retromobile Abarth 208 Boano 005.webm",
+     "t0": 6,
+     "t1": 9.4
+    }
+   ],
+   "id": 27
+  },
+  {
+   "split": "test",
+   "query": "un panneau de signalisation",
+   "targets": [
+    {
+     "media": "videos/20260720 183051 Xuetian Road Level Crossing.webm",
+     "t0": 0,
+     "t1": 46
+    }
+   ],
+   "id": 28
+  },
+  {
+   "split": "test",
+   "query": "une robe de soirée",
+   "targets": [
+    {
+     "media": "images/Lenny Kuhr 1969 Eurovision dress.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Afternoon dress MET 49.46.17a-b threequarter front.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/1970s Laura Ashley dresses 03.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Bindalli dress_ late 19th century_ belonged to Pol.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A two dresses in dresses shop at western market.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Bindalli dress_ late 19th century_ silk_ metal tre.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Afternoon dress MET 43.220.5a-b front CP1.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/1970s silk taffeta YSL dress.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Afternoon dress MET 83.46a-b front CP4.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/African wax dress.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 29
+  },
+  {
+   "split": "test",
+   "query": "un chien",
+   "targets": [
+    {
+     "media": "images/Aspin dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/555chris9275 dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A happy dog sits in a field of tall grass_ looking.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Alert brown Indian pariah dog close portrait in pa.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A Dog looking up.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A girl and a dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A dog with dark-circles.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A black dog with expressive eyes sits quietly_ loo.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A happy dog in Namsai_ Arunachal Pradesh.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A dog with a thick coat peers.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A local Lombok dog is in the meadow.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A brown dog is comfortably lying.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/Alagu dog.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A cheerful brown dog with a wagging tongue.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A dog in SM MoA.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/A little girl with a dog next to it with sunset in.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "id": 30
+  }
+ ]
+}
