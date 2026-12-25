@@ -198,3 +198,51 @@ de requêtes réseau externes.
 WCAG 2.2 (contrastes, focus visible, reduced motion, cibles tactiles) ;
 recommandations UI de recherche (états vides, skeletons, filtres facettés,
 déduplication visuelle des résultats).
+
+---
+
+## D-006 — Décodage vidéo rapide (ffmpeg + CUDA) pour tenir la cible d'indexation
+
+**Contexte.** L'index v2 final décodait toutes les frames avec
+`cv2.VideoCapture.read()` et redimensionnait chaque frame en Python pour détecter les
+changements de plan. Mesure initiale : **241,6 s** pour 158 images + 14 vidéos
+(712,6 s de vidéo), soit ≈ 20 min par heure de vidéo, très au-dessus de la cible SPEC
+« 1 h indexée en ≤ 5 min ». Le profil montrait que le décodage OpenCV représentait
+~75 % du temps sur la vidéo longue (Pyrkon, 205 s à 60 i/s, 608×1080).
+
+**Options.**
+
+1. Conserver OpenCV tel quel : sémantique exacte, mais cible de performance non tenue.
+2. Décoder avec ffmpeg en MJPEG/raw et laisser le `select` ffmpeg choisir les frames
+   (`eq(mod(n,step),0)` + score `scene`) ; n'envoyer que les frames échantillonnées.
+3. Décoder toutes les frames ffmpeg vers Python pour reproduire au pixel près la
+   détection de cut OpenCV : coût de transfert élevé (plusieurs Go par heure de vidéo).
+4. Décoder sans CUDA : gain partiel (~2×), toujours au-dessus de la cible.
+
+**Choix.** Option 2, avec repli automatique sur OpenCV si ffmpeg est absent ou échoue
+(`FINDME_FFMPEG=0` force le repli). Expression `select` :
+`eq(mod(n,step),0) + gt(scene,0.3)*gte(t-prev_selected_t,0.35)`, sortie
+`image2pipe` MJPEG (`-q:v 2`) lue en streaming, timestamps via `showinfo` (`pts_time`).
+Les frames périodiques restent `n % step == 0` ; les cuts sont détectés par ffmpeg
+(seuil `scene=0.3`, écart minimal 0,35 s) et clôturent les pistes comme avant. Le
+décodage matériel `-hwaccel cuda` est testé une fois par processus et utilisé s'il
+fonctionne ; sinon ffmpeg CPU, puis OpenCV.
+
+**Justification.** ffmpeg ne transmet que les ~1–2 frames/s utiles au lieu de décoder et
+redimensionner toutes les frames en Python ; le MJPEG compacte le pipe (30 Mo au lieu de
+405 Mo pour Pyrkon) et la détection de cut `scene` reste du même ordre (2 429 segments
+contre 2 429, un écart d'une frame sur deux vidéos longues). Aucune dépendance Python
+supplémentaire : ffmpeg est déjà requis par la SPEC pour l'échantillonnage vidéo.
+
+**Mesure.** Index complet reconstruit en **56,3 s** (contre 241,6 s), soit **4,7 min/h**
+de vidéo, pic VRAM 0,94 Go (inchangé). Métriques finales (test) : R@1 80 %, R@5 95 %,
+mAP@10 0,707, doublons 0 % (avant optimisation : 85 % / 95 % / 0,712 / 0 %). Les deux
+passages sont reportés dans `TECHNICAL.md` §4.3 ; le test a été réévalué après ce
+changement de code, sans modification des requêtes, poids ou seuils. Le gain est
+conditionné à la présence de ffmpeg et d'un GPU CUDA : le repli OpenCV reste
+fonctionnel mais lent (~20 min/h).
+
+**Sources.** Documentation officielle des filtres ffmpeg (`select`, `showinfo`,
+score `scene`) : https://ffmpeg.org/ffmpeg-filters.html ; accélération matérielle
+ffmpeg : https://trac.ffmpeg.org/wiki/HWAccelIntro ; mesures locales
+`index/stats`, profils cProfile et rapports `benchmark/results/`.

@@ -1,7 +1,12 @@
 """Index local : ingération des médias, embeddings, recherche et fusion."""
 import hashlib
 import json
+import os
+import queue
+import re
+import shutil
 import sqlite3
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -11,9 +16,9 @@ import numpy as np
 
 from .config import (
     CROP_MAX_SIDE, CROP_JPEG_QUALITY, CROP_MIN_SIDE, DEDUP_GAP,
-    EMBED_DIM, FRAME_JPEG_QUALITY, FRAME_MAX_SIDE, INDEX_SCHEMA_VERSION,
-    MAX_TRACK_SECONDS, MIN_SINGLE_SCORE, MIN_TRACK_HITS, SAMPLE_FPS,
-    SCENE_CUT_MIN_GAP, SCENE_CUT_THRESHOLD, SCENE_CUTS, TRACK_MAX_GAP,
+    EMBED_DIM, FFMPEG_SCENE_THRESHOLD, FRAME_JPEG_QUALITY, FRAME_MAX_SIDE,
+    INDEX_SCHEMA_VERSION, MAX_TRACK_SECONDS, MIN_SINGLE_SCORE, MIN_TRACK_HITS,
+    SAMPLE_FPS, SCENE_CUT_MIN_GAP, SCENE_CUT_THRESHOLD, SCENE_CUTS, TRACK_MAX_GAP,
 )
 from .detect import Detector
 from .embed import Embedder
@@ -67,6 +72,110 @@ def _crop_with_pad(img: np.ndarray, box, pad: float = 0.08) -> np.ndarray:
     cx0, cy0 = int(max(0, x0 - px)), int(max(0, y0 - py))
     cx1, cy1 = int(min(w, x1 + px)), int(min(h, y1 + py))
     return img[cy0:cy1, cx0:cx1].copy()
+
+
+# --- décodage vidéo rapide (ffmpeg + CUDA si disponible) ---------------------
+FFMPEG = shutil.which("ffmpeg")
+_FFMPEG_CUDA_OK: bool | None = None
+_PTS_RE = re.compile(r"pts_time:\s*([0-9]+(?:\.[0-9]+)?)")
+
+
+class _FFmpegError(RuntimeError):
+    pass
+
+
+def _ffmpeg_enabled() -> bool:
+    return bool(FFMPEG) and os.environ.get("FINDME_FFMPEG", "1") != "0"
+
+
+def _use_ffmpeg_cuda(path: Path) -> bool:
+    """Teste une fois si le décodage CUDA ffmpeg fonctionne pour cette machine."""
+    global _FFMPEG_CUDA_OK
+    if _FFMPEG_CUDA_OK is not None:
+        return _FFMPEG_CUDA_OK
+    try:
+        res = subprocess.run(
+            [FFMPEG, "-v", "error", "-hwaccel", "cuda", "-i", str(path),
+             "-frames:v", "1", "-f", "null", "-"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
+        _FFMPEG_CUDA_OK = (res.returncode == 0)
+    except Exception:  # noqa: BLE001
+        _FFMPEG_CUDA_OK = False
+    return _FFMPEG_CUDA_OK
+
+
+def _iter_ffmpeg_frames(path: Path, step: int, scene_cuts: bool, use_cuda: bool):
+    """Itère ``(t, frame_bgr)`` sélectionnés par ffmpeg (1 img/s + cuts)."""
+    if scene_cuts:
+        expr = (f"eq(mod(n,{step}),0)+gt(scene,{FFMPEG_SCENE_THRESHOLD})"
+                f"*gte(t-prev_selected_t,{SCENE_CUT_MIN_GAP})")
+    else:
+        expr = f"eq(mod(n,{step}),0)"
+    cmd = [FFMPEG, "-hide_banner", "-nostats", "-loglevel", "info"]
+    if use_cuda:
+        cmd += ["-hwaccel", "cuda"]
+    cmd += ["-i", str(path), "-an", "-vf", f"select='{expr}',showinfo",
+            "-fps_mode", "vfr", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "2", "-"]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            bufsize=0)
+    stamps: queue.Queue = queue.Queue()
+
+    def _read_stderr():
+        try:
+            for raw in proc.stderr:
+                line = raw.decode("utf-8", "replace")
+                if "pts_time:" in line:
+                    m = _PTS_RE.search(line)
+                    if m:
+                        stamps.put(float(m.group(1)))
+        finally:
+            stamps.put(None)
+
+    reader = threading.Thread(target=_read_stderr, daemon=True)
+    reader.start()
+    buf = bytearray()
+    try:
+        while True:
+            chunk = proc.stdout.read(1 << 16)
+            if not chunk:
+                break
+            buf.extend(chunk)
+            while True:
+                start = buf.find(b"\xff\xd8")
+                if start < 0:
+                    if len(buf) > 1:
+                        del buf[:-1]
+                    break
+                if start > 0:
+                    del buf[:start]
+                end = buf.find(b"\xff\xd9", 2)
+                if end < 0:
+                    break
+                jpg = bytes(buf[:end + 2])
+                del buf[:end + 2]
+                try:
+                    t = stamps.get(timeout=60)
+                except queue.Empty as exc:
+                    raise _FFmpegError("timestamp ffmpeg manquant") from exc
+                if t is None:
+                    raise _FFmpegError("timestamps ffmpeg épuisés")
+                frame = cv2.imdecode(np.frombuffer(jpg, dtype=np.uint8),
+                                     cv2.IMREAD_COLOR)
+                if frame is None:
+                    raise _FFmpegError("frame JPEG illisible")
+                yield t, frame
+        rc = proc.wait(timeout=60)
+        if rc != 0:
+            raise _FFmpegError(f"ffmpeg code {rc}")
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+        reader.join(timeout=2.0)
+        if proc.stdout:
+            proc.stdout.close()
+        if proc.stderr:
+            proc.stderr.close()
 
 
 class Index:
@@ -600,6 +709,40 @@ class Indexer:
                          tr.t_start, tr.t_end, tr.best_crop,
                          t_best=tr.best_t, frame_seg_id=tr.best_frame_seg)
 
+    def _consume_video_frames(self, rel: str, sha1: str, w: int, h: int,
+                              duration: float | None, fps: float, frames) -> bool:
+        self._begin_active()
+        try:
+            media_id = self.index.add_media(rel, "video", sha1, w, h, duration, fps)
+            tracker = IoUTracker(max_gap=TRACK_MAX_GAP)
+            sampled = 0
+            try:
+                for t, frame, is_cut in frames:
+                    if self.max_frames is not None and sampled >= self.max_frames:
+                        break
+                    sampled += 1
+                    if is_cut:
+                        for tr in tracker.cut(t):
+                            self._emit_track(media_id, tr)
+                    frame_sid = self._add_frame(media_id, t, frame)
+                    dets = self.detector.detect(frame)
+                    done = tracker.update(dets, frame, t, frame_seg_id=frame_sid)
+                    for tr in done:
+                        self._emit_track(media_id, tr)
+            finally:
+                close = getattr(frames, "close", None)
+                if close:
+                    close()
+            for tr in tracker.flush():
+                self._emit_track(media_id, tr)
+            self._flush()
+            self.index.complete_media(media_id)
+            self.index.commit()
+            return True
+        except Exception:
+            self._rollback_active()
+            raise
+
     def _index_video(self, path: Path, rel: str, sha1: str) -> bool:
         cap = cv2.VideoCapture(str(path))
         if not cap.isOpened():
@@ -611,57 +754,60 @@ class Indexer:
             h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
             duration = n / fps if fps else None
             step = max(int(round(fps / self.sample_fps)), 1)
-            self._begin_active()
-            media_id = self.index.add_media(rel, "video", sha1, w, h, duration, fps)
-            tracker = IoUTracker(max_gap=TRACK_MAX_GAP)
-            prev_small = None
-            last_sample_t = -1e9
-            idx = 0
-            sampled = 0
-            while True:
-                ok, frame = cap.read()
-                if not ok:
-                    break
-                t = idx / fps
-                small = None
-                if self.scene_cuts:
-                    small = cv2.cvtColor(cv2.resize(frame, (64, 36),
-                                                    interpolation=cv2.INTER_AREA),
-                                         cv2.COLOR_BGR2GRAY)
-                is_periodic = (idx % step == 0)
-                is_cut = False
-                if (self.scene_cuts and not is_periodic and prev_small is not None
-                        and (t - last_sample_t) >= SCENE_CUT_MIN_GAP and small is not None):
-                    diff = float(np.mean(cv2.absdiff(small, prev_small)))
-                    if diff >= SCENE_CUT_THRESHOLD:
-                        is_cut = True
-                if small is not None:
-                    prev_small = small
-                if not (is_periodic or is_cut):
+
+            # Chemin rapide : ffmpeg décode (CUDA si possible) et ne transmet
+            # que les frames échantillonnées (1 img/s + cuts), en MJPEG.
+            if _ffmpeg_enabled():
+                use_cuda = _use_ffmpeg_cuda(path)
+                period = step / fps
+                def _ffmpeg_selected():
+                    for t, frame in _iter_ffmpeg_frames(
+                            path, step, self.scene_cuts, use_cuda):
+                        if self.scene_cuts:
+                            phase = (t / period) % 1.0
+                            is_cut = min(phase, 1.0 - phase) > 0.10
+                        else:
+                            is_cut = False
+                        yield t, frame, is_cut
+                try:
+                    return self._consume_video_frames(
+                        rel, sha1, w, h, duration, fps, _ffmpeg_selected())
+                except _FFmpegError:
+                    pass
+
+            # Repli OpenCV (ffmpeg absent/indisponible ou échec de décodage).
+            def _opencv_selected():
+                prev_small = None
+                last_sample_t = -1e9
+                idx = 0
+                while True:
+                    ok, frame = cap.read()
+                    if not ok:
+                        break
+                    t = idx / fps
+                    small = None
+                    if self.scene_cuts:
+                        small = cv2.cvtColor(
+                            cv2.resize(frame, (64, 36),
+                                       interpolation=cv2.INTER_AREA),
+                            cv2.COLOR_BGR2GRAY)
+                    is_periodic = (idx % step == 0)
+                    is_cut = False
+                    if (self.scene_cuts and not is_periodic
+                            and prev_small is not None
+                            and (t - last_sample_t) >= SCENE_CUT_MIN_GAP
+                            and small is not None):
+                        diff = float(np.mean(cv2.absdiff(small, prev_small)))
+                        if diff >= SCENE_CUT_THRESHOLD:
+                            is_cut = True
+                    if small is not None:
+                        prev_small = small
+                    if is_periodic or is_cut:
+                        yield t, frame, is_cut
                     idx += 1
-                    continue
-                if self.max_frames and sampled >= self.max_frames:
-                    break
-                sampled += 1
-                if is_cut:
-                    for tr in tracker.cut(t):
-                        self._emit_track(media_id, tr)
-                frame_sid = self._add_frame(media_id, t, frame)
-                dets = self.detector.detect(frame)
-                done = tracker.update(dets, frame, t, frame_seg_id=frame_sid)
-                for tr in done:
-                    self._emit_track(media_id, tr)
-                last_sample_t = t
-                idx += 1
-            for tr in tracker.flush():
-                self._emit_track(media_id, tr)
-            self._flush()
-            self.index.complete_media(media_id)
-            self.index.commit()
-            return True
-        except Exception:
-            self._rollback_active()
-            raise
+
+            return self._consume_video_frames(
+                rel, sha1, w, h, duration, fps, _opencv_selected())
         finally:
             cap.release()
 

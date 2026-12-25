@@ -18,6 +18,10 @@ SCENE_CUTS = True
 # un changement de plan ; évite de ré-échantillonner deux fois le même instant.
 SCENE_CUT_THRESHOLD = 34.0
 SCENE_CUT_MIN_GAP = 0.35
+# Décodage vidéo rapide : ffmpeg (CUDA si disponible) échantillonne 1 image/s +
+# changements de plan (score `scene` ffmpeg dans [0,1]) au lieu de décoder et
+# redimensionner chaque frame en Python. Fallback OpenCV si ffmpeg absent/échec.
+FFMPEG_SCENE_THRESHOLD = 0.3
 
 DETECT_SCORE = 0.45
 DETECT_MAX = 20

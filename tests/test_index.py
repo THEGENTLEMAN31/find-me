@@ -305,21 +305,25 @@ def test_indexer_rejects_incompatible_model(tmp_path):
     idx.close()
 
 
-def test_indexer_video_tracking(tmp_path):
+def _make_video(path, n=20, size=(64, 64), fps=10.0):
     import cv2
     import pytest as _pytest
-    corpus = tmp_path / "corpus"
-    (corpus / "videos").mkdir(parents=True)
-    path = corpus / "videos" / "clip.avi"
+    path.parent.mkdir(parents=True, exist_ok=True)
     writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"MJPG"),
-                             10.0, (64, 64))
+                             fps, size)
     if not writer.isOpened():
         _pytest.skip("codec MJPG indisponible")
-    for i in range(20):
-        frame = np.zeros((64, 64, 3), dtype=np.uint8)
-        frame[10:50, 10:50] = (i * 10, 100, 150)
+    for i in range(n):
+        frame = np.zeros((size[1], size[0], 3), dtype=np.uint8)
+        frame[10:min(50, size[1] - 10), 10:min(50, size[0] - 10)] = (i * 10, 100, 150)
         writer.write(frame)
     writer.release()
+    return path
+
+
+def test_indexer_video_tracking(tmp_path):
+    corpus = tmp_path / "corpus"
+    _make_video(corpus / "videos" / "clip.avi")
     idx = Index(tmp_path / "ix")
     dets = [{"label": "person", "score": 0.95, "box": (10.0, 10.0, 50.0, 50.0)}]
     indexer = Indexer(idx, FakeEmbedder(), FakeDetector(dets=dets),
@@ -336,3 +340,78 @@ def test_indexer_video_tracking(tmp_path):
     assert label == "person" and t1 > t0
     assert parent is not None
     idx.close()
+
+
+def test_indexer_video_opencv_fallback(tmp_path, monkeypatch):
+    corpus = tmp_path / "corpus"
+    _make_video(corpus / "videos" / "clip.avi", n=20)
+    monkeypatch.setenv("FINDME_FFMPEG", "0")
+    idx = Index(tmp_path / "ix")
+    dets = [{"label": "person", "score": 0.95, "box": (10.0, 10.0, 50.0, 50.0)}]
+    indexer = Indexer(idx, FakeEmbedder(), FakeDetector(dets=dets),
+                      sample_fps=2.0, scene_cuts=False)
+    stats = indexer.index_folder(corpus, corpus_root=corpus)
+    assert stats["videos"] == 1
+    assert idx.stats()["frames"] >= 2
+    idx.close()
+
+
+def test_indexer_ffmpeg_decoder_if_available(tmp_path):
+    from findme.index import _ffmpeg_enabled, _iter_ffmpeg_frames, _use_ffmpeg_cuda
+    if not _ffmpeg_enabled():
+        pytest.skip("ffmpeg absent")
+    path = _make_video(tmp_path / "clip.avi", n=20, fps=10.0)
+    frames = list(_iter_ffmpeg_frames(path, step=5, scene_cuts=False,
+                                      use_cuda=_use_ffmpeg_cuda(path)))
+    assert len(frames) == 4
+    assert [round(t, 2) for t, _ in frames] == [0.0, 0.5, 1.0, 1.5]
+    assert frames[0][1].shape == (64, 64, 3)
+
+
+def test_indexer_robustness_20_varied_inputs(tmp_path):
+    """20 entrées variées (formats, tailles, sombre, vertical, sans personne)."""
+    import cv2
+    corpus = tmp_path / "corpus"
+    (corpus / "images").mkdir(parents=True)
+    formats = [".jpg", ".png", ".bmp", ".webp"]
+    shapes = [(64, 64), (100, 40), (40, 100), (80, 120), (32, 32)]
+    n = 0
+    for i in range(16):
+        h, w = shapes[i % len(shapes)]
+        if i % 4 == 0:
+            img = np.zeros((h, w, 3), dtype=np.uint8)  # sombre / noir
+        elif i % 4 == 1:
+            img = np.full((h, w, 3), 255, dtype=np.uint8)  # surexposé
+        else:
+            img = np.random.default_rng(i).integers(
+                0, 256, (h, w, 3), dtype=np.uint8)
+        p = corpus / "images" / f"varied_{i}{formats[i % len(formats)]}"
+        ok = cv2.imwrite(str(p), img)
+        if ok:
+            n += 1
+    assert n == 16
+    for i in range(4):
+        _make_video(corpus / "videos" / f"silent_{i}.avi", n=8,
+                    size=(40 + 8 * i, 40 + 8 * i), fps=10.0)
+    idx = Index(tmp_path / "ix")
+    # détecteur sans détection = média sans personne
+    stats = Indexer(idx, FakeEmbedder(), FakeDetector(dets=[]),
+                    sample_fps=2.0, scene_cuts=False).index_folder(
+        corpus, corpus_root=corpus)
+    assert stats["images"] == 16 and stats["videos"] == 4
+    assert stats["errors"] == 0
+    assert idx.stats()["media"] == 20
+    idx.close()
+
+
+def test_search_is_deterministic_and_case_accent_insensitive(sample_index):
+    q = np.array([1, 0, 0, 0], dtype=np.float32)
+    a = sample_index.search(q, top_k=10, fusion="context")
+    b = sample_index.search(q, top_k=10, fusion="context")
+    assert [(r["seg_id"], r["score"]) for r in a] == [
+        (r["seg_id"], r["score"]) for r in b]
+    emb = FakeEmbedder()
+    vec1 = emb.embed_text(["CHIEN"])[0]
+    vec2 = emb.embed_text(["chien"])[0]
+    assert np.allclose(vec1, vec2)
+    assert sample_index.search(vec1, top_k=5)[0]["score"] > 0
