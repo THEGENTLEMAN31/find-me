@@ -1,15 +1,23 @@
 """Télécharge le corpus de démo Find-me depuis Wikimedia Commons.
 
-    ./.venv/bin/python scripts/fetch_corpus.py
+    # corpus v2 exact (recommandé) : 503 images + 78 vidéos, SHA-256 vérifiés
+    ./.venv/bin/python scripts/fetch_corpus.py --manifest benchmark/v2/corpus_manifest.json
+
+    # ancien corpus v1 (historique) / sélection par catégories
+    ./.venv/bin/python scripts/fetch_corpus.py --manifest benchmark/corpus_manifest.json
     ./.venv/bin/python scripts/fetch_corpus.py --images-only --images 300
     ./.venv/bin/python scripts/fetch_corpus.py --videos-only --sleep 2
 
 Les fichiers sont enregistrés dans corpus/videos et corpus/images avec un
-manifeste JSON (titre, page, licence, auteur). Les requêtes sont espacées et
-réessayées avec backoff exponentiel (HTTP 429 Wikimedia). Aucune image n'est
-utilisée hors de ce corpus de démonstration, crédité dans docs/CREDITS.md.
+manifeste JSON (titre, page, licence, auteur, URL de téléchargement, SHA-256).
+Quand le manifeste fournit `download_url`, le fichier exact est téléchargé et son
+SHA-256 vérifié ; sinon l'API Wikimedia est utilisée. Les requêtes API sont
+espacées et réessayées avec backoff exponentiel (HTTP 429 Wikimedia). Aucune
+image n'est utilisée hors de ce corpus de démonstration, crédité dans
+docs/CREDITS.md.
 """
 import argparse
+import hashlib
 import json
 import time
 import urllib.error
@@ -186,10 +194,15 @@ def fetch_images(manifest: list, limit: int) -> None:
                     _save_manifest(manifest)
 
 
-def fetch_from_manifest(manifest_file: Path) -> int:
-    """Télécharge exactement les fichiers d'un manifeste existant (démo reproductible)."""
-    global SLEEP
-    entries = json.loads(Path(manifest_file).read_text())
+def _verify_sha256(path: Path, expected: str | None) -> bool:
+    if not expected:
+        return True
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    return digest == expected
+
+
+def _fetch_via_api(entries: list[dict]) -> tuple[int, int, int]:
+    """Repli historique : résout les URL via l'API Wikimedia par lots de 20."""
     by_title = {e.get("title"): e for e in entries}
     normalized = {str(e.get("title", "")).replace("_", " ").casefold(): e
                   for e in entries}
@@ -236,10 +249,43 @@ def fetch_from_manifest(manifest_file: Path) -> int:
                     failed += 1
                     continue
                 print(f"{kind} {entry['file']}")
-                if download(src, dst):
+                if download(src, dst) and _verify_sha256(dst, entry.get("sha256")):
                     downloaded += 1
                 else:
+                    dst.unlink(missing_ok=True)
                     failed += 1
+    return downloaded, skipped, failed
+
+
+def fetch_from_manifest(manifest_file: Path) -> int:
+    """Télécharge exactement les fichiers d'un manifeste (SHA-256 vérifié)."""
+    entries = json.loads(Path(manifest_file).read_text())
+    downloaded = skipped = failed = 0
+    need_api: list[dict] = []
+    for entry in entries:
+        dst = CORPUS / entry["file"]
+        if dst.exists() and dst.stat().st_size > 1000:
+            if entry.get("sha256") and not _verify_sha256(dst, entry["sha256"]):
+                print(f"[WARN] SHA-256 invalide, retéléchargement : {entry['file']}")
+            else:
+                skipped += 1
+                continue
+        src = entry.get("download_url")
+        if not src:
+            need_api.append(entry)
+            continue
+        print(f"{entry.get('kind', 'media')} {entry['file']}")
+        if download(src, dst) and _verify_sha256(dst, entry.get("sha256")):
+            downloaded += 1
+        else:
+            print(f"[WARN] échec ou SHA-256 différent : {entry['file']}")
+            dst.unlink(missing_ok=True)
+            failed += 1
+    if need_api:
+        d, s, f = _fetch_via_api(need_api)
+        downloaded += d
+        skipped += s
+        failed += f
     CORPUS.mkdir(parents=True, exist_ok=True)
     (CORPUS / "manifest.json").write_text(
         json.dumps(entries, indent=2, ensure_ascii=False))

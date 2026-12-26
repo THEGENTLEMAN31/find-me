@@ -4,7 +4,8 @@ import json
 import sys
 from pathlib import Path
 
-from .config import CORPUS_DIR, INDEX_DIR, SAMPLE_FPS, DEFAULT_TOP, __version__
+from .config import (CORPUS_DIR, DEFAULT_MAX_PER_MEDIA, DEFAULT_TOP, INDEX_DIR,
+                     SAMPLE_FPS, __version__)
 from .index import Index, Indexer
 
 
@@ -48,13 +49,15 @@ def cmd_search(args) -> int:
     embedder = Embedder(_device(args.device))
     t0 = __import__("time").time()
     from .bench import resolve_spaces
-    q = embedder.embed_text([args.query])
+    from .query import embed_query
+    q, expansions = embed_query(embedder, args.query, expansion=not args.no_expand)
     results = index.search(q, top_k=args.top, fusion=args.fusion,
                            spaces=resolve_spaces(args.spaces),
                            dedup=not args.no_dedup)
     dt = (__import__("time").time() - t0) * 1000
     if args.json:
-        print(json.dumps({"query": args.query, "ms": round(dt, 1), "results": results},
+        print(json.dumps({"query": args.query, "expansions": expansions,
+                          "ms": round(dt, 1), "results": results},
                          indent=2, ensure_ascii=False))
     else:
         print(f"{len(results)} résultats en {dt:.0f} ms pour « {args.query} »")
@@ -87,7 +90,9 @@ def cmd_bench(args) -> int:
     report = run_bench(
         index, embedder, queries, split=args.split, top_k=args.top,
         spaces=args.spaces, fusion=args.fusion, weights=weights,
-        dedup=not args.no_dedup)
+        dedup=not args.no_dedup,
+        max_per_media=(args.max_per_media or None),
+        expansion=not args.no_expand)
     report["elapsed_s"] = round(__import__("time").time() - t0, 2)
     lines = [format_summary(report)]
     if not args.summary:
@@ -138,11 +143,13 @@ def build_parser() -> argparse.ArgumentParser:
                     default="context")
     se.add_argument("--spaces", choices=["both", "object", "frame"], default="both")
     se.add_argument("--no-dedup", action="store_true")
+    se.add_argument("--no-expand", action="store_true",
+                    help="désactive l'expansion locale FR→EN de la requête")
     se.add_argument("--json", action="store_true")
     se.set_defaults(func=cmd_search)
 
-    bn = sub.add_parser("bench", help="Évaluer la recherche sur benchmark/queries.json")
-    bn.add_argument("--queries", default="benchmark/queries.json")
+    bn = sub.add_parser("bench", help="Évaluer la recherche sur benchmark/v2/queries.json")
+    bn.add_argument("--queries", default="benchmark/v2/queries.json")
     bn.add_argument("--index", default=str(INDEX_DIR))
     bn.add_argument("--split", choices=["all", "dev", "test"], default="all")
     bn.add_argument("--top", type=int, default=10)
@@ -152,6 +159,10 @@ def build_parser() -> argparse.ArgumentParser:
     bn.add_argument("--weights", default=None,
                     help='poids de fusion, ex. "object=0.65,context=0.35,frame=1.0"')
     bn.add_argument("--no-dedup", action="store_true")
+    bn.add_argument("--max-per-media", type=int, default=DEFAULT_MAX_PER_MEDIA,
+                    help="segments maximum par média (0 = illimité)")
+    bn.add_argument("--no-expand", action="store_true",
+                    help="désactive l'expansion locale FR→EN")
     bn.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     bn.add_argument("--out", default=None, help="écrit le rapport JSON détaillé")
     bn.add_argument("--summary", action="store_true", help="masque le détail par requête")

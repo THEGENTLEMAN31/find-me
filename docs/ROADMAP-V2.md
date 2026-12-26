@@ -168,3 +168,22 @@ Toutes les innovations sont évaluées sur `dev` uniquement, puis validées une 
 - Pas de clé API, pas de service cloud ; aucune requête réseau à l'exécution.
 - Pas de réglage sur `test` ; honnêteté sur les écarts et limites.
 - Code sous licence MIT ; médias sous leurs licences Wikimedia créditées.
+
+## 8. Statut de réalisation (26 décembre 2026)
+
+| Étape | Statut | Preuve / écart |
+|---|---|---|
+| 1. Feuille de route + skills design | ✅ | `docs/ROADMAP-V2.md`, `.opencode/skills/`, `DESIGN.md`, `docs/FONTS.md` |
+| 2. Corpus v2 | ✅ | 503 images + 78 vidéos, 1 303,4 Mo, 2,085 h, manifeste SHA-256, `docs/CREDITS.*` |
+| 3. Benchmark v2 scellé | ✅ | 100 positives (50/50) + 8 négatives, 214 cibles, `SEALED.json` vérifié par test |
+| 4. Baseline v2 `dev` | ✅ | `benchmark/v2/results/dev-noexpand.json` (R@1 64 %, mAP 0,716) |
+| 5. Améliorations mesurées | ✅ partiel | Expansion FR→EN (poids 0,7) + diversification 1/média : `dev` R@1 84 %, R@5 98 %, R@10 100 %, mAP 0,871 ; index int8 + vignettes → 27 Mo/h vidéo. **Non fait** : agrégation temporelle multi-frames, ré-ranker local, seuil de rejet des négatives |
+| 6. Détecteur open-vocab séparé | ⏸️ reporté | Poids OWLv2 non téléchargeables dans l'environnement ; architecture per-query incompatible ≤ 1 s ; Faster R-CNN conservé (D-011) |
+| 7. Évaluation `test` unique | ✅ | `benchmark/v2/results/test.json` : R@1 64 %, R@5 92 %, R@10 96 %, mAP 0,691, doublons 0 % ; 2 requêtes sans hit@10 ; 8 négatives FP@10 100 % documentées |
+| 8. Frontend React + design | ✅ | `frontend/` (React 19 + Vite 7 + TS), bundle `findme/webui/`, overlay bbox image/vidéo, 8 captures Playwright desktop/mobile, 0 requête externe |
+| 9. Tests, CI, docs | ✅ | 80 tests pytest, CI 2 jobs (Python + build frontend vérifié), README/TECHNICAL/DECISIONS/CREDITS/FONTS à jour ; commit + push `main` |
+
+Contraintes v2 respectées : 100 % local à l'exécution, aucune clé API, pas de RAG ni de
+VLM génératif, pas de reconnaissance faciale/ReID, code MIT, médias Wikimedia crédités,
+polices OFL auto-hébergées. Écarts et limites détaillés dans `README.md`,
+`TECHNICAL.md` §7 et `docs/DECISIONS.md` (D-007 à D-011).

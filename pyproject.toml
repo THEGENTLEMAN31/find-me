@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "findme"
-version = "0.2.0"
+version = "0.3.0"
 description = "Recherche visuelle locale par langage naturel"
 requires-python = ">=3.12"
 dependencies = ["torch", "torchvision", "opencv-python", "numpy", "transformers", "safetensors", "tqdm", "pillow"]
@@ -16,7 +16,7 @@ findme = "findme.cli:main"
 packages = ["findme"]
 
 [tool.setuptools.package-data]
-findme = ["webui/*"]
+findme = ["webui/*", "webui/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

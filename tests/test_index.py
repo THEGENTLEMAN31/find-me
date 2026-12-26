@@ -16,13 +16,24 @@ def _paths(results):
 # --- schéma / méta ----------------------------------------------------------->
 def test_new_index_meta_and_reset(tmp_path):
     idx = Index(tmp_path / "ix")
-    assert idx._meta("schema_version") == "2"
+    assert idx._meta("schema_version") == "3"
     assert idx.stats()["media"] == 0
     add_media(idx, "images/x.jpg")
     idx.reset()
     assert idx.stats()["media"] == 0
-    assert idx._meta("schema_version") == "2"
+    assert idx._meta("schema_version") == "3"
     assert idx.db.execute("SELECT COUNT(*) FROM meta").fetchone()[0] == 1
+    idx.close()
+
+
+def test_vectors_are_stored_int8(tmp_path):
+    idx = Index(tmp_path / "ix")
+    mid = add_media(idx, "images/a.jpg")
+    sid = add_segment(idx, mid, "object", "dog", [1, 0, 0, 0])
+    raw, = idx.db.execute(
+        "SELECT data FROM vectors WHERE seg_id=? AND space='object'", (sid,)).fetchone()
+    assert len(raw) == 4  # 4 dimensions x 1 octet int8
+    assert np.frombuffer(raw, dtype=np.int8).tolist() == [127, 0, 0, 0]
     idx.close()
 
 
@@ -167,17 +178,20 @@ def test_dedup_images_one_per_media(sample_index):
 def test_dedup_video_merges_close_intervals(sample_index):
     # requête proche de vf10 et vf10b (frames à 10 et 10,5) + objet car 4-8
     q = np.array([0, 0, 0.75, 0.25], dtype=np.float32)
-    res = sample_index.search(q, top_k=10, fusion="max", dedup=True, spaces=("frame",))
+    res = sample_index.search(q, top_k=10, fusion="max", dedup=True,
+                              max_per_media=None, spaces=("frame",))
     v_res = [r for r in res if r["media_path"] == "videos/v.mp4"]
     near_10 = [r for r in v_res if 9.0 <= r["t_start"] <= 11.0]
     assert len(near_10) == 1  # 10 s et 10,5 s fusionnés (≤ 2 s)
     assert any(r["t_start"] == 0.0 for r in v_res)  # trop loin pour fusionner
     q2 = np.array([0, 0.8, 0.2, 0], dtype=np.float32)
-    res2 = sample_index.search(q2, top_k=10, fusion="max", dedup=True)
+    res2 = sample_index.search(q2, top_k=10, fusion="max", dedup=True,
+                               max_per_media=None)
     v_res2 = [r for r in res2 if r["media_path"] == "videos/v.mp4"]
     # frames à 0/10/10.5 et objets 1-3 / 4-8 : les segments >2s d'écart restent
     assert len(v_res2) >= 2
-    res3 = sample_index.search(q2, top_k=10, fusion="max", dedup=True, dedup_gap=100.0)
+    res3 = sample_index.search(q2, top_k=10, fusion="max", dedup=True,
+                               max_per_media=None, dedup_gap=100.0)
     assert sum(1 for r in res3 if r["media_path"] == "videos/v.mp4") == 1
 
 
@@ -189,6 +203,9 @@ def test_max_per_media_and_total(sample_index):
     res1 = sample_index.search(q, top_k=10, fusion="max", dedup=True,
                                max_per_media=1)
     assert sum(1 for r in res1 if r["media_path"] == "videos/v.mp4") == 1
+    # par défaut, un seul extrait par média (diversification D-007)
+    res_default = sample_index.search(q, top_k=10, fusion="max", dedup=True)
+    assert sum(1 for r in res_default if r["media_path"] == "videos/v.mp4") == 1
 
 
 def test_filters_label_kind_media_and_sort(sample_index):

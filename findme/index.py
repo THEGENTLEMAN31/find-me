@@ -15,10 +15,11 @@ import cv2
 import numpy as np
 
 from .config import (
-    CROP_MAX_SIDE, CROP_JPEG_QUALITY, CROP_MIN_SIDE, DEDUP_GAP,
+    CROP_MAX_SIDE, DEFAULT_MAX_PER_MEDIA, CROP_JPEG_QUALITY, CROP_MIN_SIDE, DEDUP_GAP,
     EMBED_DIM, FFMPEG_SCENE_THRESHOLD, FRAME_JPEG_QUALITY, FRAME_MAX_SIDE,
     INDEX_SCHEMA_VERSION, MAX_TRACK_SECONDS, MIN_SINGLE_SCORE, MIN_TRACK_HITS,
     SAMPLE_FPS, SCENE_CUT_MIN_GAP, SCENE_CUT_THRESHOLD, SCENE_CUTS, TRACK_MAX_GAP,
+    VECTOR_SCALE,
 )
 from .detect import Detector
 from .embed import Embedder
@@ -27,7 +28,7 @@ from .tracking import IoUTracker
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 VIDEO_EXT = {".mp4", ".mov", ".mkv", ".webm", ".avi"}
 VALID_SPACES = ("object", "frame")
-VECTOR_DTYPE = np.float16
+VECTOR_ENCODING = "int8"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(
@@ -340,9 +341,11 @@ class Index:
         if space not in VALID_SPACES:
             raise ValueError(f"espace inconnu: {space}")
         arr = np.asarray(vec, dtype=np.float32).reshape(-1)
+        arr = arr / max(float(np.linalg.norm(arr)), 1e-12)
+        q = np.clip(np.rint(arr * VECTOR_SCALE), -127, 127).astype(np.int8)
         self.db.execute(
             "INSERT OR REPLACE INTO vectors(seg_id, space, data) VALUES (?,?,?)",
-            (seg_id, space, arr.astype(VECTOR_DTYPE).tobytes()))
+            (seg_id, space, q.tobytes()))
         self._invalidate()
 
     def commit(self) -> None:
@@ -373,6 +376,12 @@ class Index:
             "size_mb": round(size / 1e6, 2),
         }
 
+    def _meta_dim(self) -> int:
+        try:
+            return int(self._meta("embedding_dim", EMBED_DIM) or EMBED_DIM)
+        except ValueError:
+            return EMBED_DIM
+
     def _load_vectors(self) -> dict[str, tuple[np.ndarray, np.ndarray]]:
         with self._lock:
             if self._vectors_cache is not None:
@@ -385,8 +394,24 @@ class Index:
             cache: dict[str, tuple[np.ndarray, np.ndarray]] = {}
             for space, items in by_space.items():
                 ids = np.asarray([i for i, _ in items], dtype=np.int64)
-                mat = np.stack([np.frombuffer(d, dtype=VECTOR_DTYPE).astype(np.float32)
-                                for _, d in items])
+                first_len = len(items[0][1])
+                meta_dim = self._meta("embedding_dim")
+                if meta_dim is not None:
+                    dim = int(meta_dim)
+                    is_int8 = first_len == dim
+                else:
+                    # Sans dimension stockée (tests/fixtures) : un blob ≤ 1024
+                    # octets ne peut être qu'en int8 pour nos dimensions usuelles ;
+                    # les anciens blobs float16 de 768 dims font 1536 octets.
+                    is_int8 = first_len <= 1024
+                if is_int8:
+                    mat = np.stack([
+                        np.frombuffer(d, dtype=np.int8).astype(np.float32)
+                        for _, d in items]) / VECTOR_SCALE
+                else:
+                    mat = np.stack([
+                        np.frombuffer(d, dtype=np.float16).astype(np.float32)
+                        for _, d in items])
                 norms = np.linalg.norm(mat, axis=1, keepdims=True)
                 mat = mat / np.maximum(norms, 1e-12)
                 cache[space] = (ids, mat)
@@ -432,13 +457,16 @@ class Index:
                weights: dict | None = None,
                dedup: bool = True,
                dedup_gap: float = DEDUP_GAP,
-               max_per_media: int | None = None,
+               max_per_media: int | None = DEFAULT_MAX_PER_MEDIA,
                media_kind: str | None = None,
                kind: str | None = None,
                label: str | None = None,
                sort: str = "relevance",
                with_total: bool = False):
         """Recherche top-k avec fusion objet/frame optionnelle et dédoublonnage.
+
+        Par défaut, ``max_per_media=1`` diversifie les résultats (un extrait par
+        média) ; passer ``None`` pour autoriser plusieurs segments d'une vidéo.
 
         fusion:
           - "max"      : cosinus brut par segment (max si plusieurs espaces)

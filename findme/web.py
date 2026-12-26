@@ -11,8 +11,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from .config import CORPUS_DIR, INDEX_DIR, WEBUI_DIR
+from .config import CORPUS_DIR, INDEX_DIR, WEBUI_DIR, __version__
 from .index import Index
+from .query import embed_query
 
 _STATE: dict = {}
 MAX_TOP = 100
@@ -27,7 +28,8 @@ SECURITY_HEADERS = {
     "Content-Security-Policy": (
         "default-src 'self'; img-src 'self' data:; media-src 'self'; "
         "style-src 'self'; script-src 'self'; connect-src 'self'; "
-        "object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+        "font-src 'self'; object-src 'none'; base-uri 'none'; "
+        "frame-ancestors 'none'"
     ),
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
@@ -52,8 +54,66 @@ def _stats_payload(index: Index) -> dict:
     }
 
 
+
+def _parse_box(raw) -> list[float]:
+    try:
+        box = json.loads(raw) if isinstance(raw, str) else raw
+        return [float(x) for x in box] if box else []
+    except (ValueError, TypeError):
+        return []
+
+
+def _frame_payload(index: Index, seg_id: int) -> dict | None:
+    """Boîtes englobantes d'un segment et de la frame parente (image ou vidéo)."""
+    row = index.db.execute(
+        "SELECT s.id, s.media_id, s.kind, s.label, s.t_start, s.t_end, s.score, "
+        "s.box, s.t_best, s.frame_seg_id, m.width, m.height, m.kind, m.path "
+        "FROM segments s JOIN media m ON m.id=s.media_id WHERE s.id=?",
+        (seg_id,)).fetchone()
+    if not row:
+        return None
+    seg = {
+        "seg_id": row[0], "media_id": row[1], "kind": row[2], "label": row[3],
+        "t_start": row[4], "t_end": row[5], "det_score": row[6],
+        "box": _parse_box(row[7]), "t_best": row[8], "frame_seg_id": row[9],
+    }
+    width, height, media_kind, media_path = row[10], row[11], row[12], row[13]
+    frame_id = seg["seg_id"] if seg["kind"] == "frame" else seg["frame_seg_id"]
+    frame = None
+    if frame_id is not None:
+        frow = index.db.execute(
+            "SELECT id, t_start, t_end, t_best FROM segments WHERE id=?",
+            (int(frame_id),)).fetchone()
+        if frow:
+            frame = {"seg_id": frow[0], "t_start": frow[1], "t_end": frow[2],
+                     "t_best": frow[3]}
+    # Toutes les boîtes d'objets associées à cette frame (ou au média pour une image).
+    if frame_id is not None:
+        rows = index.db.execute(
+            "SELECT id, label, score, box, t_best, frame_seg_id FROM segments "
+            "WHERE media_id=? AND kind='object' AND frame_seg_id=? "
+            "ORDER BY score DESC, id", (seg["media_id"], int(frame_id))).fetchall()
+    else:
+        rows = index.db.execute(
+            "SELECT id, label, score, box, t_best, frame_seg_id FROM segments "
+            "WHERE media_id=? AND kind='object' ORDER BY score DESC, id",
+            (seg["media_id"],)).fetchall()
+    boxes = []
+    for r in rows:
+        box = _parse_box(r[3])
+        if len(box) != 4:
+            continue
+        boxes.append({
+            "seg_id": r[0], "label": r[1], "score": r[2], "box": box,
+            "t_best": r[4], "selected": r[0] == seg_id,
+        })
+    return {
+        "segment": seg, "frame": frame, "width": width, "height": height,
+        "media_kind": media_kind, "media_path": media_path, "boxes": boxes,
+    }
+
 class Handler(BaseHTTPRequestHandler):
-    server_version = "FindMe/0.2"
+    server_version = f"FindMe/{__version__}"
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):  # silence
@@ -165,10 +225,19 @@ class Handler(BaseHTTPRequestHandler):
         p = unquote(u.path)
         if p in ("/", "/index.html"):
             return self._file(WEBUI_DIR / "index.html", "text/html; charset=utf-8")
-        if p in ("/style.css", "/app.js"):
-            ctype = ("text/css; charset=utf-8" if p.endswith(".css")
-                     else "application/javascript; charset=utf-8")
-            return self._file(WEBUI_DIR / p.lstrip("/"), ctype)
+        if p.startswith("/assets/"):
+            rel = p[len("/assets/"):]
+            target = (WEBUI_DIR / "assets" / rel).resolve()
+            assets_root = (WEBUI_DIR / "assets").resolve()
+            if not target.is_relative_to(assets_root):
+                return self._send(403, b"forbidden", "text/plain")
+            if target.is_file():
+                return self._file(target, None,
+                                  cache="public, max-age=31536000, immutable")
+            return self._send(404, b"not found", "text/plain; charset=utf-8")
+        if p == "/favicon.svg":
+            return self._file(WEBUI_DIR / "favicon.svg", "image/svg+xml",
+                              cache="public, max-age=86400")
         if p == "/api/stats":
             try:
                 with _STATE["lock"]:
@@ -178,6 +247,18 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(payload)
         if p == "/api/search":
             return self._api_search(u.query)
+        if p.startswith("/api/frame/"):
+            seg = p[len("/api/frame/"):]
+            if not seg.isdigit():
+                return self._json({"error": "segment invalide"}, code=400)
+            try:
+                with _STATE["lock"]:
+                    payload = _frame_payload(_STATE["index"], int(seg))
+            except Exception as exc:  # noqa: BLE001
+                return self._json({"error": str(exc)}, code=500)
+            if payload is None:
+                return self._json({"error": "segment introuvable"}, code=404)
+            return self._json(payload)
         if p.startswith("/crop/"):
             seg = p[len("/crop/"):]
             if not seg.isdigit():
@@ -232,7 +313,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with _STATE["lock"]:
                 t1 = time.perf_counter()
-                vec = _STATE["embedder"].embed_text([q])
+                vec, expansions = embed_query(_STATE["embedder"], q, expansion=True)
                 t2 = time.perf_counter()
                 results, total = _STATE["index"].search(
                     vec, top_k=top, fusion="context", weights=WEIGHTS,
@@ -244,6 +325,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": str(exc)}, code=500)
         return self._json({
             "query": q,
+            "expansions": expansions,
             "total": total,
             "count": len(results),
             "ms": round((t3 - t0) * 1000, 1),

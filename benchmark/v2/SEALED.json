@@ -1,0 +1,22 @@
+{
+  "format": "findme-benchmark-v2",
+  "queries_sha256": "7a58c81e6193bd91f04329a0e046ed410c81ba1ee468c5155a350d320d5f93ca",
+  "corpus_manifest_sha256": "f9990b447bdb08a2b24f69717fa4b7fc8c8baa3687c1d4aa214abfd185a6c26a",
+  "split": {
+    "dev_positive": 50,
+    "test_positive": 50,
+    "negative": 8
+  },
+  "protocol": {
+    "tolerance_s": 2.0,
+    "categories": [
+      "objet_attribut",
+      "scene",
+      "action",
+      "relation",
+      "complexe"
+    ],
+    "sealed_on": "2026-12-26",
+    "note": "Le split test ne doit être évalué qu'une seule fois, après tous les réglages effectués sur dev."
+  }
+}

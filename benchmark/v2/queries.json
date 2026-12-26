@@ -1,0 +1,2047 @@
+{
+ "description": "Benchmark Find-me v2 : 100 requêtes françaises (50 dev / 50 test) en 5 catégories de 20 requêtes (10 dev / 10 test chacune) et 8 requêtes négatives séparées. Cibles images exhaustives ; cibles vidéo = intervalles [t0,t1] en secondes (tolérance ±2 s). Corpus : benchmark/v2/corpus_manifest.json. Split gelé dans SEALED.json.",
+ "corpus_manifest": "benchmark/v2/corpus_manifest.json",
+ "categories": [
+  "objet_attribut",
+  "scene",
+  "action",
+  "relation",
+  "complexe"
+ ],
+ "queries": [
+  {
+   "id": 1,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un lévrier gris assis sur un plancher",
+   "targets": [
+    {
+     "media": "images/190_dog_louie-the-italian-greyhound-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 2,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "une bicyclette blanche sur fond blanc",
+   "targets": [
+    {
+     "media": "images/033_bicycle_eremo-disc-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 3,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un chat noir sur un banc la nuit",
+   "targets": [
+    {
+     "media": "images/099_cat_a-black-cat-in-tbilisi-georgia-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 4,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un coffre en bois sculpté exposé dans un musée",
+   "targets": [
+    {
+     "media": "images/309_museum_intricately-carved-dark-wood-chest-museum-adat-m.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 5,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "une pierre gravée d'inscriptions dans un musée",
+   "targets": [
+    {
+     "media": "images/307_museum_batu-bersurat-inscribed-stone-of-terengganu-date.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/315_museum_parmara-inscription-circa-13th-century-bhatgaon-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/316_museum_royal-seal-of-sultan-sulaiman-museum-adat-malays.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/317_museum_royal-seal-museum-adat-malaysia-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/318_museum_satvahana-inscription-1st-century-bce-distt-jaba.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 6,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un pull en laine à motifs dans un marché de Noël",
+   "targets": [
+    {
+     "media": "images/303_market_bucharest-christmas-market-2014-06-16015895411-j.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 7,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "une carte postale ancienne de Bad Elster",
+   "targets": [
+    {
+     "media": "images/350_park_31766-bad-elster-1996-wabe-rot-bruck-sohn-kunstv.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/351_park_32239-bad-elster-1999-perle-des-vogtlandes-bruck.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/352_park_32393-bad-elster-2000-16-bilder-1-schrag-bruck-s.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/353_park_32536-bad-elster-2001-mehrteilig-bruck-sohn-kuns.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/354_park_32611-bad-elster-2002-mehrteilig-bruck-sohn-kuns.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/355_park_32914-bad-elster-2004-apk-a6-mehrteilig-bruck-so.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/356_park_32915-bad-elster-2004-apk-a6-mehrteilig-bruck-so.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/357_park_33105-bad-elster-2006-mehrteilig-mit-ortsubersic.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/358_park_33108-bad-elster-2006-mehrteilig-bruck-sohn-kuns.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/359_park_33418-bad-elster-2009-mehrteilig-kliniken-bruck-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/360_park_33421-bad-elster-2009-vogtlandklinik-bruck-sohn-.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 8,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un panneau bleu de passage piéton",
+   "targets": [
+    {
+     "media": "images/188_crosswalk_carril-bici-en-soria-con-senal-s-46-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 9,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un parapluie rouge avec un chat tigré dessous",
+   "targets": [
+    {
+     "media": "images/494_umbrella_2020-04-23-18-57-29-a-calico-cat-investigating-a.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/495_umbrella_2020-04-23-18-57-31-a-tabby-cat-and-calico-cat-i.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 10,
+   "split": "dev",
+   "category": "objet_attribut",
+   "query": "un téléphone coloré sur un terrain de jeu",
+   "targets": [
+    {
+     "media": "images/377_playground_blue-and-yellow-playground-equipment-51307000888.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 11,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "une voiture de police blanche",
+   "targets": [
+    {
+     "media": "images/460_traffic_city-of-jersey-city-department-of-public-safety-.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 12,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "un bus articulé bleu et blanc",
+   "targets": [
+    {
+     "media": "images/082_bus_2-trollibuss-png.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 13,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "un chat bengal allongé sur un lit",
+   "targets": [
+    {
+     "media": "images/113_cat_bengal-cat-sleeping-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 14,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "un chien noir et blanc debout sur un chemin de terre",
+   "targets": [
+    {
+     "media": "images/204_dog_a-dog-looking-up-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 15,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "un chat roux et blanc endormi",
+   "targets": [
+    {
+     "media": "images/097_cat_2026-11-09-img-chat-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/109_cat_arthur-kehler-8-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 16,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "une statue de cheval dans un parc",
+   "targets": [
+    {
+     "media": "images/280_horse_a-horse-statue-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 17,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "des chaussures en cuir exposées sur un mur",
+   "targets": [
+    {
+     "media": "images/287_market_097-mercat-municipal-gradski-pazar-a-stara-carsi.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 18,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "des chanteuses en robe blanche sur scène",
+   "targets": [
+    {
+     "media": "images/139_concert_jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/140_concert_jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/141_concert_jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 19,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "un bus jaune qui circule la nuit",
+   "targets": [
+    {
+     "media": "videos/020_transport_2026-03-21-crossroads-berlin-zoological-garden-s.webm",
+     "t0": 0.0,
+     "t1": 144.83
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 20,
+   "split": "test",
+   "category": "objet_attribut",
+   "query": "un tramway orange et blanc",
+   "targets": [
+    {
+     "media": "images/478_tram_kos-tram-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/480_tram_peaceful-hudson-coastrunning-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 21,
+   "split": "dev",
+   "category": "scene",
+   "query": "une plage de sable avec une étoile de mer",
+   "targets": [
+    {
+     "media": "images/006_beach_10-star-fish-sea-beach-sand-wallpaper-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 22,
+   "split": "dev",
+   "category": "scene",
+   "query": "une forêt de bambous vue du bas",
+   "targets": [
+    {
+     "media": "images/247_forest_sky-and-bamboo-img2023-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 23,
+   "split": "dev",
+   "category": "scene",
+   "query": "un marché aux fleurs",
+   "targets": [
+    {
+     "media": "images/209_flowers_227-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/210_flowers_228-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/211_flowers_6oclk-to-13h30-market-on-thursday-sunday-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/212_flowers_a-boutique-of-flowers-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/213_flowers_ahb-flowers-mart-shop-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/214_flowers_bratki-w-markecie-ogrodniczym-2025-03-10-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/215_flowers_butique-of-flowers-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/216_flowers_buy-flowers-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/217_flowers_christmas-at-flowers-market-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/218_flowers_city-market-downtown-4609272535-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/219_flowers_city-market-downtown-4609892140-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/220_flowers_city-market-downtown-may-29-4651305876-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/221_flowers_colour-flowers-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/222_flowers_dutch-flowers-2561524742-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/223_flowers_el-fontan-flickr-iagonmi-1-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/224_flowers_flores-mercado-madre-selva-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/225_flowers_flower-bouquets-at-the-market-2003-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/226_flowers_flower-market-bogura-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/227_flowers_flower-market-at-strelnicni-street-in-cesky-tesi.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 24,
+   "split": "dev",
+   "category": "scene",
+   "query": "un coucher de soleil sur la mer",
+   "targets": [
+    {
+     "media": "images/007_beach_10pantai-dalit-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/008_beach_11pantai-dalit-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/010_beach_12pantai-dalit-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/011_beach_13pantai-dalit-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/012_beach_14pantai-dalit-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/013_beach_15pantai-dalit-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/448_sunset_500px-photo-212802873-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/449_sunset_500px-photo-212802887-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/450_sunset_500px-photo-25122257-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/451_sunset_500px-photo-30735643-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 25,
+   "split": "dev",
+   "category": "scene",
+   "query": "une gare ferroviaire la nuit",
+   "targets": [
+    {
+     "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+     "t0": 0.0,
+     "t1": 80.43
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 26,
+   "split": "dev",
+   "category": "scene",
+   "query": "un marché de Noël avec des vêtements",
+   "targets": [
+    {
+     "media": "images/303_market_bucharest-christmas-market-2014-06-16015895411-j.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 27,
+   "split": "dev",
+   "category": "scene",
+   "query": "un feu de camp sur la neige au coucher du soleil",
+   "targets": [
+    {
+     "media": "images/444_sunset_22-05-2022-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 28,
+   "split": "dev",
+   "category": "scene",
+   "query": "une averse sur une ville",
+   "targets": [
+    {
+     "media": "videos/052_weather_pouring-down-in-wikimania-2017-webm.webm",
+     "t0": 0.0,
+     "t1": 76.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 29,
+   "split": "dev",
+   "category": "scene",
+   "query": "une plage tropicale vue du ciel",
+   "targets": [
+    {
+     "media": "images/017_beach_20140907-114910-jpg-218976057-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/054_nature_aerial-view-of-sand-beach-top-view-sea-waves-dro.webm",
+     "t0": 0.0,
+     "t1": 55.92
+    },
+    {
+     "media": "videos/055_nature_aerial-views-of-lovina-beach-bali-indonesia-webm.webm",
+     "t0": 0.0,
+     "t1": 120.97
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 30,
+   "split": "dev",
+   "category": "scene",
+   "query": "l'intérieur bondé d'un tramway",
+   "targets": [
+    {
+     "media": "images/483_tram_tatra-t4d-m1-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 31,
+   "split": "test",
+   "category": "scene",
+   "query": "la pluie tombe sur la végétation",
+   "targets": [
+    {
+     "media": "videos/051_weather_averse-de-pluie-webm.webm",
+     "t0": 0.0,
+     "t1": 61.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 32,
+   "split": "test",
+   "category": "scene",
+   "query": "un village enneigé vu du ciel",
+   "targets": [
+    {
+     "media": "videos/053_weather_january-drone-snow-webm.webm",
+     "t0": 0.0,
+     "t1": 99.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 33,
+   "split": "test",
+   "category": "scene",
+   "query": "des immeubles parisiens sous la neige qui tombe",
+   "targets": [
+    {
+     "media": "videos/049_weather_2013-01-20-neige-paris-01-ogv.webm",
+     "t0": 0.0,
+     "t1": 59.9
+    },
+    {
+     "media": "videos/050_weather_2013-01-20-neige-paris-02-ogv.webm",
+     "t0": 0.0,
+     "t1": 59.9
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 34,
+   "split": "test",
+   "category": "scene",
+   "query": "un marché couvert avec des étals",
+   "targets": [
+    {
+     "media": "images/288_market_2016-pasar-pabean-coffee-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/290_market_20200703-shuk-hatikva-tel-aviv-july-2020-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/301_market_belgrade-fruit-market-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/302_market_bosnyak-square-market-on-sunday-2017-zuglo-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 35,
+   "split": "test",
+   "category": "scene",
+   "query": "une plage balayée par les vagues",
+   "targets": [
+    {
+     "media": "images/003_beach_docil-y-dulce-como-nunca-antes-manso-tocare-tu-d.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/015_beach_1pantai-shahbandar-bj-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/018_beach_20160317-104537a-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/054_nature_aerial-view-of-sand-beach-top-view-sea-waves-dro.webm",
+     "t0": 0.0,
+     "t1": 55.92
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 36,
+   "split": "test",
+   "category": "scene",
+   "query": "une forêt dans la brume",
+   "targets": [
+    {
+     "media": "images/249_forest_panoramio-2538-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/255_forest_03-alexander-tarasenkov-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/259_forest_20-2015-04-18-cropped-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/260_forest_20-2015-04-18-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/265_forest_20160918062627-morning-mist-at-my-campsite-near-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/058_nature_foggy-day-of-hyrcanian-forest-of-iran-webm.webm",
+     "t0": 0.0,
+     "t1": 111.71
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 37,
+   "split": "test",
+   "category": "scene",
+   "query": "un marché de nuit éclairé",
+   "targets": [
+    {
+     "media": "images/226_flowers_flower-market-bogura-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/292_market_a-old-men-local-store-under-the-briage-at-tsuen-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/033_street_carbon-night-market-1-webm.webm",
+     "t0": 0.0,
+     "t1": 31.78
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 38,
+   "split": "test",
+   "category": "scene",
+   "query": "un marché de fromages néerlandais",
+   "targets": [
+    {
+     "media": "videos/030_street_the-cheese-testers-holland-s-last-cheese-market-.webm",
+     "t0": 0.0,
+     "t1": 173.92
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 39,
+   "split": "test",
+   "category": "scene",
+   "query": "un terrain de jeu désert",
+   "targets": [
+    {
+     "media": "images/363_playground_a-bit-lost-94234357-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/369_playground_amplus-academy-playground-october-2023-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 40,
+   "split": "test",
+   "category": "scene",
+   "query": "un coucher de soleil sur un lac",
+   "targets": [
+    {
+     "media": "images/438_sunset_0203he-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/439_sunset_0204he-autumn-in-saint-petersburg-sunset-over-a-.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/442_sunset_20241006-165629-my-home-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/447_sunset_500px-photo-134652107-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 41,
+   "split": "dev",
+   "category": "action",
+   "query": "un chien qui saute dans un champ",
+   "targets": [
+    {
+     "media": "images/193_dog_18-year-old-windsprite-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 42,
+   "split": "dev",
+   "category": "action",
+   "query": "des chevaux au galop dans un pré",
+   "targets": [
+    {
+     "media": "images/284_horse_apassionata-gefahrten-des-lichts-44030836411-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/043_animals_horses-running-in-a-pasture-webm.webm",
+     "t0": 0.0,
+     "t1": 67.51
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 43,
+   "split": "dev",
+   "category": "action",
+   "query": "un chat qui joue avec des jouets colorés",
+   "targets": [
+    {
+     "media": "images/100_cat_a-cat-and-some-toys-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 44,
+   "split": "dev",
+   "category": "action",
+   "query": "une femme qui cuisine devant une marmite au feu de bois",
+   "targets": [
+    {
+     "media": "images/161_cooking_baaka-woman-cooking-in-a-temporary-forest-camp-d.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 45,
+   "split": "dev",
+   "category": "action",
+   "query": "des enfants qui dansent en costume traditionnel sur scène",
+   "targets": [
+    {
+     "media": "images/149_concert_jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/150_concert_jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/151_concert_jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 46,
+   "split": "dev",
+   "category": "action",
+   "query": "un homme qui joue du trombone sur scène",
+   "targets": [
+    {
+     "media": "images/389_portrait_16001000424095-scharinska-villan-riksantikvariea.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 47,
+   "split": "dev",
+   "category": "action",
+   "query": "un groupe de jazz qui joue des saxophones",
+   "targets": [
+    {
+     "media": "images/391_portrait_16001000424161-scharinska-villan-riksantikvariea.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 48,
+   "split": "dev",
+   "category": "action",
+   "query": "un batteur qui joue sur scène",
+   "targets": [
+    {
+     "media": "images/392_portrait_16001000424170-scharinska-villan-riksantikvariea.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/393_portrait_16001000424176-scharinska-villan-riksantikvariea.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 49,
+   "split": "dev",
+   "category": "action",
+   "query": "des coureurs cyclistes sur une route de montagne",
+   "targets": [
+    {
+     "media": "images/048_bikes_2021-dc-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/049_bikes_2022-dc-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 50,
+   "split": "dev",
+   "category": "action",
+   "query": "un chien qui court dans la neige",
+   "targets": [
+    {
+     "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+     "t0": 11.0,
+     "t1": 135.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 51,
+   "split": "test",
+   "category": "action",
+   "query": "un chien assis sur une plage",
+   "targets": [
+    {
+     "media": "images/202_dog_a-dog-and-the-beach-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/037_animals_a-happy-dog-on-a-papuan-beach-webm.webm",
+     "t0": 47.0,
+     "t1": 76.87
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 52,
+   "split": "test",
+   "category": "action",
+   "query": "un chat qui joue avec un smartphone",
+   "targets": [
+    {
+     "media": "videos/048_animals_finchen-smartphone-01-1-ies-webm.webm",
+     "t0": 0.0,
+     "t1": 124.78
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 53,
+   "split": "test",
+   "category": "action",
+   "query": "une personne qui fait du vélo sur une route de campagne",
+   "targets": [
+    {
+     "media": "images/036_bicycle_fietspad-t-loo-bij-de-drentsche-aa-37180667970-j.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/054_bikes_a-cyclist-in-zieleniec-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 54,
+   "split": "test",
+   "category": "action",
+   "query": "un musicien qui joue de la guitare en plein air",
+   "targets": [
+    {
+     "media": "images/380_portrait_a-bass-guitar-player-in-nature-iranian-bassist-p.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/381_portrait_a-bass-guitar-player-in-nature-iranian-bassist-p.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/382_portrait_a-bass-guitar-player-in-nature-iranian-bassist-p.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/383_portrait_a-lead-electronic-guitar-player-in-the-iranian-b.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/384_portrait_a-lead-electronic-guitar-player-in-the-iranian-b.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/388_portrait_a-young-electronic-guitar-player-playing-in-natu.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 55,
+   "split": "test",
+   "category": "action",
+   "query": "un cheval brun qui broute dans un pré",
+   "targets": [
+    {
+     "media": "images/271_horse_30-year-old-icelandic-horse-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/273_horse_500px-photo-58925846-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/278_horse_a-cheval-en-estivage-pres-de-l-ar-du-tsan-dsc-07.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/279_horse_a-horse-grazing-in-the-sunshine-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 56,
+   "split": "test",
+   "category": "action",
+   "query": "des piétons qui traversent sur un passage piéton",
+   "targets": [
+    {
+     "media": "images/172_crosswalk_respect-the-crosswalk-flickr-diego3336-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/179_crosswalk_atardecer-neco-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/183_crosswalk_bipede-15435470679-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/185_crosswalk_busiest-pedestrian-crossing-of-america-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/186_crosswalk_campaign-for-healthy-feet-ealing-1963-wellcome-l.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 57,
+   "split": "test",
+   "category": "action",
+   "query": "un cuisinier qui prépare des takoyaki",
+   "targets": [
+    {
+     "media": "videos/072_food_man-bakt-takoyaki-s-in-het-restaurantje-takomasa.webm",
+     "t0": 0.0,
+     "t1": 120.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 58,
+   "split": "test",
+   "category": "action",
+   "query": "une personne qui découpe des pâtes fraîches",
+   "targets": [
+    {
+     "media": "videos/071_food_ravioli-ricotta-e-spinaci-webm.webm",
+     "t0": 0.0,
+     "t1": 116.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 59,
+   "split": "test",
+   "category": "action",
+   "query": "un cuisinier qui fait cuire du poisson à la poêle",
+   "targets": [
+    {
+     "media": "videos/070_food_cooking-salmon-20200410-141528-webm.webm",
+     "t0": 0.0,
+     "t1": 58.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 60,
+   "split": "test",
+   "category": "action",
+   "query": "un enfant qui glisse sur un toboggan",
+   "targets": [
+    {
+     "media": "images/368_playground_allison-bouganim-wax-that-ass-13-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 61,
+   "split": "dev",
+   "category": "relation",
+   "query": "un chat sous un parapluie rouge",
+   "targets": [
+    {
+     "media": "images/494_umbrella_2020-04-23-18-57-29-a-calico-cat-investigating-a.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/495_umbrella_2020-04-23-18-57-31-a-tabby-cat-and-calico-cat-i.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 62,
+   "split": "dev",
+   "category": "relation",
+   "query": "une personne en rouge promène un chien en laisse dans la neige",
+   "targets": [
+    {
+     "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+     "t0": 11.0,
+     "t1": 135.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 63,
+   "split": "dev",
+   "category": "relation",
+   "query": "un train qui passe au-dessus d'une route",
+   "targets": [
+    {
+     "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+     "t0": 0.0,
+     "t1": 69.6
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 64,
+   "split": "dev",
+   "category": "relation",
+   "query": "un tramway devant un McDonald's",
+   "targets": [
+    {
+     "media": "videos/006_transport_gm-8-straenbahn-gmunden-08-07-2018-jh79-z-z6g-we.webm",
+     "t0": 7.0,
+     "t1": 23.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 65,
+   "split": "dev",
+   "category": "relation",
+   "query": "un homme posant sur un pont de bois dans la forêt",
+   "targets": [
+    {
+     "media": "images/067_bridge_rppc-from-gs-jean-smith-a-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 66,
+   "split": "dev",
+   "category": "relation",
+   "query": "des passagers dans une barque sur une rivière",
+   "targets": [
+    {
+     "media": "images/405_river_a-boat-man-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/407_river_a-fisherman-02-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/417_river_agusan-river-chronicles-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 67,
+   "split": "dev",
+   "category": "relation",
+   "query": "un chien derrière une clôture",
+   "targets": [
+    {
+     "media": "images/205_dog_a-dog-with-a-thick-coat-peers-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 68,
+   "split": "dev",
+   "category": "relation",
+   "query": "un cheval avec un homme en costume blanc",
+   "targets": [
+    {
+     "media": "images/270_horse_216-m-v-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 69,
+   "split": "dev",
+   "category": "relation",
+   "query": "des personnes assises à une terrasse avec des parasols",
+   "targets": [
+    {
+     "media": "images/486_umbrella_16-4-14-lisbon-31-13905970821-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/503_umbrella_9-8-20-2-tabor-126-50208544788-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 70,
+   "split": "dev",
+   "category": "relation",
+   "query": "une silhouette d'homme au coucher du soleil avec un oiseau en vol",
+   "targets": [
+    {
+     "media": "images/386_portrait_silhouette-image-of-a-young-iranian-man-07-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 71,
+   "split": "test",
+   "category": "relation",
+   "query": "un chat à la fenêtre",
+   "targets": [
+    {
+     "media": "images/098_cat_a-black-and-white-cat-in-yerevan-armenia-at-nigh.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 72,
+   "split": "test",
+   "category": "relation",
+   "query": "deux bus dans la même rue",
+   "targets": [
+    {
+     "media": "images/086_bus_2010-orion-vii-ng-hev-and-2022-novabus-lfs-8778-.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 73,
+   "split": "test",
+   "category": "relation",
+   "query": "un bus suivi par une voiture noire",
+   "targets": [
+    {
+     "media": "images/093_bus_2020-hino-hs2arxl-utf-kkb-1698-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 74,
+   "split": "test",
+   "category": "relation",
+   "query": "un panneau routier planté dans un paysage",
+   "targets": [
+    {
+     "media": "images/471_traffic_sign-1100795-dingle-peninsula-co-kerry-ireland-j.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 75,
+   "split": "test",
+   "category": "relation",
+   "query": "un cheval dans un pré clôturé",
+   "targets": [
+    {
+     "media": "images/271_horse_30-year-old-icelandic-horse-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/273_horse_500px-photo-58925846-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 76,
+   "split": "test",
+   "category": "relation",
+   "query": "un train qui quitte la gare",
+   "targets": [
+    {
+     "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+     "t0": 0.0,
+     "t1": 45.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 77,
+   "split": "test",
+   "category": "relation",
+   "query": "un chat dans un magasin de souvenirs",
+   "targets": [
+    {
+     "media": "images/101_cat_a-cat-guarding-a-souvenir-shop-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 78,
+   "split": "test",
+   "category": "relation",
+   "query": "des oiseaux sur une plage",
+   "targets": [
+    {
+     "media": "videos/060_nature_geese-1280675-dingle-peninsula-co-kerry-ireland-.webm",
+     "t0": 0.0,
+     "t1": 35.43
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 79,
+   "split": "test",
+   "category": "relation",
+   "query": "une fresque murale au-dessus d'une voiture garée",
+   "targets": [
+    {
+     "media": "images/428_street_bielsko-biaa-ulica-wyzwolenia-mural-pasterz-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 80,
+   "split": "test",
+   "category": "relation",
+   "query": "un pont qui enjambe une rivière",
+   "targets": [
+    {
+     "media": "images/065_bridge_lehon-4839575341-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/066_bridge_riversofsabah-sungaiporing-02-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/070_bridge_vrijtlandbrug-p1080965-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/074_bridge_02-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/075_bridge_jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/035_street_frontera-mexico-belice-webm.webm",
+     "t0": 0.0,
+     "t1": 61.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 81,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un bus et un cycliste dans la même rue",
+   "targets": [
+    {
+     "media": "images/089_bus_2011-lfs-8077-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 82,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un train léger circulant sur un viaduc au-dessus d'une route",
+   "targets": [
+    {
+     "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+     "t0": 0.0,
+     "t1": 69.6
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 83,
+   "split": "dev",
+   "category": "complexe",
+   "query": "des vélos attachés à une grille",
+   "targets": [
+    {
+     "media": "images/021_bicycle_bike-2955899668-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 84,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un défilé de tramways historiques devant des spectateurs",
+   "targets": [
+    {
+     "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+     "t0": 0.0,
+     "t1": 203.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 85,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un train qui traverse un passage à niveau",
+   "targets": [
+    {
+     "media": "videos/013_transport_neratovice-mladeznicka-prejezd-loko-740-autobus-.webm",
+     "t0": 0.0,
+     "t1": 40.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 86,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un étal de marché sous un grand parasol coloré",
+   "targets": [
+    {
+     "media": "images/291_market_500px-photo-30179521-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/426_street_bata-street-market-panoramio-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 87,
+   "split": "dev",
+   "category": "complexe",
+   "query": "des enfants qui jouent sur un terrain de jeu avec un adulte",
+   "targets": [
+    {
+     "media": "images/366_playground_a-young-child-sits-joyfully-on-a-colorful-seesaw.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/368_playground_allison-bouganim-wax-that-ass-13-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/370_playground_ao2-8789-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/372_playground_art-ladislav-kopunec-univerzon-photo-original-70.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 88,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un chat et une personne sur un lit",
+   "targets": [
+    {
+     "media": "images/109_cat_arthur-kehler-8-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 89,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un marché aux fleurs animé dans une rue",
+   "targets": [
+    {
+     "media": "images/209_flowers_227-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/223_flowers_el-fontan-flickr-iagonmi-1-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/227_flowers_flower-market-at-strelnicni-street-in-cesky-tesi.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 90,
+   "split": "dev",
+   "category": "complexe",
+   "query": "un bus et une voiture la nuit",
+   "targets": [
+    {
+     "media": "videos/020_transport_2026-03-21-crossroads-berlin-zoological-garden-s.webm",
+     "t0": 0.0,
+     "t1": 144.83
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 91,
+   "split": "test",
+   "category": "complexe",
+   "query": "des chevaux montés par des cavaliers",
+   "targets": [
+    {
+     "media": "images/014_beach_170602-g-xx000-104-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/284_horse_apassionata-gefahrten-des-lichts-44030836411-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 92,
+   "split": "test",
+   "category": "complexe",
+   "query": "une personne qui tient un chien en laisse",
+   "targets": [
+    {
+     "media": "images/194_dog_230705-nvwg-portland-0310-53025872325-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/197_dog_5ptf-tudora-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/207_dog_a-girl-and-a-dog-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+     "t0": 11.0,
+     "t1": 135.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 93,
+   "split": "test",
+   "category": "complexe",
+   "query": "un chien près d'un fauteuil roulant",
+   "targets": [
+    {
+     "media": "images/194_dog_230705-nvwg-portland-0310-53025872325-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 94,
+   "split": "test",
+   "category": "complexe",
+   "query": "une fille qui promène son chien en ville",
+   "targets": [
+    {
+     "media": "images/207_dog_a-girl-and-a-dog-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 95,
+   "split": "test",
+   "category": "complexe",
+   "query": "un étal de fruits et légumes colorés",
+   "targets": [
+    {
+     "media": "images/291_market_500px-photo-30179521-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/301_market_belgrade-fruit-market-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/422_street_a-market-in-assam-ajtj-dscn7890-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/427_street_bd-bazaar-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/430_street_can-tho-city-street-market-vegetable-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/431_street_catacamas-market-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 96,
+   "split": "test",
+   "category": "complexe",
+   "query": "un peloton de coureurs cyclistes sur la route",
+   "targets": [
+    {
+     "media": "images/048_bikes_2021-dc-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/049_bikes_2022-dc-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/052_bikes_2a-etapa-del-tour-de-francia-2023-en-vitoria-gas.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 97,
+   "split": "test",
+   "category": "complexe",
+   "query": "un homme avec un parapluie dans une rue mouillée",
+   "targets": [
+    {
+     "media": "images/502_umbrella_500px-photo-5520369-jpeg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 98,
+   "split": "test",
+   "category": "complexe",
+   "query": "un chat allongé sur un lit",
+   "targets": [
+    {
+     "media": "images/104_cat_a-picture-of-luna-the-cat-of-tubuna-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/113_cat_bengal-cat-sleeping-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 99,
+   "split": "test",
+   "category": "complexe",
+   "query": "des baristas qui préparent du café dans un café",
+   "targets": [
+    {
+     "media": "images/124_coffee_321coffeelocationpendo-jpg.jpg",
+     "t0": null,
+     "t1": null
+    },
+    {
+     "media": "images/125_coffee_321coffeelocationrelias2-jpg.jpg",
+     "t0": null,
+     "t1": null
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 100,
+   "split": "test",
+   "category": "complexe",
+   "query": "un spectacle de danse dans la rue devant des spectateurs",
+   "targets": [
+    {
+     "media": "videos/063_events_2024-10-05-tbilisoba-2024-georgian-dances-near-l.webm",
+     "t0": 0.0,
+     "t1": 50.0
+    }
+   ],
+   "negative": false
+  },
+  {
+   "id": 101,
+   "split": "test",
+   "category": "negative",
+   "query": "un éléphant rose dans un supermarché",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 102,
+   "split": "dev",
+   "category": "negative",
+   "query": "une girafe sur un toit enneigé",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 103,
+   "split": "test",
+   "category": "negative",
+   "query": "un sous-marin jaune dans une station de métro",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 104,
+   "split": "dev",
+   "category": "negative",
+   "query": "un ours polaire sur une plage tropicale",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 105,
+   "split": "test",
+   "category": "negative",
+   "query": "une bibliothèque en spirale au milieu d'un désert",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 106,
+   "split": "dev",
+   "category": "negative",
+   "query": "un chameau dans un ascenseur",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 107,
+   "split": "test",
+   "category": "negative",
+   "query": "un vinyle géant posé sur un pont",
+   "targets": [],
+   "negative": true
+  },
+  {
+   "id": 108,
+   "split": "dev",
+   "category": "negative",
+   "query": "un manège de chevaux de bois dans la neige",
+   "targets": [],
+   "negative": true
+  }
+ ]
+}

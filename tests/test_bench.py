@@ -54,6 +54,39 @@ def test_load_and_real_queries_are_valid():
     assert validate_queries(queries) == []
 
 
+def test_benchmark_v2_is_sealed_and_valid():
+    import hashlib
+    from pathlib import Path
+    root = Path("benchmark/v2")
+    sealed = json.loads((root / "SEALED.json").read_text())
+    assert hashlib.sha256((root / "queries.json").read_bytes()).hexdigest() == \
+        sealed["queries_sha256"]
+    assert hashlib.sha256((root / "corpus_manifest.json").read_bytes()).hexdigest() == \
+        sealed["corpus_manifest_sha256"]
+    queries = load_queries(root / "queries.json")
+    assert len(queries) == 108
+    positives = [q for q in queries if not q.get("negative")]
+    negatives = [q for q in queries if q.get("negative")]
+    assert len(positives) == 100 and len(negatives) == 8
+    assert sum(q["split"] == "dev" for q in positives) == 50
+    assert sum(q["split"] == "test" for q in positives) == 50
+    assert validate_queries(queries) == []
+    categories = {q["category"] for q in positives}
+    assert categories == {"objet_attribut", "scene", "action", "relation", "complexe"}
+    manifest = {e["file"] for e in json.loads(
+        (root / "corpus_manifest.json").read_text())}
+    assert len(manifest) == 581
+    video_targets = 0
+    for q in positives:
+        for t in q.get("targets", []):
+            assert t["media"] in manifest
+            if t["t0"] is not None:
+                assert t["t1"] >= t["t0"]
+                video_targets += 1
+    assert video_targets == 32
+    assert sum(len(q.get("targets", [])) for q in positives) == 214
+
+
 def test_match_target_image_and_video_tolerance():
     img_target = {"media": "images/a.jpg", "t0": None, "t1": None}
     assert match_target(_r("images/a.jpg", "image", None, None, None), img_target)

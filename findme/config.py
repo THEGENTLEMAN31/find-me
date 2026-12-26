@@ -6,7 +6,7 @@ CORPUS_DIR = ROOT / "corpus"
 INDEX_DIR = ROOT / "index"
 WEBUI_DIR = Path(__file__).resolve().parent / "webui"
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 SIGLIP_MODEL = "google/siglip2-base-patch16-256"
 EMBED_DIM = 768
@@ -32,15 +32,21 @@ MAX_TRACK_SECONDS = 30.0
 MIN_TRACK_HITS = 2
 MIN_SINGLE_SCORE = 0.90  # une détection isolée n'est gardée que si très sûre
 CROP_MIN_SIDE = 12
-CROP_MAX_SIDE = 320
-CROP_JPEG_QUALITY = 80
-FRAME_MAX_SIDE = 256
-FRAME_JPEG_QUALITY = 72
+CROP_MAX_SIDE = 240
+CROP_JPEG_QUALITY = 62
+FRAME_MAX_SIDE = 192
+FRAME_JPEG_QUALITY = 55
 
 # Recherche / dédoublonnage
 SEARCH_SPACES = ("object", "frame")
 DEDUP_GAP = 2.0
+# Diversification : un seul meilleur extrait par média dans le top-k (mesuré sur dev).
+DEFAULT_MAX_PER_MEDIA = 1
 DEFAULT_TOP = 20
 
 # Schéma logique de l'index (à incrémenter si la structure/les espaces changent)
-INDEX_SCHEMA_VERSION = 2
+INDEX_SCHEMA_VERSION = 3
+# Vecteurs normalisés L2 stockés en int8 (1 octet/dimension) : ~2× plus compact
+# que float16 pour un impact cosinus mesuré négligeable.
+VECTOR_SCALE = 127.0
+QUERY_EXPANSION_WEIGHT = 0.7  # poids de la variante anglaise quand activée

@@ -106,7 +106,7 @@ def sample_index(tmp_path):
     add_segment(idx, v, "object", "person", [0, 0, 0, 1], t0=1.0, t1=3.0, t_best=2.0,
                 frame_seg_id=vf0)
     idx.complete_media(v)
-    idx.set_meta("schema_version", "2")
+    idx.set_meta("schema_version", "3")
     idx.set_meta("embedding_model", "fake-siglip")
     idx.commit()
     yield idx
@@ -136,7 +136,7 @@ def web_server(tmp_path):
     add_segment(idx, v, "object", "car", [0, 0.9, 0.1, 0], t0=4.0, t1=8.0, t_best=6.0,
                 frame_seg_id=vf)
     idx.complete_media(v)
-    idx.set_meta("schema_version", "2")
+    idx.set_meta("schema_version", "3")
     idx.set_meta("embedding_model", "fake-siglip")
     idx.set_meta("corpus_root", str(corpus))
     idx.commit()

@@ -199,6 +199,11 @@ WCAG 2.2 (contrastes, focus visible, reduced motion, cibles tactiles) ;
 recommandations UI de recherche (états vides, skeletons, filtres facettés,
 déduplication visuelle des résultats).
 
+> **Note v2.** Les exigences UX, HTTP, sécurité et accessibilité de D-005 restent
+> valables ; l'interface a été réécrite en React + Vite + TypeScript pour la v2
+> (D-010). Le benchmark de 40 requêtes de D-004 est conservé comme historique ; le
+> protocole v2 est décrit dans D-007.
+
 ---
 
 ## D-006 — Décodage vidéo rapide (ffmpeg + CUDA) pour tenir la cible d'indexation
@@ -246,3 +251,226 @@ fonctionnel mais lent (~20 min/h).
 score `scene`) : https://ffmpeg.org/ffmpeg-filters.html ; accélération matérielle
 ffmpeg : https://trac.ffmpeg.org/wiki/HWAccelIntro ; mesures locales
 `index/stats`, profils cProfile et rapports `benchmark/results/`.
+
+
+---
+
+## D-007 — Benchmark et corpus v2 scellés
+
+**Contexte.** Le benchmark v1 (40 requêtes, 172 médias, 11,9 min de vidéo) avait été
+construit rapidement pour la démo : catégories absentes, pas de négatives, pas
+d'intervalles de confiance, corpus trop petit pour distinguer les améliorations. La
+roadmap v2 demande un benchmark plus robuste et un corpus principalement vidéo
+(2–5 h) + ~500 images, pour un moteur texte → images/vidéos local (pas un RAG).
+
+**Options.**
+1. Réparer les cibles v1 : rejeté (coût élevé, biais conservés).
+2. Construire un corpus v2 Wikimedia Commons « vie urbaine, transports, lieux
+   publics » avec un manifeste exact et des crédits générés.
+3. Ajouter un benchmark v2 séparé, gelé par hash, avec split `dev`/`test` et
+   négatives, et conserver v1 comme historique.
+
+**Choix.** Option 3.
+
+- **Corpus** : 503 images + 78 vidéos = 581 médias, 1 303,4 Mo, 7 505,8 s de vidéo
+  (~2 h 05), 33 thèmes. Manifeste `benchmark/v2/corpus_manifest.json` avec URL exacte
+  de téléchargement et SHA-256 par fichier (hash
+  `f9990b44…5a6c26a`) ; `scripts/fetch_corpus.py --manifest` vérifie les SHA-256.
+  Crédits régénérés dans `docs/CREDITS.md` / `docs/CREDITS.json`.
+- **Requêtes** : 100 positives françaises (50 `dev` / 50 `test`), 5 catégories ×
+  10 par split (`objet_attribut`, `scene`, `action`, `relation`, `complexe`) ; 8
+  négatives séparées (4/4). 214 cibles dont 32 intervalles vidéo (tolérance ±2 s),
+  182 images exhaustives.
+- **Mesures** : R@1/R@5/R@10, mAP@10 multi-cibles, doublons@10, erreur temporelle,
+  rappel cibles vidéo@10, requêtes sans hit@10, IC 95 % bootstrap (2 000 tirages),
+  faux positifs@k et score max médian sur les négatives, latences.
+- **Scellement** : `benchmark/v2/SEALED.json` avec SHA-256 des requêtes
+  (`7a58c81e…20d5f93ca`) et du manifeste ; test pytest d'intégrité ; `test` évalué une
+  seule fois après gel du moteur.
+- Rapport : `benchmark/v2/SEALED.json`, `queries.json`, `corpus_manifest.json`,
+  `results/`.
+
+**Justification.** Le domaine est proche des usages du SPEC (archives, B-roll), le
+détecteur COCO y est pertinent, Wikimedia Commons fournit des médias libres créditées
+en quantité et les requêtes peuvent être variées sans identification de personnes.
+Le split scellé et les négatives séparées évitent le sur-ajustement et rendent les
+écarts visibles ; 2,085 h de vidéo (au lieu de 3–5 h) et 1,3 Go sont un compromis
+assumé pour rester créditable et rapide à télécharger.
+
+**Mesure.** `dev` : R@1 84 %, R@5 98 %, mAP@10 0,871 ; `test` (une seule évaluation) :
+R@1 64 %, R@5 92 %, R@10 96 %, mAP@10 0,691, doublons 0 %, erreur temporelle médiane
+0 s ; négatives FP@10 100 % avec scores bas (0,09–0,14). Les IC 95 % sont larges
+(n=50). Détails dans `TECHNICAL.md` §2, §4.
+
+**Sources.** Wikimedia Commons API et licences par fichier (CC BY, CC BY-SA, CC0,
+domaine public, FAL) ; protocole retrieval (Recall@k, mAP@k multi-cibles, IC bootstrap,
+dédoublonnage par média) ; planches contact de vérification vidéo ; `SPEC.md` §6.
+
+---
+
+## D-008 — Expansion locale FR→EN et diversification par média
+
+**Contexte.** Sur le `dev` v2, les requêtes françaises sont comprises par SigLIP 2
+(multilingue) mais les légendes des images Wikimedia sont majoritairement anglaises et
+les libellés COCO sont anglais. Par ailleurs, sans limite par média, une même vidéo
+longue place plusieurs extraits proches dans le top 10 (doublons sémantiques) et
+ralentit la recherche.
+
+**Options.**
+1. Traduction par service/API ou modèle génératif : exclu (pas de clé, pas de réseau,
+   latence, licence).
+2. Ne rien faire : baseline retenue pour comparaison (`--no-expand`).
+3. Lexique local français → anglais générique + mélange pondéré des embeddings des
+   deux textes (original 0,3 / variante 0,7), sans API.
+4. Diversification : garder le meilleur extrait par média (`DEFAULT_MAX_PER_MEDIA=1`),
+   au lieu de tout laisser dans le top-k (`0`).
+
+**Choix.** Options 3 + 4, mesurées séparément sur `dev` uniquement. Les poids de fusion
+contexte 0,6/0,4 sont conservés tels quels (réglés sur `dev` v1) pour éviter de
+multiplier les réglages. La diversification s'applique aux images et aux vidéos ;
+`--max-per-media 0` désactive la limite.
+
+**Justification.** Aucun appel réseau ni clé API ; embarras de deux textes dans un seul
+batch SigLIP, coût négligeable. La protection des articles anglais (`a`, `the`) évite
+les traductions parasites des requêtes anglaises ; les accents français (`à`, `thé`)
+restent traduits. Le lexique reste générique, sans règle liée à une requête du bench.
+
+**Mesure (`dev`, 50 positives).**
+
+| Configuration | R@1 | R@5 | R@10 | mAP@10 | Sans hit@10 | Recherche médiane |
+|---|---:|---:|---:|---:|---:|---:|
+| Sans expansion (`--no-expand`) | 64,0 % | 94,0 % | 98,0 % | 0,716 | 1 | 77,4 ms |
+| Sans diversification (`--max-per-media 0`) | 84,0 % | 94,0 % | 96,0 % | 0,842 | 2 | 117,7 ms |
+| **Final (expansion + 1/média)** | **84,0 %** | **98,0 %** | **100,0 %** | **0,871** | **0** | **75,4 ms** |
+
+Test scellé (une évaluation) : R@1 64 %, R@5 92 %, R@10 96 %, mAP 0,691, doublons 0 %.
+Rapports : `benchmark/v2/results/dev.json`, `dev-noexpand.json`, `dev-all-segments.json`,
+`test.json`. Tests : `tests/test_query.py`, `tests/test_index.py`.
+
+**Sources.** SigLIP 2 (multilingue, Apache-2.0) ; `findme/query.py`, `findme/index.py`,
+`findme/config.py` ; mesures locales.
+
+---
+
+## D-009 — Index compact : vecteurs int8 et vignettes 192/240 px
+
+**Contexte.** L'index v1 dépassait la cible de taille (≈ 71 Mo/h de vidéo estimé) à
+cause des vecteurs fp16 (1 536 octets/vecteur) et de vignettes plus grandes. Le corpus
+v2 (2,085 h de vidéo, 503 images) devait viser ≤ 50 Mo/h vidéo sans dégrader la
+qualité mesurée.
+
+**Options.**
+1. Garder fp16 + vignettes actuelles : taille ~2× supérieure, cible non tenue.
+2. Quantifier les vecteurs en int8 (échelle 127, ±127) et réduire les vignettes
+   (frames 192 px q55, crops 240 px q62).
+3. Compression DB (VACUUM/page_size) ou suppression des crops : gain limité ou perte
+   d'information.
+
+**Choix.** Option 2 : `INDEX_SCHEMA_VERSION=3`, `VECTOR_ENCODING="int8"`,
+`VECTOR_SCALE=127` ; `CROP_MAX_SIDE=240`, `CROP_JPEG_QUALITY=62`,
+`FRAME_MAX_SIDE=192`, `FRAME_JPEG_QUALITY=55`. Les anciens index (schéma 2) sont
+refusés avec un message demandant `--reset`.
+
+**Justification.** Un vecteur normalisé quantifié sur 8 bits perd très peu en cosinus
+tout en divisant par deux la taille des vecteurs ; les vignettes servent à l'affichage
+et au crop, pas au ré-encodage (les embeddings sont stockés). La réindexation complète
+v2 reste rapide (~8 min) et reproductible.
+
+**Mesure.** Index final : **71,37 Mo** (14,67 Mo base + 56,70 Mo vignettes) pour
+2,085 h de vidéo + 503 images. Part vidéo : 46,56 Mo vignettes + 9,79 Mo vecteurs
+= 56,35 Mo → **27,0 Mo/h** (cible ≤ 50 Mo/h tenue) ; ensemble 34,2 Mo/h. Qualité :
+cosinus fp32 ↔ int8 déquantifié **0,9980** en moyenne (min 0,9979) sur 48 crops réels.
+Métriques `dev`/`test` avec l'index int8 : 84 % / 98 % / 100 % mAP 0,871 (`dev`),
+64 % / 92 % / 96 % mAP 0,691 (`test`). Tests : `test_vectors_are_stored_int8`.
+
+**Sources.** Quantification int8 scalaire (échelle 127) ; mesures locales
+`index/`, `findme/index.py`, `benchmark/v2/results/`.
+
+---
+
+## D-010 — Interface React/Vite/TypeScript et design system « salle de projection »
+
+**Contexte.** L'UI v1 (HTML/CSS/JS statique) gérait déjà recherche, filtres, modale et
+lecteur, mais la roadmap v2 demande l'overlay de bounding boxes, un lecteur synchronisé
+sur `t_best`, des facettes/URL, des états complets, un design system documenté et une
+vérification visuelle. Le front grossit et doit rester 100 % local (aucun CDN) et
+maintenable.
+
+**Options.**
+1. Continuer en JS statique : simple mais duplication d'état (URL, résultats, modale,
+   boîtes) de plus en plus difficile à tester.
+2. React + Vite + TypeScript, compilation dans `findme/webui/` versionné, sans
+   bibliothèque UI ni routeur, polices libres auto-hébergées.
+3. Framework avec CDN ou composants tiers : exclu (CSP `default-src 'self'`, poids,
+   appels externes).
+
+**Choix.** Option 2. Sources dans `frontend/` (React 19, Vite 7, TypeScript 5.8) ;
+bundle compilé dans `findme/webui/` (`index.html`, `favicon.svg`,
+`assets/index-<hash>.js|css`, WOFF2 hachés) ; design system **salle de projection**
+documenté dans `DESIGN.md` (tokens, contrastes ≥ 4,5:1, typographies Bricolage
+Grotesque / Instrument Sans / IBM Plex Mono sous OFL 1.1 dans
+`frontend/src/assets/fonts/`, licences versionnées, voir `docs/FONTS.md`).
+Endpoints serveur ajoutés : `/assets/*`, `/favicon.svg`, `/api/frame/<seg_id>` ;
+CSP inchangée sur le principe (`default-src 'self'`, `object-src 'none'`,
+`frame-ancestors 'none'`). Overlay de boîtes SVG (segment sélectionné en ambre, autres
+boîtes de la frame en menthe pointillée, option « toutes les boîtes »), modale avec
+`inert`, focus trap/restauration, Échap/←/→, lecteur vidéo seek `t_best`, lecture bornée
+et boucle, états chargement/erreur/vide, filtres + facettes dans l'URL.
+
+**Justification.** React simplifie la gestion d'état composable (URL ↔ filtres ↔
+résultats ↔ modale ↔ frame/boxes) et le typage ; Vite produit un bundle statique
+compact sans CDN ; `findme/webui/` versionné garde la démo « une commande » sans Node
+à l'exécution ; la CI reconstruit et vérifie l'absence de divergence. Les polices sont
+auto-hébergées pour garantir la CSP et l'usage hors ligne.
+
+**Mesure.** `npm run build` (tsc + Vite) ~1,3 s ; 8 captures Playwright desktop/mobile
+(`docs/screenshots/01…08`), vérifications : 0 erreur console, 0 requête externe,
+`inert` posé/retiré, focus restauré, `currentTime` vidéo sur `t_best`, overlay SVG
+présent, contraste des tokens ≥ 4,5:1 ; 80 tests pytest dont assets/polices/CSP/
+`/api/frame` ; job CI `frontend`.
+
+**Sources.** Skills `.opencode/skills/frontend-design` et
+`.opencode/skills/awesome-design` (inspiration, sans cloner de marque) ; WAI-ARIA
+Authoring Practices (dialog), WCAG 2.2 AA ; Google Fonts (Bricolage Grotesque,
+Instrument Sans, IBM Plex Mono, OFL 1.1).
+
+---
+
+## D-011 — Détecteur open-vocab : non retenu, Faster R-CNN conservé
+
+**Contexte.** La roadmap v2 demandait de conserver Faster R-CNN MobileNetV3 320 comme
+baseline et d'étudier séparément un détecteur open-vocab (ex. OWLv2 / OWL-ViT) sur
+`dev`, avec VRAM ≤ 3,5 Go, latence, licence et gain mesurés avant toute adoption.
+
+**Options envisagées.**
+1. Remplacer Faster R-CNN par un détecteur open-vocab au moment de l'indexation, avec
+   un vocabulaire fixe (classes génériques) : le choix du vocabulaire redevient un
+   réglage, et on perd la propriété open-vocab au bénéfice d'une simple amélioration
+   de classes.
+2. Détecter à la requête sur les 14 716 segments (ou sur les frames candidates) :
+   le détecteur open-vocab doit encoder texte + image pour chaque segmentation ;
+   plusieurs centaines de ms par image sur 4 Go → très loin de la cible ≤ 1 s.
+3. Étudier OWLv2-base-patch16-ensemble (Apache-2.0, ~600 Mo) sur `dev` pour mesurer
+   VRAM/latence/gain avant décision.
+
+**Constat de l'étude.** Le téléchargement des poids OWLv2 dans l'environnement de
+mesure a été interrompu (1,6 Mo obtenus en 150 s, accès Hugging Face très lent) ;
+aucune mesure VRAM/latence fiable n'a donc pu être produite dans ce cycle. L'analyse
+d'architecture (option 2) exclut de toute façon une détection par requête à ≤ 1 s, et
+l'option 1 ne serait justifiée que par un gain mesuré sur `dev` qui reste à établir.
+
+**Décision.** Conserver Faster R-CNN MobileNetV3 Large 320 FPN (COCO, 20 détections
+max, seuil 0,45) pour la v2 ; ne pas intégrer de détecteur open-vocab sans mesure
+préalable sur `dev`. Étude à reprendre dans un environnement où les poids sont
+disponibles : charger OWLv2-base en fp16, mesurer pic VRAM (cible ≤ 3,5 Go), latence
+par image (GPU 4 Go), qualité open-vocab sur les cibles `dev` (rappel des concepts
+hors COCO), puis décider séparément. Le reste du moteur (SigLIP 2 sur crops et
+frames) fournit déjà une recherche ouverte sur les régions détectées.
+
+**Justification.** Pas d'adoption sans mesure ; priorité donnée aux gains déjà
+mesurés (expansion, diversification, int8, UI) et au respect des 4 Go de VRAM.
+L'écart est documenté dans `README.md` et `TECHNICAL.md`.
+
+**Sources.** Roadmap v2 ; papiers OWL-ViT / OWLv2 (licences Apache-2.0 à vérifier sur
+la fiche modèle) ; contrainte matérielle RTX 3050 4 Go ; journal de téléchargement
+local.

@@ -1,0 +1,4492 @@
+{
+  "config": {
+    "split": "dev",
+    "top_k": 10,
+    "spaces": "both",
+    "fusion": "context",
+    "weights": null,
+    "dedup": true,
+    "max_per_media": null,
+    "tolerance_s": 2.0,
+    "expansion": true,
+    "expansion_weight": null
+  },
+  "summary": {
+    "queries": 50,
+    "queries_total": 54,
+    "R@1": 0.84,
+    "R@5": 0.94,
+    "R@10": 0.96,
+    "mAP@10": 0.8416244708994709,
+    "duplicates@10": 0.0,
+    "temporal_error_median_s": 0.0,
+    "temporal_errors_n": 12,
+    "latency_embed_ms_median": 8.598535510827787,
+    "latency_search_ms_median": 117.65177799679805,
+    "latency_search_ms_p95": 122.60474314243763,
+    "latency_total_ms_median": 126.31474349473137,
+    "latency_total_ms_p95": 131.92395873920756,
+    "ci95": {
+      "R@1": [
+        0.7395,
+        0.94
+      ],
+      "R@5": [
+        0.88,
+        1.0
+      ],
+      "R@10": [
+        0.9,
+        1.0
+      ],
+      "mAP@10": [
+        0.7594350595238095,
+        0.9166378373015871
+      ]
+    },
+    "by_category": {
+      "action": {
+        "n": 10,
+        "R@1": 0.8,
+        "R@5": 0.9,
+        "R@10": 0.9,
+        "mAP@10": 0.7666666666666667,
+        "duplicates@10": 0.0
+      },
+      "complexe": {
+        "n": 10,
+        "R@1": 0.7,
+        "R@5": 1.0,
+        "R@10": 1.0,
+        "mAP@10": 0.7371527777777778,
+        "duplicates@10": 0.0
+      },
+      "objet_attribut": {
+        "n": 10,
+        "R@1": 0.9,
+        "R@5": 1.0,
+        "R@10": 1.0,
+        "mAP@10": 0.9426666666666665,
+        "duplicates@10": 0.0
+      },
+      "relation": {
+        "n": 10,
+        "R@1": 0.9,
+        "R@5": 0.9,
+        "R@10": 0.9,
+        "mAP@10": 0.9,
+        "duplicates@10": 0.0
+      },
+      "scene": {
+        "n": 10,
+        "R@1": 0.9,
+        "R@5": 0.9,
+        "R@10": 1.0,
+        "mAP@10": 0.8616362433862435,
+        "duplicates@10": 0.0
+      }
+    },
+    "video_target_recall@10_mean": 0.9583333333333334,
+    "queries_without_hit@10": 2,
+    "negatives": {
+      "n": 4,
+      "false_positive@1": 1.0,
+      "false_positive@5": 1.0,
+      "false_positive@10": 1.0,
+      "top_score_median": 0.13650495558977127
+    }
+  },
+  "queries": [
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 1,
+      "split": "dev",
+      "query": "un lévrier gris assis sur un plancher",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un lévrier gris assis sur un plancher",
+        "grey greyhound sitting on floor"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 246.43855800968595,
+      "search_ms": 400.8570729929488,
+      "total_ms": 647.2956310026348,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.158,
+          "media": "images/190_dog_louie-the-italian-greyhound-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.094,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 71.071,
+          "t_end": 71.071,
+          "t_best": 71.071,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.0903,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 148.023,
+          "t_end": 148.023,
+          "t_best": 148.023,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0871,
+          "media": "images/196_dog_555chris9275-dog-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0827,
+          "media": "videos/047_animals_dog-mirror-test-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 50.057,
+          "t_end": 50.057,
+          "t_best": 50.057,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 0.5,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 2,
+      "id": 2,
+      "split": "dev",
+      "query": "une bicyclette blanche sur fond blanc",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "une bicyclette blanche sur fond blanc",
+        "white bicycle on white background"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.656310004880652,
+      "search_ms": 117.31421001604758,
+      "total_ms": 125.97052002092823,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1092,
+          "media": "videos/031_street_ceagesp-um-dos-maiores-mercados-atacadistas-da-a.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 143.147,
+          "t_end": 143.147,
+          "t_best": 143.147,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1038,
+          "media": "images/033_bicycle_eremo-disc-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "bicycle"
+        },
+        {
+          "rank": 3,
+          "score": 0.0997,
+          "media": "videos/031_street_ceagesp-um-dos-maiores-mercados-atacadistas-da-a.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 0.004,
+          "t_end": 0.004,
+          "t_best": 0.004,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0937,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 26.0,
+          "t_end": 27.0,
+          "t_best": 27.0,
+          "label": "bicycle"
+        },
+        {
+          "rank": 5,
+          "score": 0.0888,
+          "media": "videos/030_street_the-cheese-testers-holland-s-last-cheese-market-.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 167.004,
+          "t_end": 167.004,
+          "t_best": 167.004,
+          "label": "bicycle"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 3,
+      "split": "dev",
+      "query": "un chat noir sur un banc la nuit",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un chat noir sur un banc la nuit",
+        "black cat on bench at night"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.4669959906023,
+      "search_ms": 115.56119000306353,
+      "total_ms": 124.02818599366583,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.2044,
+          "media": "images/099_cat_a-black-cat-in-tbilisi-georgia-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1101,
+          "media": "images/096_cat_20251215-dont-make-me-laugh-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "tv"
+        },
+        {
+          "rank": 3,
+          "score": 0.0997,
+          "media": "videos/059_nature_belhaven-bay-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 22.022,
+          "t_end": 22.022,
+          "t_best": 22.022,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0994,
+          "media": "videos/059_nature_belhaven-bay-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 14.014,
+          "t_end": 14.014,
+          "t_best": 14.014,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0876,
+          "media": "images/098_cat_a-black-and-white-cat-in-yerevan-armenia-at-nigh.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 4,
+      "split": "dev",
+      "query": "un coffre en bois sculpté exposé dans un musée",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un coffre en bois sculpté exposé dans un musée",
+        "chest in wood carved displayed in museum"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.728282002266496,
+      "search_ms": 116.17080998257734,
+      "total_ms": 124.89909198484384,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.2222,
+          "media": "images/309_museum_intricately-carved-dark-wood-chest-museum-adat-m.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1558,
+          "media": "images/308_museum_beautiful-tepak-sireh-museum-aadat-malaysia-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1238,
+          "media": "images/321_museum_tepak-sirih-museum-aadat-malaysia-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1228,
+          "media": "images/320_museum_tepak-sirih-museum-adat-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1101,
+          "media": "images/316_museum_royal-seal-of-sultan-sulaiman-museum-adat-malays.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 0.9266666666666667,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 5,
+      "split": "dev",
+      "query": "une pierre gravée d'inscriptions dans un musée",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "une pierre gravée d'inscriptions dans un musée",
+        "stone engraved inscriptions in museum"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.43562898808159,
+      "search_ms": 116.8056660098955,
+      "total_ms": 125.24129499797709,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1595,
+          "media": "images/318_museum_satvahana-inscription-1st-century-bce-distt-jaba.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1481,
+          "media": "images/315_museum_parmara-inscription-circa-13th-century-bhatgaon-.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1262,
+          "media": "images/317_museum_royal-seal-museum-adat-malaysia-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "bench"
+        },
+        {
+          "rank": 4,
+          "score": 0.1257,
+          "media": "images/306_museum_batu-batikam-batu-baling-museum-adat-malaysia-jp.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 5,
+          "score": 0.1257,
+          "media": "images/307_museum_batu-bersurat-inscribed-stone-of-terengganu-date.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 6,
+      "split": "dev",
+      "query": "un pull en laine à motifs dans un marché de Noël",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un pull en laine à motifs dans un marché de Noël",
+        "wool patterned sweater in christmas market"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.57243500649929,
+      "search_ms": 115.11904702638276,
+      "total_ms": 123.69148203288205,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1752,
+          "media": "images/303_market_bucharest-christmas-market-2014-06-16015895411-j.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 2,
+          "score": 0.104,
+          "media": "images/420_street_500px-photo-41330756-jpeg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.097,
+          "media": "images/418_street_wankani-markana-qhatuna-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 4,
+          "score": 0.0821,
+          "media": "images/239_food_bread-vendors-in-uzbekistan-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 5,
+          "score": 0.0786,
+          "media": "images/345_park_2018-09-29-orsegi-tokfesztival-img-20180929-1502.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.9090909090909091,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 7,
+      "split": "dev",
+      "query": "une carte postale ancienne de Bad Elster",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "une carte postale ancienne de Bad Elster",
+        "old postcard bad elster"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.409447997109964,
+      "search_ms": 118.00236999988556,
+      "total_ms": 126.41181799699552,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.201,
+          "media": "images/353_park_32536-bad-elster-2001-mehrteilig-bruck-sohn-kuns.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1967,
+          "media": "images/356_park_32915-bad-elster-2004-apk-a6-mehrteilig-bruck-so.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1863,
+          "media": "images/355_park_32914-bad-elster-2004-apk-a6-mehrteilig-bruck-so.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.184,
+          "media": "images/357_park_33105-bad-elster-2006-mehrteilig-mit-ortsubersic.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.179,
+          "media": "images/359_park_33418-bad-elster-2009-mehrteilig-kliniken-bruck-.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 8,
+      "split": "dev",
+      "query": "un panneau bleu de passage piéton",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un panneau bleu de passage piéton",
+        "blue sign pedestrian crossing"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.411204005824402,
+      "search_ms": 117.6027659967076,
+      "total_ms": 126.013970002532,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1139,
+          "media": "images/188_crosswalk_carril-bici-en-soria-con-senal-s-46-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1114,
+          "media": "images/025_bicycle_cyclabilite-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 3,
+          "score": 0.1106,
+          "media": "videos/019_transport_new-conestoga-station-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 8.008,
+          "t_end": 8.008,
+          "t_best": 8.008,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1031,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 146.153,
+          "t_end": 146.153,
+          "t_best": 146.153,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1025,
+          "media": "videos/018_transport_buss-58-rymdtorget-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 0.024,
+          "t_end": 0.024,
+          "t_best": 0.024,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 9,
+      "split": "dev",
+      "query": "un parapluie rouge avec un chat tigré dessous",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un parapluie rouge avec un chat tigré dessous",
+        "red umbrella with tabby cat underneath"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.507995022227988,
+      "search_ms": 116.17245600791648,
+      "total_ms": 124.68045103014447,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1793,
+          "media": "images/495_umbrella_2020-04-23-18-57-31-a-tabby-cat-and-calico-cat-i.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "umbrella"
+        },
+        {
+          "rank": 2,
+          "score": 0.1781,
+          "media": "images/494_umbrella_2020-04-23-18-57-29-a-calico-cat-investigating-a.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "umbrella"
+        },
+        {
+          "rank": 3,
+          "score": 0.1017,
+          "media": "images/420_street_500px-photo-41330756-jpeg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 4,
+          "score": 0.0989,
+          "media": "videos/048_animals_finchen-smartphone-01-1-ies-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 116.044,
+          "t_end": 116.044,
+          "t_best": 116.044,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0966,
+          "media": "images/485_umbrella_rispolvero-questa-immagine-oggi-piove-a-dirotto-.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "surfboard"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 10,
+      "split": "dev",
+      "query": "un téléphone coloré sur un terrain de jeu",
+      "category": "objet_attribut",
+      "negative": false,
+      "expansions": [
+        "un téléphone coloré sur un terrain de jeu",
+        "colorful phone on playground"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.517918991856277,
+      "search_ms": 117.87064699456096,
+      "total_ms": 126.38856598641723,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1343,
+          "media": "images/377_playground_blue-and-yellow-playground-equipment-51307000888.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1161,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 1.0,
+          "t_end": 1.0,
+          "t_best": 1.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1147,
+          "media": "images/362_playground_12am-photos-25-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "bench"
+        },
+        {
+          "rank": 4,
+          "score": 0.1138,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 47.0,
+          "t_end": 47.0,
+          "t_best": 47.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.108,
+          "media": "images/379_playground_c150317-33456177375-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 21,
+      "split": "dev",
+      "query": "une plage de sable avec une étoile de mer",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "une plage de sable avec une étoile de mer",
+        "beach sand with starfish"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.413673000177369,
+      "search_ms": 116.48472800152376,
+      "total_ms": 124.89840100170113,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1471,
+          "media": "images/006_beach_10-star-fish-sea-beach-sand-wallpaper-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1312,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 192.192,
+          "t_end": 192.192,
+          "t_best": 192.192,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1031,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 115.115,
+          "t_end": 115.115,
+          "t_best": 115.115,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0928,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 111.111,
+          "t_end": 111.111,
+          "t_best": 111.111,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0893,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 78.078,
+          "t_end": 78.078,
+          "t_best": 78.078,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 22,
+      "split": "dev",
+      "query": "une forêt de bambous vue du bas",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "une forêt de bambous vue du bas",
+        "forest bamboo view from below"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.390670001972467,
+      "search_ms": 119.45506697520614,
+      "total_ms": 127.8457369771786,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1481,
+          "media": "images/247_forest_sky-and-bamboo-img2023-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.0932,
+          "media": "videos/051_weather_averse-de-pluie-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 42.042,
+          "t_end": 42.042,
+          "t_best": 42.042,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.0861,
+          "media": "videos/051_weather_averse-de-pluie-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 40.04,
+          "t_end": 40.04,
+          "t_best": 40.04,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0845,
+          "media": "videos/051_weather_averse-de-pluie-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 13.013,
+          "t_end": 13.013,
+          "t_best": 13.013,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0821,
+          "media": "videos/056_nature_aerial-views-of-a-forest-in-belarus-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 88.088,
+          "t_end": 88.088,
+          "t_best": 88.088,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.47368421052631576,
+      "ap": 0.8788888888888889,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 23,
+      "split": "dev",
+      "query": "un marché aux fleurs",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "un marché aux fleurs",
+        "flower market"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.705976011697203,
+      "search_ms": 117.85517100361176,
+      "total_ms": 126.56114701530896,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1564,
+          "media": "images/222_flowers_dutch-flowers-2561524742-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1523,
+          "media": "images/225_flowers_flower-bouquets-at-the-market-2003-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1519,
+          "media": "images/211_flowers_6oclk-to-13h30-market-on-thursday-sunday-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1496,
+          "media": "images/227_flowers_flower-market-at-strelnicni-street-in-cesky-tesi.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1464,
+          "media": "images/210_flowers_228-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.8,
+      "ap": 0.700436507936508,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 24,
+      "split": "dev",
+      "query": "un coucher de soleil sur la mer",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "un coucher de soleil sur la mer",
+        "sunset on sea"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.600537024904042,
+      "search_ms": 116.93399300565943,
+      "total_ms": 125.53453003056347,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1335,
+          "media": "images/008_beach_11pantai-dalit-bj-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.126,
+          "media": "images/450_sunset_500px-photo-25122257-jpeg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1237,
+          "media": "images/015_beach_1pantai-shahbandar-bj-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1213,
+          "media": "images/011_beach_13pantai-dalit-bj-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.121,
+          "media": "images/010_beach_12pantai-dalit-bj-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 25,
+      "split": "dev",
+      "query": "une gare ferroviaire la nuit",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "une gare ferroviaire la nuit",
+        "train station at night"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.485058991936967,
+      "search_ms": 116.39898602152243,
+      "total_ms": 124.8840450134594,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1611,
+          "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 76.0,
+          "t_end": 76.0,
+          "t_best": 76.0,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1593,
+          "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 67.0,
+          "t_end": 67.0,
+          "t_best": 67.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1582,
+          "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 55.0,
+          "t_end": 55.0,
+          "t_best": 55.0,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1577,
+          "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 70.0,
+          "t_end": 70.0,
+          "t_best": 70.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1576,
+          "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 79.0,
+          "t_end": 79.0,
+          "t_best": 79.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 26,
+      "split": "dev",
+      "query": "un marché de Noël avec des vêtements",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "un marché de Noël avec des vêtements",
+        "christmas market with clothes"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.657564991153777,
+      "search_ms": 116.4504449989181,
+      "total_ms": 125.10800999007188,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1237,
+          "media": "images/303_market_bucharest-christmas-market-2014-06-16015895411-j.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "bed"
+        },
+        {
+          "rank": 2,
+          "score": 0.1197,
+          "media": "videos/066_events_925-jahre-mettingen-festumzug-webmhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 103.108,
+          "t_end": 103.108,
+          "t_best": 103.108,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1191,
+          "media": "images/298_market_artesanias-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1179,
+          "media": "videos/033_street_carbon-night-market-1-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 4.054,
+          "t_end": 4.054,
+          "t_best": 4.054,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1133,
+          "media": "images/420_street_500px-photo-41330756-jpeg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 27,
+      "split": "dev",
+      "query": "un feu de camp sur la neige au coucher du soleil",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "un feu de camp sur la neige au coucher du soleil",
+        "campfire on snow sunset"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.656860998598859,
+      "search_ms": 118.02748299669474,
+      "total_ms": 126.6843439952936,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1535,
+          "media": "images/444_sunset_22-05-2022-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.087,
+          "media": "images/447_sunset_500px-photo-134652107-jpeg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "boat"
+        },
+        {
+          "rank": 3,
+          "score": 0.084,
+          "media": "videos/028_street_berbera-cityscape-evening-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 21.028,
+          "t_end": 21.028,
+          "t_best": 21.028,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0789,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 118.122,
+          "t_end": 118.122,
+          "t_best": 118.122,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0756,
+          "media": "videos/073_food_borsch-03-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 161.168,
+          "t_end": 161.168,
+          "t_best": 161.168,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 28,
+      "split": "dev",
+      "query": "une averse sur une ville",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "une averse sur une ville",
+        "rain shower on city"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.773648994974792,
+      "search_ms": 117.55851400084794,
+      "total_ms": 126.33216299582273,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1507,
+          "media": "videos/052_weather_pouring-down-in-wikimania-2017-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 70.074,
+          "t_end": 70.074,
+          "t_best": 70.074,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1423,
+          "media": "videos/052_weather_pouring-down-in-wikimania-2017-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 68.072,
+          "t_end": 68.072,
+          "t_best": 68.072,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1421,
+          "media": "videos/052_weather_pouring-down-in-wikimania-2017-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 72.076,
+          "t_end": 72.076,
+          "t_best": 72.076,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1395,
+          "media": "videos/051_weather_averse-de-pluie-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 19.019,
+          "t_end": 19.019,
+          "t_best": 19.019,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1389,
+          "media": "videos/052_weather_pouring-down-in-wikimania-2017-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 50.054,
+          "t_end": 50.054,
+          "t_best": 50.054,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": true,
+      "recall_targets@10": 0.3333333333333333,
+      "ap": 0.037037037037037035,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 9,
+      "id": 29,
+      "split": "dev",
+      "query": "une plage tropicale vue du ciel",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "une plage tropicale vue du ciel",
+        "tropical aerial beach view"
+      ],
+      "n_video_targets": 2,
+      "video_target_recall": 0.5,
+      "embed_ms": 8.341250009834766,
+      "search_ms": 115.65217399038374,
+      "total_ms": 123.99342400021851,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1425,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 92.092,
+          "t_end": 92.092,
+          "t_best": 92.092,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1422,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 147.147,
+          "t_end": 147.147,
+          "t_best": 147.147,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1386,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 149.149,
+          "t_end": 149.149,
+          "t_best": 149.149,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.138,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 87.087,
+          "t_end": 87.087,
+          "t_best": 87.087,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1378,
+          "media": "videos/062_nature_aerial-views-of-green-sea-turtle-chelonia-mydas-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 151.151,
+          "t_end": 151.151,
+          "t_best": 151.151,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 30,
+      "split": "dev",
+      "query": "l'intérieur bondé d'un tramway",
+      "category": "scene",
+      "negative": false,
+      "expansions": [
+        "l'intérieur bondé d'un tramway",
+        "crowded interior tram"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.322800014866516,
+      "search_ms": 118.65482298890129,
+      "total_ms": 126.9776230037678,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1489,
+          "media": "images/483_tram_tatra-t4d-m1-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1467,
+          "media": "videos/004_transport_front-interior-of-ktm-8-71-608k-in-chelyabinsk-w.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 124.004,
+          "t_end": 124.004,
+          "t_best": 124.004,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1426,
+          "media": "videos/004_transport_front-interior-of-ktm-8-71-608k-in-chelyabinsk-w.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 136.004,
+          "t_end": 136.004,
+          "t_best": 136.004,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1424,
+          "media": "videos/004_transport_front-interior-of-ktm-8-71-608k-in-chelyabinsk-w.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 127.004,
+          "t_end": 127.004,
+          "t_best": 127.004,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.141,
+          "media": "videos/004_transport_front-interior-of-ktm-8-71-608k-in-chelyabinsk-w.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 132.004,
+          "t_end": 132.004,
+          "t_best": 132.004,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 41,
+      "split": "dev",
+      "query": "un chien qui saute dans un champ",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "un chien qui saute dans un champ",
+        "dog jumping in field"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.372205018531531,
+      "search_ms": 116.2714509991929,
+      "total_ms": 124.64365601772442,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1569,
+          "media": "images/193_dog_18-year-old-windsprite-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "dog"
+        },
+        {
+          "rank": 2,
+          "score": 0.1539,
+          "media": "videos/039_animals_dogparks-theora-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 78.118,
+          "t_end": 78.118,
+          "t_best": 78.118,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1369,
+          "media": "videos/039_animals_dogparks-theora-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 20.06,
+          "t_end": 20.06,
+          "t_best": 20.06,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1357,
+          "media": "videos/039_animals_dogparks-theora-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 55.095,
+          "t_end": 55.095,
+          "t_best": 55.095,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1349,
+          "media": "videos/039_animals_dogparks-theora-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 80.12,
+          "t_end": 80.12,
+          "t_best": 80.12,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.5,
+      "ap": 0.5,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 42,
+      "split": "dev",
+      "query": "des chevaux au galop dans un pré",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "des chevaux au galop dans un pré",
+        "horses galloping in meadow"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.927786984713748,
+      "search_ms": 116.76319502294064,
+      "total_ms": 125.69098200765438,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1476,
+          "media": "videos/043_animals_horses-running-in-a-pasture-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 26.029,
+          "t_end": 26.029,
+          "t_best": 26.029,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1354,
+          "media": "videos/043_animals_horses-running-in-a-pasture-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 63.066,
+          "t_end": 63.066,
+          "t_best": 63.066,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1348,
+          "media": "videos/043_animals_horses-running-in-a-pasture-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 5.008,
+          "t_end": 5.008,
+          "t_best": 5.008,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1345,
+          "media": "videos/043_animals_horses-running-in-a-pasture-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 42.045,
+          "t_end": 42.045,
+          "t_best": 42.045,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1327,
+          "media": "videos/043_animals_horses-running-in-a-pasture-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 51.054,
+          "t_end": 51.054,
+          "t_best": 51.054,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 0.5,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 2,
+      "id": 43,
+      "split": "dev",
+      "query": "un chat qui joue avec des jouets colorés",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "un chat qui joue avec des jouets colorés",
+        "cat playing with colorful toys"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.64122697385028,
+      "search_ms": 117.79095701058395,
+      "total_ms": 126.43218398443423,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.129,
+          "media": "images/101_cat_a-cat-guarding-a-souvenir-shop-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1261,
+          "media": "images/100_cat_a-cat-and-some-toys-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.118,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 65.065,
+          "t_end": 72.072,
+          "t_best": 72.072,
+          "label": "cat"
+        },
+        {
+          "rank": 4,
+          "score": 0.1168,
+          "media": "videos/048_animals_finchen-smartphone-01-1-ies-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 102.044,
+          "t_end": 102.044,
+          "t_best": 102.044,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1112,
+          "media": "videos/048_animals_finchen-smartphone-01-1-ies-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 124.044,
+          "t_end": 124.044,
+          "t_best": 124.044,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": false,
+      "recall_targets@10": 0.0,
+      "ap": 0.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": null,
+      "id": 44,
+      "split": "dev",
+      "query": "une femme qui cuisine devant une marmite au feu de bois",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "une femme qui cuisine devant une marmite au feu de bois",
+        "woman cooking in front of cauldron wood fire"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 9.42356899031438,
+      "search_ms": 119.47539399261586,
+      "total_ms": 128.89896298293024,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1706,
+          "media": "videos/073_food_borsch-03-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 143.15,
+          "t_end": 143.15,
+          "t_best": 143.15,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1658,
+          "media": "videos/073_food_borsch-03-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 146.153,
+          "t_end": 146.153,
+          "t_best": 146.153,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1636,
+          "media": "videos/073_food_borsch-03-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 135.142,
+          "t_end": 135.142,
+          "t_best": 135.142,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1636,
+          "media": "videos/073_food_borsch-03-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 148.155,
+          "t_end": 148.155,
+          "t_best": 148.155,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1625,
+          "media": "videos/073_food_borsch-03-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 158.165,
+          "t_end": 158.165,
+          "t_best": 158.165,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 45,
+      "split": "dev",
+      "query": "des enfants qui dansent en costume traditionnel sur scène",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "des enfants qui dansent en costume traditionnel sur scène",
+        "children dancing in traditional costume on stage"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.650034986203536,
+      "search_ms": 116.58616599743254,
+      "total_ms": 125.23620098363608,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.177,
+          "media": "images/151_concert_jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1739,
+          "media": "images/149_concert_jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1693,
+          "media": "images/150_concert_jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1628,
+          "media": "images/138_concert_jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1584,
+          "media": "images/134_concert_jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 46,
+      "split": "dev",
+      "query": "un homme qui joue du trombone sur scène",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "un homme qui joue du trombone sur scène",
+        "man playing trombone on stage"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.488741994369775,
+      "search_ms": 116.16312299156561,
+      "total_ms": 124.65186498593539,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1731,
+          "media": "images/389_portrait_16001000424095-scharinska-villan-riksantikvariea.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "tennis racket"
+        },
+        {
+          "rank": 2,
+          "score": 0.1355,
+          "media": "images/391_portrait_16001000424161-scharinska-villan-riksantikvariea.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 3,
+          "score": 0.1207,
+          "media": "videos/075_culture_akotowaa-performing-at-the-vim-concert-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 90.007,
+          "t_end": 90.007,
+          "t_best": 90.007,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1132,
+          "media": "videos/076_culture_atsuga-2024-05-28-concert-in-louvain-la-neuve-02.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 101.007,
+          "t_end": 101.007,
+          "t_best": 101.007,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1107,
+          "media": "videos/076_culture_atsuga-2024-05-28-concert-in-louvain-la-neuve-02.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 111.007,
+          "t_end": 111.007,
+          "t_best": 111.007,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 47,
+      "split": "dev",
+      "query": "un groupe de jazz qui joue des saxophones",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "un groupe de jazz qui joue des saxophones",
+        "jazz band playing saxophones"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.76396000967361,
+      "search_ms": 116.47915001958609,
+      "total_ms": 125.2431100292597,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1586,
+          "media": "images/391_portrait_16001000424161-scharinska-villan-riksantikvariea.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1314,
+          "media": "videos/030_street_the-cheese-testers-holland-s-last-cheese-market-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 141.004,
+          "t_end": 141.004,
+          "t_best": 141.004,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1116,
+          "media": "videos/075_culture_akotowaa-performing-at-the-vim-concert-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 7.007,
+          "t_end": 7.007,
+          "t_best": 7.007,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1085,
+          "media": "videos/075_culture_akotowaa-performing-at-the-vim-concert-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 95.007,
+          "t_end": 95.007,
+          "t_best": 95.007,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1064,
+          "media": "videos/075_culture_akotowaa-performing-at-the-vim-concert-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 75.007,
+          "t_end": 75.007,
+          "t_best": 75.007,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 0.6666666666666666,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 48,
+      "split": "dev",
+      "query": "un batteur qui joue sur scène",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "un batteur qui joue sur scène",
+        "drummer playing on stage"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.391100011067465,
+      "search_ms": 116.87011501635425,
+      "total_ms": 125.26121502742171,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1381,
+          "media": "images/392_portrait_16001000424170-scharinska-villan-riksantikvariea.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1222,
+          "media": "videos/076_culture_atsuga-2024-05-28-concert-in-louvain-la-neuve-02.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 223.007,
+          "t_end": 223.007,
+          "t_best": 223.007,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1214,
+          "media": "videos/075_culture_akotowaa-performing-at-the-vim-concert-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 5.007,
+          "t_end": 5.007,
+          "t_best": 5.007,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1208,
+          "media": "videos/076_culture_atsuga-2024-05-28-concert-in-louvain-la-neuve-02.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 44.007,
+          "t_end": 44.007,
+          "t_best": 44.007,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1207,
+          "media": "videos/076_culture_atsuga-2024-05-28-concert-in-louvain-la-neuve-02.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 78.007,
+          "t_end": 78.007,
+          "t_best": 78.007,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 49,
+      "split": "dev",
+      "query": "des coureurs cyclistes sur une route de montagne",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "des coureurs cyclistes sur une route de montagne",
+        "cyclists on mountain road"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.861173002514988,
+      "search_ms": 116.83084699325264,
+      "total_ms": 125.69201999576762,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1516,
+          "media": "images/049_bikes_2022-dc-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1504,
+          "media": "images/048_bikes_2021-dc-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1335,
+          "media": "images/054_bikes_a-cyclist-in-zieleniec-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1301,
+          "media": "images/046_bikes_2011-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1267,
+          "media": "videos/023_transport_conor-pass-1011765-dingle-peninsula-co-kerry-ire.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 32.0,
+          "t_end": 32.0,
+          "t_best": 32.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 50,
+      "split": "dev",
+      "query": "un chien qui court dans la neige",
+      "category": "action",
+      "negative": false,
+      "expansions": [
+        "un chien qui court dans la neige",
+        "dog running in snow"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.596533996751532,
+      "search_ms": 117.70078999688849,
+      "total_ms": 126.29732399364002,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1567,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 16.02,
+          "t_end": 16.02,
+          "t_best": 16.02,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.151,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 18.022,
+          "t_end": 18.022,
+          "t_best": 18.022,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1473,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 43.047,
+          "t_end": 43.047,
+          "t_best": 43.047,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1468,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 66.07,
+          "t_end": 66.07,
+          "t_best": 66.07,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1462,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 94.098,
+          "t_end": 94.098,
+          "t_best": 94.098,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 61,
+      "split": "dev",
+      "query": "un chat sous un parapluie rouge",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "un chat sous un parapluie rouge",
+        "cat under red umbrella"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.416550001129508,
+      "search_ms": 129.21453700982966,
+      "total_ms": 137.63108701095916,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.161,
+          "media": "images/495_umbrella_2020-04-23-18-57-31-a-tabby-cat-and-calico-cat-i.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "umbrella"
+        },
+        {
+          "rank": 2,
+          "score": 0.1581,
+          "media": "images/494_umbrella_2020-04-23-18-57-29-a-calico-cat-investigating-a.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "umbrella"
+        },
+        {
+          "rank": 3,
+          "score": 0.0989,
+          "media": "images/420_street_500px-photo-41330756-jpeg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 4,
+          "score": 0.0978,
+          "media": "videos/048_animals_finchen-smartphone-01-1-ies-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 119.044,
+          "t_end": 119.044,
+          "t_best": 119.044,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0969,
+          "media": "images/503_umbrella_9-8-20-2-tabor-126-50208544788-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 62,
+      "split": "dev",
+      "query": "une personne en rouge promène un chien en laisse dans la neige",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "une personne en rouge promène un chien en laisse dans la neige",
+        "person in red walking dog in leash in snow"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.365790010429919,
+      "search_ms": 118.19494600058533,
+      "total_ms": 126.56073601101525,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1942,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 20.024,
+          "t_end": 20.024,
+          "t_best": 20.024,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1908,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 45.049,
+          "t_end": 45.049,
+          "t_best": 45.049,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1868,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 22.026,
+          "t_end": 22.026,
+          "t_best": 22.026,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1793,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 65.069,
+          "t_end": 65.069,
+          "t_best": 65.069,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1785,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 28.032,
+          "t_end": 28.032,
+          "t_best": 28.032,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 63,
+      "split": "dev",
+      "query": "un train qui passe au-dessus d'une route",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "un train qui passe au-dessus d'une route",
+        "train passing above road"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.773845009272918,
+      "search_ms": 119.25845200312324,
+      "total_ms": 128.03229701239616,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1537,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 37.037,
+          "t_end": 37.037,
+          "t_best": 37.037,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1513,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 47.037,
+          "t_end": 47.037,
+          "t_best": 47.037,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1498,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 30.037,
+          "t_end": 30.037,
+          "t_best": 30.037,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1486,
+          "media": "videos/013_transport_neratovice-mladeznicka-prejezd-loko-740-autobus-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 19.004,
+          "t_end": 19.004,
+          "t_best": 19.004,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1477,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 34.037,
+          "t_end": 34.037,
+          "t_best": 34.037,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 64,
+      "split": "dev",
+      "query": "un tramway devant un McDonald's",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "un tramway devant un McDonald's",
+        "tram in front of mcdonald's"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.666479989187792,
+      "search_ms": 119.77049399865791,
+      "total_ms": 128.4369739878457,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.2213,
+          "media": "videos/006_transport_gm-8-straenbahn-gmunden-08-07-2018-jh79-z-z6g-we.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 14.0,
+          "t_end": 14.0,
+          "t_best": 14.0,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1952,
+          "media": "videos/006_transport_gm-8-straenbahn-gmunden-08-07-2018-jh79-z-z6g-we.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 11.0,
+          "t_end": 11.0,
+          "t_best": 11.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1643,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 113.12,
+          "t_end": 113.12,
+          "t_best": 113.12,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.158,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 145.152,
+          "t_end": 145.152,
+          "t_best": 145.152,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1568,
+          "media": "videos/006_transport_gm-8-straenbahn-gmunden-08-07-2018-jh79-z-z6g-we.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 17.0,
+          "t_end": 17.0,
+          "t_best": 17.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": false,
+      "recall_targets@10": 0.0,
+      "ap": 0.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": null,
+      "id": 65,
+      "split": "dev",
+      "query": "un homme posant sur un pont de bois dans la forêt",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "un homme posant sur un pont de bois dans la forêt",
+        "man posing on wooden bridge in forest"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.715057017980143,
+      "search_ms": 119.16576197836548,
+      "total_ms": 127.88081899634562,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.0971,
+          "media": "videos/058_nature_foggy-day-of-hyrcanian-forest-of-iran-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 16.0,
+          "t_end": 16.0,
+          "t_best": 16.0,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.0881,
+          "media": "videos/058_nature_foggy-day-of-hyrcanian-forest-of-iran-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 13.0,
+          "t_end": 13.0,
+          "t_best": 13.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.0816,
+          "media": "images/382_portrait_a-bass-guitar-player-in-nature-iranian-bassist-p.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.0812,
+          "media": "videos/057_nature_in-the-middle-of-hyrcanian-forests-of-iran-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 104.0,
+          "t_end": 104.0,
+          "t_best": 104.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0797,
+          "media": "videos/057_nature_in-the-middle-of-hyrcanian-forests-of-iran-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 107.0,
+          "t_end": 107.0,
+          "t_best": 107.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 66,
+      "split": "dev",
+      "query": "des passagers dans une barque sur une rivière",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "des passagers dans une barque sur une rivière",
+        "passengers in boat on river"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.583309012465179,
+      "search_ms": 125.98116099252366,
+      "total_ms": 134.56447000498883,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1384,
+          "media": "images/417_river_agusan-river-chronicles-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1364,
+          "media": "images/407_river_a-fisherman-02-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.134,
+          "media": "images/405_river_a-boat-man-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1049,
+          "media": "videos/056_nature_aerial-views-of-a-forest-in-belarus-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 63.063,
+          "t_end": 63.063,
+          "t_best": 63.063,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1028,
+          "media": "images/402_river_202408-fulda-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 67,
+      "split": "dev",
+      "query": "un chien derrière une clôture",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "un chien derrière une clôture",
+        "dog behind fence"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.845598989864811,
+      "search_ms": 120.67327200202271,
+      "total_ms": 129.51887099188752,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1661,
+          "media": "images/205_dog_a-dog-with-a-thick-coat-peers-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "dog"
+        },
+        {
+          "rank": 2,
+          "score": 0.1444,
+          "media": "videos/041_animals_gato-escalando-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 0.0,
+          "t_end": 0.0,
+          "t_best": 0.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1422,
+          "media": "videos/041_animals_gato-escalando-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 5.0,
+          "t_end": 5.0,
+          "t_best": 5.0,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1367,
+          "media": "videos/041_animals_gato-escalando-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 39.0,
+          "t_end": 39.0,
+          "t_best": 39.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1364,
+          "media": "videos/041_animals_gato-escalando-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 102.0,
+          "t_end": 102.0,
+          "t_best": 102.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 68,
+      "split": "dev",
+      "query": "un cheval avec un homme en costume blanc",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "un cheval avec un homme en costume blanc",
+        "horse with man in white suit"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.997363998787478,
+      "search_ms": 116.70556501485407,
+      "total_ms": 125.70292901364155,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.174,
+          "media": "images/270_horse_216-m-v-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1314,
+          "media": "images/284_horse_apassionata-gefahrten-des-lichts-44030836411-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 3,
+          "score": 0.1231,
+          "media": "images/266_horse_137-137-2026-21-02-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1173,
+          "media": "videos/066_events_925-jahre-mettingen-festumzug-webmhd-webm.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 77.082,
+          "t_end": 83.088,
+          "t_best": 81.086,
+          "label": "person"
+        },
+        {
+          "rank": 5,
+          "score": 0.1165,
+          "media": "videos/030_street_the-cheese-testers-holland-s-last-cheese-market-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 146.004,
+          "t_end": 146.004,
+          "t_best": 146.004,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 69,
+      "split": "dev",
+      "query": "des personnes assises à une terrasse avec des parasols",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "des personnes assises à une terrasse avec des parasols",
+        "people sitting at terrace with umbrellas"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.481952012516558,
+      "search_ms": 118.16557100974023,
+      "total_ms": 126.64752302225679,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1508,
+          "media": "images/486_umbrella_16-4-14-lisbon-31-13905970821-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "umbrella"
+        },
+        {
+          "rank": 2,
+          "score": 0.1499,
+          "media": "images/503_umbrella_9-8-20-2-tabor-126-50208544788-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1305,
+          "media": "videos/074_food_smikkelen-smullen-en-plezier-op-derde-foodfestiv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 52.004,
+          "t_end": 52.004,
+          "t_best": 52.004,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1246,
+          "media": "images/485_umbrella_rispolvero-questa-immagine-oggi-piove-a-dirotto-.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "airplane"
+        },
+        {
+          "rank": 5,
+          "score": 0.1173,
+          "media": "videos/074_food_smikkelen-smullen-en-plezier-op-derde-foodfestiv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 49.004,
+          "t_end": 49.004,
+          "t_best": 49.004,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 70,
+      "split": "dev",
+      "query": "une silhouette d'homme au coucher du soleil avec un oiseau en vol",
+      "category": "relation",
+      "negative": false,
+      "expansions": [
+        "une silhouette d'homme au coucher du soleil avec un oiseau en vol",
+        "silhouette man sunset with bird in flight"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.672583004226908,
+      "search_ms": 117.79124999884516,
+      "total_ms": 126.46383300307207,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.0944,
+          "media": "images/386_portrait_silhouette-image-of-a-young-iranian-man-07-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 2,
+          "score": 0.0914,
+          "media": "videos/055_nature_aerial-views-of-lovina-beach-bali-indonesia-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 61.0,
+          "t_end": 61.0,
+          "t_best": 61.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.0721,
+          "media": "videos/059_nature_belhaven-bay-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 14.014,
+          "t_end": 14.014,
+          "t_best": 14.014,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.066,
+          "media": "images/008_beach_11pantai-dalit-bj-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.0659,
+          "media": "images/007_beach_10pantai-dalit-bj-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 0.5,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 2,
+      "id": 81,
+      "split": "dev",
+      "query": "un bus et un cycliste dans la même rue",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un bus et un cycliste dans la même rue",
+        "bus and cyclist in same street"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.546799013856798,
+      "search_ms": 120.592741004657,
+      "total_ms": 129.1395400185138,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1887,
+          "media": "videos/016_transport_arriva-s234jua-green-lanes-n16-london-25-novembe.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 45.0,
+          "t_end": 45.0,
+          "t_best": 45.0,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1688,
+          "media": "images/089_bus_2011-lfs-8077-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1654,
+          "media": "videos/013_transport_neratovice-mladeznicka-prejezd-loko-740-autobus-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 62.004,
+          "t_end": 62.004,
+          "t_best": 62.004,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1624,
+          "media": "videos/014_transport_inauguration-ligne-h-strasbourg-circulation-alst.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 70.0,
+          "t_end": 70.0,
+          "t_best": 70.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1609,
+          "media": "videos/016_transport_arriva-s234jua-green-lanes-n16-london-25-novembe.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 42.0,
+          "t_end": 42.0,
+          "t_best": 42.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 82,
+      "split": "dev",
+      "query": "un train léger circulant sur un viaduc au-dessus d'une route",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un train léger circulant sur un viaduc au-dessus d'une route",
+        "light train moving on viaduct above road"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.529025013558567,
+      "search_ms": 119.37920498894528,
+      "total_ms": 127.90823000250384,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1593,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 47.037,
+          "t_end": 47.037,
+          "t_best": 47.037,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1579,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 37.037,
+          "t_end": 37.037,
+          "t_best": 37.037,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1562,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 30.037,
+          "t_end": 30.037,
+          "t_best": 30.037,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1544,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 34.037,
+          "t_end": 34.037,
+          "t_best": 34.037,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1531,
+          "media": "videos/002_transport_et-addis-asv2018-01-video-light-rail-station-web.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 44.037,
+          "t_end": 44.037,
+          "t_best": 44.037,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 0.5,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 2,
+      "id": 83,
+      "split": "dev",
+      "query": "des vélos attachés à une grille",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "des vélos attachés à une grille",
+        "bicycles attached at fence"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.94199698814191,
+      "search_ms": 119.08323300303891,
+      "total_ms": 128.02522999118082,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1322,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 26.0,
+          "t_end": 27.0,
+          "t_best": 27.0,
+          "label": "bicycle"
+        },
+        {
+          "rank": 2,
+          "score": 0.1287,
+          "media": "images/021_bicycle_bike-2955899668-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1285,
+          "media": "videos/030_street_the-cheese-testers-holland-s-last-cheese-market-.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 140.004,
+          "t_end": 141.004,
+          "t_best": 140.004,
+          "label": "bicycle"
+        },
+        {
+          "rank": 4,
+          "score": 0.1237,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 46.967,
+          "t_end": 47.0,
+          "t_best": 47.0,
+          "label": "motorcycle"
+        },
+        {
+          "rank": 5,
+          "score": 0.1224,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 39.0,
+          "t_end": 39.0,
+          "t_best": 39.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 84,
+      "split": "dev",
+      "query": "un défilé de tramways historiques devant des spectateurs",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un défilé de tramways historiques devant des spectateurs",
+        "parade historic tramways in front of spectators"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.518208021996543,
+      "search_ms": 118.04829697939567,
+      "total_ms": 126.56650500139222,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1949,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 44.051,
+          "t_end": 44.051,
+          "t_best": 44.051,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1899,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 42.049,
+          "t_end": 42.049,
+          "t_best": 42.049,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.189,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 38.045,
+          "t_end": 38.045,
+          "t_best": 38.045,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1873,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 3.01,
+          "t_end": 3.01,
+          "t_best": 3.01,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1837,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 24.031,
+          "t_end": 24.031,
+          "t_best": 24.031,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 85,
+      "split": "dev",
+      "query": "un train qui traverse un passage à niveau",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un train qui traverse un passage à niveau",
+        "train crossing level crossing"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.868631994118914,
+      "search_ms": 116.41632299870253,
+      "total_ms": 125.28495499282144,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.15,
+          "media": "videos/013_transport_neratovice-mladeznicka-prejezd-loko-740-autobus-.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 19.004,
+          "t_end": 19.004,
+          "t_best": 19.004,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1447,
+          "media": "images/181_crosswalk_bahnhof-geestenseth-cux-04-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1446,
+          "media": "videos/013_transport_neratovice-mladeznicka-prejezd-loko-740-autobus-.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 1.004,
+          "t_end": 5.004,
+          "t_best": 3.004,
+          "label": "truck"
+        },
+        {
+          "rank": 4,
+          "score": 0.1432,
+          "media": "videos/007_transport_caltrain-train-145-departing-from-tamien-septemb.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 12.0,
+          "t_end": 12.0,
+          "t_best": 12.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1429,
+          "media": "videos/013_transport_neratovice-mladeznicka-prejezd-loko-740-autobus-.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 22.004,
+          "t_end": 22.004,
+          "t_best": 22.004,
+          "label": "truck"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.5,
+      "ap": 0.5,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 86,
+      "split": "dev",
+      "query": "un étal de marché sous un grand parasol coloré",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un étal de marché sous un grand parasol coloré",
+        "stall market under large umbrella colorful"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.51195800350979,
+      "search_ms": 117.09133398835547,
+      "total_ms": 125.60329199186526,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1544,
+          "media": "images/291_market_500px-photo-30179521-jpeg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1532,
+          "media": "videos/033_street_carbon-night-market-1-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 25.369,
+          "t_end": 25.369,
+          "t_best": 25.369,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1413,
+          "media": "videos/033_street_carbon-night-market-1-webm.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 28.41,
+          "t_end": 29.423,
+          "t_best": 29.423,
+          "label": "umbrella"
+        },
+        {
+          "rank": 4,
+          "score": 0.1349,
+          "media": "images/424_street_bad-leonfelden-korber-und-burstenmarkt-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "umbrella"
+        },
+        {
+          "rank": 5,
+          "score": 0.1332,
+          "media": "videos/033_street_carbon-night-market-1-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 10.134,
+          "t_end": 10.134,
+          "t_best": 10.134,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.75,
+      "ap": 0.59375,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 87,
+      "split": "dev",
+      "query": "des enfants qui jouent sur un terrain de jeu avec un adulte",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "des enfants qui jouent sur un terrain de jeu avec un adulte",
+        "children playing on playground with adult"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.414695999817923,
+      "search_ms": 116.01335401064716,
+      "total_ms": 124.42805001046509,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1274,
+          "media": "images/366_playground_a-young-child-sits-joyfully-on-a-colorful-seesaw.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1239,
+          "media": "images/372_playground_art-ladislav-kopunec-univerzon-photo-original-70.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1192,
+          "media": "images/374_playground_belarmino-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1189,
+          "media": "images/367_playground_alegriadesercrianca-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1158,
+          "media": "videos/078_culture_135th-anniversary-of-the-national-museum-of-natu.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 70.0,
+          "t_end": 70.0,
+          "t_best": 70.0,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 88,
+      "split": "dev",
+      "query": "un chat et une personne sur un lit",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un chat et une personne sur un lit",
+        "cat and person on bed"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.699490979779512,
+      "search_ms": 116.267778998008,
+      "total_ms": 124.96726997778751,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1658,
+          "media": "images/109_cat_arthur-kehler-8-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "person"
+        },
+        {
+          "rank": 2,
+          "score": 0.1534,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 41.041,
+          "t_end": 41.041,
+          "t_best": 41.041,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1422,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 39.039,
+          "t_end": 39.039,
+          "t_best": 39.039,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1397,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 46.046,
+          "t_end": 46.046,
+          "t_best": 46.046,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1273,
+          "media": "videos/045_animals_35-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 55.055,
+          "t_end": 55.055,
+          "t_best": 55.055,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 0.6666666666666666,
+      "ap": 0.27777777777777773,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 2,
+      "id": 89,
+      "split": "dev",
+      "query": "un marché aux fleurs animé dans une rue",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un marché aux fleurs animé dans une rue",
+        "flower lively market in street"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.564273011870682,
+      "search_ms": 120.07237700163387,
+      "total_ms": 128.63665001350455,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1536,
+          "media": "images/210_flowers_228-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1529,
+          "media": "images/209_flowers_227-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1423,
+          "media": "images/216_flowers_buy-flowers-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1413,
+          "media": "images/217_flowers_christmas-at-flowers-market-jpg.jpg",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1392,
+          "media": "videos/033_street_carbon-night-market-1-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 11.148,
+          "t_end": 11.148,
+          "t_best": 11.148,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": true,
+      "hit@5": true,
+      "hit@10": true,
+      "recall_targets@10": 1.0,
+      "ap": 1.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": 1,
+      "id": 90,
+      "split": "dev",
+      "query": "un bus et une voiture la nuit",
+      "category": "complexe",
+      "negative": false,
+      "expansions": [
+        "un bus et une voiture la nuit",
+        "bus and car at night"
+      ],
+      "n_video_targets": 1,
+      "video_target_recall": 1.0,
+      "embed_ms": 8.79530599922873,
+      "search_ms": 118.21293699904345,
+      "total_ms": 127.00824299827218,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1761,
+          "media": "videos/020_transport_2026-03-21-crossroads-berlin-zoological-garden-s.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 137.137,
+          "t_end": 137.137,
+          "t_best": 137.137,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1753,
+          "media": "videos/020_transport_2026-03-21-crossroads-berlin-zoological-garden-s.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 123.123,
+          "t_end": 123.123,
+          "t_best": 123.123,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1748,
+          "media": "videos/020_transport_2026-03-21-crossroads-berlin-zoological-garden-s.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 121.121,
+          "t_end": 121.121,
+          "t_best": 121.121,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.174,
+          "media": "videos/017_transport_92a-kaisermuhlen-vic-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 6.0,
+          "t_end": 6.0,
+          "t_best": 6.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1734,
+          "media": "videos/020_transport_2026-03-21-crossroads-berlin-zoological-garden-s.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 129.129,
+          "t_end": 129.129,
+          "t_best": 129.129,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": false,
+      "recall_targets@10": 0.0,
+      "ap": 0.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": null,
+      "negative": true,
+      "false_positive@1": true,
+      "false_positive@5": true,
+      "false_positive@10": true,
+      "top_score": 0.13788285851478577,
+      "id": 102,
+      "split": "dev",
+      "query": "une girafe sur un toit enneigé",
+      "category": "negative",
+      "expansions": [
+        "une girafe sur un toit enneigé",
+        "giraffe on snowy roof"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.812551997834817,
+      "search_ms": 116.25628400361165,
+      "total_ms": 125.06883600144647,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1379,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 121.125,
+          "t_end": 121.125,
+          "t_best": 121.125,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1263,
+          "media": "videos/038_animals_ashley-alaskan-malamute-playing-in-the-snow-2015.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 127.131,
+          "t_end": 127.131,
+          "t_best": 127.131,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1235,
+          "media": "videos/019_transport_new-conestoga-station-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 26.026,
+          "t_end": 26.026,
+          "t_best": 26.026,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1234,
+          "media": "videos/019_transport_new-conestoga-station-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 21.021,
+          "t_end": 21.021,
+          "t_best": 21.021,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1111,
+          "media": "videos/019_transport_new-conestoga-station-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 23.023,
+          "t_end": 23.023,
+          "t_best": 23.023,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": false,
+      "recall_targets@10": 0.0,
+      "ap": 0.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": null,
+      "negative": true,
+      "false_positive@1": true,
+      "false_positive@5": true,
+      "false_positive@10": true,
+      "top_score": 0.13512705266475677,
+      "id": 104,
+      "split": "dev",
+      "query": "un ours polaire sur une plage tropicale",
+      "category": "negative",
+      "expansions": [
+        "un ours polaire sur une plage tropicale",
+        "bear polaire on tropical beach"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.647451002616435,
+      "search_ms": 115.93543301569298,
+      "total_ms": 124.58288401830941,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1351,
+          "media": "videos/037_animals_a-happy-dog-on-a-papuan-beach-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 65.072,
+          "t_end": 65.072,
+          "t_best": 65.072,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1038,
+          "media": "videos/037_animals_a-happy-dog-on-a-papuan-beach-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 13.02,
+          "t_end": 13.02,
+          "t_best": 13.02,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1037,
+          "media": "videos/037_animals_a-happy-dog-on-a-papuan-beach-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 3.01,
+          "t_end": 3.01,
+          "t_best": 3.01,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1037,
+          "media": "videos/037_animals_a-happy-dog-on-a-papuan-beach-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 34.041,
+          "t_end": 34.041,
+          "t_best": 34.041,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1019,
+          "media": "videos/037_animals_a-happy-dog-on-a-papuan-beach-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 31.038,
+          "t_end": 31.038,
+          "t_best": 31.038,
+          "label": "scene"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": false,
+      "recall_targets@10": 0.0,
+      "ap": 0.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": null,
+      "negative": true,
+      "false_positive@1": true,
+      "false_positive@5": true,
+      "false_positive@10": true,
+      "top_score": 0.13434657454490662,
+      "id": 106,
+      "split": "dev",
+      "query": "un chameau dans un ascenseur",
+      "category": "negative",
+      "expansions": [
+        "un chameau dans un ascenseur",
+        "chameau in ascenseur"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 8.385929017094895,
+      "search_ms": 120.39961299160495,
+      "total_ms": 128.78554200869985,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1343,
+          "media": "videos/041_animals_gato-escalando-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 102.0,
+          "t_end": 102.0,
+          "t_best": 102.0,
+          "label": "scene"
+        },
+        {
+          "rank": 2,
+          "score": 0.1307,
+          "media": "videos/078_culture_135th-anniversary-of-the-national-museum-of-natu.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 36.0,
+          "t_end": 36.0,
+          "t_best": 36.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1246,
+          "media": "videos/078_culture_135th-anniversary-of-the-national-museum-of-natu.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 26.0,
+          "t_end": 26.0,
+          "t_best": 26.0,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1166,
+          "media": "videos/027_transport_tutoriel-des-stations-velopop-ogv.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 57.0,
+          "t_end": 59.0,
+          "t_best": 57.0,
+          "label": "person"
+        },
+        {
+          "rank": 5,
+          "score": 0.1152,
+          "media": "videos/001_transport_brno-prehlidka-150-let-mhd-webm.webm",
+          "space": "object",
+          "kind": "object",
+          "t_start": 40.047,
+          "t_end": 43.05,
+          "t_best": 41.048,
+          "label": "person"
+        }
+      ]
+    },
+    {
+      "hit@1": false,
+      "hit@5": false,
+      "hit@10": false,
+      "recall_targets@10": 0.0,
+      "ap": 0.0,
+      "duplicates": 0.0,
+      "n_results": 10,
+      "first_hit_rank": null,
+      "negative": true,
+      "false_positive@1": true,
+      "false_positive@5": true,
+      "false_positive@10": true,
+      "top_score": 0.14382337033748627,
+      "id": 108,
+      "split": "dev",
+      "query": "un manège de chevaux de bois dans la neige",
+      "category": "negative",
+      "expansions": [
+        "un manège de chevaux de bois dans la neige",
+        "manege horses wood in snow"
+      ],
+      "n_video_targets": 0,
+      "video_target_recall": null,
+      "embed_ms": 9.715472988318652,
+      "search_ms": 120.78667199239135,
+      "total_ms": 130.50214498071,
+      "top": [
+        {
+          "rank": 1,
+          "score": 0.1438,
+          "media": "images/284_horse_apassionata-gefahrten-des-lichts-44030836411-jpg.jpg",
+          "space": "object",
+          "kind": "object",
+          "t_start": null,
+          "t_end": null,
+          "t_best": null,
+          "label": "horse"
+        },
+        {
+          "rank": 2,
+          "score": 0.1341,
+          "media": "videos/046_animals_horses-equus-ferus-caballus-in-avon-valley-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 28.0,
+          "t_end": 28.0,
+          "t_best": 28.0,
+          "label": "scene"
+        },
+        {
+          "rank": 3,
+          "score": 0.1318,
+          "media": "videos/046_animals_horses-equus-ferus-caballus-in-avon-valley-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 55.0,
+          "t_end": 55.0,
+          "t_best": 55.0,
+          "label": "scene"
+        },
+        {
+          "rank": 4,
+          "score": 0.1278,
+          "media": "videos/046_animals_horses-equus-ferus-caballus-in-avon-valley-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 2.0,
+          "t_end": 2.0,
+          "t_best": 2.0,
+          "label": "scene"
+        },
+        {
+          "rank": 5,
+          "score": 0.1239,
+          "media": "videos/046_animals_horses-equus-ferus-caballus-in-avon-valley-webm.webm",
+          "space": "frame",
+          "kind": "frame",
+          "t_start": 31.0,
+          "t_end": 31.0,
+          "t_best": 31.0,
+          "label": "scene"
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 7.38
+}

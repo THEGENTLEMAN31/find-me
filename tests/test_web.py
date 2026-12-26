@@ -30,14 +30,42 @@ def test_static_files_and_security_headers(web_server):
     status, headers, body = _req(base, "GET", "/")
     assert status == 200
     assert "text/html" in headers["content-type"]
-    assert b"Find-me" in body and b"app.js" in body
-    assert "default-src 'self'" in headers["content-security-policy"]
+    assert b"Find-me" in body and b"/assets/" in body
+    csp = headers["content-security-policy"]
+    assert "default-src 'self'" in csp and "object-src 'none'" in csp
+    assert "https://" not in csp and "http://" not in csp
     assert headers["x-content-type-options"] == "nosniff"
     assert headers["referrer-policy"] == "no-referrer"
     assert headers["x-frame-options"] == "DENY"
-    for path, ctype in [("/style.css", "text/css"), ("/app.js", "javascript")]:
+    # le HTML référence des assets locaux hachés par Vite (JS + CSS + polices)
+    import re
+    assets = sorted(set(re.findall(r"/assets/[A-Za-z0-9_.-]+", body.decode())))
+    assert assets and any(a.endswith(".js") for a in assets)
+    assert any(a.endswith(".css") for a in assets)
+    for path in assets:
         st, hd, bd = _req(base, "GET", path)
-        assert st == 200 and ctype in hd["content-type"] and bd
+        assert st == 200 and bd
+        if path.endswith(".js"):
+            assert "javascript" in hd["content-type"]
+        if path.endswith(".css"):
+            assert "text/css" in hd["content-type"]
+        assert "immutable" in hd["cache-control"]
+    # CSS : polices auto-hébergées sous /assets/, aucune URL externe
+    css_path = next(a for a in assets if a.endswith(".css"))
+    css = _req(base, "GET", css_path)[2].decode()
+    from urllib.parse import urljoin
+    urls = re.findall(r"url\(([^)]+)\)", css)
+    fonts = [u.strip("'\"") for u in urls if u.strip("'\"").endswith(".woff2")]
+    assert len(fonts) >= 5  # Bricolage, Instrument Sans, IBM Plex Mono (latin/ext)
+    for url in urls:
+        assert not url.startswith(("http://", "https://", "//")), url
+    for rel in fonts:
+        font_path = urljoin(css_path, rel.strip("'\""))
+        assert font_path.startswith("/assets/")
+        st, hd, bd = _req(base, "GET", font_path)
+        assert st == 200 and "font" in hd["content-type"] and bd[:4] == b"wOF2"
+    # traversée hors de /assets/
+    assert _req(base, "GET", "/assets/../app.py")[0] in (403, 404)
     assert _req(base, "GET", "/favicon.ico")[0] == 204
     assert _req(base, "GET", "/inconnu")[0] == 404
 
@@ -135,6 +163,48 @@ def test_api_search_success_and_filters(web_server):
     _, _, body = _req(base, "GET", "/api/search?q=voiture&top=1")
     data = _json(body)
     assert data["count"] == 1 and data["total"] > 1
+
+
+def test_api_frame_image_and_video(web_server):
+    base, idx, _ = web_server
+    # segment objet d'une image + frame parente + toutes les boîtes de la frame
+    row = idx.db.execute(
+        "SELECT id, frame_seg_id FROM segments WHERE label='dog'").fetchone()
+    seg_id, frame_id = row
+    status, headers, body = _req(base, "GET", f"/api/frame/{seg_id}")
+    assert status == 200 and "application/json" in headers["content-type"]
+    data = _json(body)
+    assert data["segment"]["seg_id"] == seg_id
+    assert data["segment"]["label"] == "dog"
+    assert data["frame"]["seg_id"] == frame_id
+    assert data["media_kind"] == "image"
+    assert data["width"] == 64 and data["height"] == 64
+    assert data["boxes"] and data["boxes"][0]["selected"] is True
+    assert data["boxes"][0]["label"] == "dog"
+    assert len(data["boxes"][0]["box"]) == 4
+
+    # segment objet d'une vidéo : dates et frame parents exposées
+    vrow = idx.db.execute(
+        "SELECT id, frame_seg_id FROM segments WHERE media_id="
+        "(SELECT id FROM media WHERE path='videos/v.mp4') AND kind='object'").fetchone()
+    vseg, vframe = vrow
+    status, _, body = _req(base, "GET", f"/api/frame/{vseg}")
+    assert status == 200
+    data = _json(body)
+    assert data["media_kind"] == "video"
+    assert data["segment"]["t_start"] == 4.0 and data["segment"]["t_end"] == 8.0
+    assert data["frame"]["seg_id"] == vframe and data["frame"]["t_best"] == 5.0
+    assert any(b["selected"] for b in data["boxes"])
+
+    # frame elle-même : toutes les boîtes de la frame
+    status, _, body = _req(base, "GET", f"/api/frame/{vframe}")
+    assert status == 200
+    data = _json(body)
+    assert data["frame"]["seg_id"] == vframe
+    assert data["boxes"] and all(not b["selected"] for b in data["boxes"])
+
+    assert _req(base, "GET", "/api/frame/abc")[0] == 400
+    assert _req(base, "GET", "/api/frame/99999")[0] == 404
 
 
 def test_crop_route(web_server):

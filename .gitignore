@@ -5,3 +5,5 @@ index/
 corpus/
 out/
 .pytest_cache/
+
+frontend/node_modules/

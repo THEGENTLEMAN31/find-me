@@ -34,3 +34,26 @@ jobs:
           python -m findme.cli search --help > /dev/null
           python -m findme.cli index --help > /dev/null
           python -m findme.cli serve --help > /dev/null
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer et compiler le frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Vérifier que le bundle versionné correspond aux sources
+        run: |
+          git status --porcelain -- findme/webui
+          test -z "$(git status --porcelain -- findme/webui)"

@@ -1,153 +1,16 @@
 <!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Find-me : recherche visuelle locale dans vos images et vidéos, 100 % hors ligne.">
-<title>Find-me — recherche visuelle locale</title>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<a class="skip-link" href="#q">Aller à la recherche</a>
-
-<header class="topbar" id="topbar">
-  <div class="brand">
-    <span class="mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-      </svg>
-    </span>
-    find<span class="accent" aria-hidden="true">·</span>me
-  </div>
-  <div class="topbar-right">
-    <div class="stats" id="stats" aria-live="polite"><span class="pulse" aria-hidden="true"></span> chargement…</div>
-    <span class="local-badge" title="Aucune requête ne quitte votre machine">100 % local</span>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero" id="hero" aria-labelledby="hero-title">
-    <p class="eyebrow">Recherche locale · images + vidéos</p>
-    <h1 id="hero-title">Retrouvez n'importe quoi,<br><span class="grad">en le décrivant.</span></h1>
-    <p class="lede">Décrivez une personne, un objet, une scène. Find-me cherche dans toutes
-      vos images et vidéos, détecte chaque objet et vous amène au bon moment.</p>
-
-    <form id="search-form" class="search" role="search" autocomplete="off">
-      <svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-      </svg>
-      <label class="sr-only" for="q">Rechercher dans les images et vidéos</label>
-      <input id="q" name="q" type="search" maxlength="300" enterkeyhint="search"
-             placeholder="une femme en robe rouge, une voiture, une foule…"
-             aria-describedby="search-hint">
-      <button type="submit" id="submit-btn">
-        <span class="btn-label">Rechercher</span>
-      </button>
-    </form>
-    <p id="search-hint" class="hint">Astuce : appuyez sur <kbd>/</kbd> pour revenir au champ de recherche.</p>
-    <div class="chips" id="chips" role="group" aria-label="Exemples de requêtes"></div>
-  </section>
-
-  <section id="results-section" aria-labelledby="results-title" hidden>
-    <div class="toolbar">
-      <div class="results-head">
-        <h2 id="results-title" class="sr-only">Résultats de recherche</h2>
-        <div id="result-count" aria-live="polite" aria-atomic="true"></div>
-        <div id="result-time" class="muted"></div>
-      </div>
-      <form id="filters" class="filters" aria-label="Filtres et tri">
-        <label class="field">
-          <span>Type</span>
-          <select id="f-media" name="media">
-            <option value="all">Tous</option>
-            <option value="image">Images</option>
-            <option value="video">Vidéos</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Espace</span>
-          <select id="f-space" name="space">
-            <option value="all">Objet + scène</option>
-            <option value="object">Objets détectés</option>
-            <option value="frame">Scènes entières</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Libellé (objets)</span>
-          <select id="f-label" name="label">
-            <option value="">Tous</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Tri</span>
-          <select id="f-sort" name="sort">
-            <option value="relevance">Pertinence</option>
-            <option value="recent">Ajout récent</option>
-            <option value="name">Nom du média</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>Nombre</span>
-          <select id="f-top" name="top">
-            <option value="12">12</option>
-            <option value="24" selected>24</option>
-            <option value="48">48</option>
-            <option value="100">100</option>
-          </select>
-        </label>
-        <button type="button" id="reset-filters" class="btn ghost" hidden>Réinitialiser</button>
-      </form>
-    </div>
-
-    <div class="progress" id="progress" role="progressbar" aria-label="Recherche en cours" hidden>
-      <div class="progress-bar"></div>
-    </div>
-
-    <div id="grid" class="grid" aria-busy="false"></div>
-
-    <div id="skeleton" class="grid skeleton" aria-hidden="true" hidden></div>
-
-    <div id="empty" class="state-panel" hidden>
-      <div class="state-ico" aria-hidden="true">∅</div>
-      <p class="state-title">Aucun résultat pour cette recherche.</p>
-      <p class="muted">Essayez une description plus courte ou plus générale, ou élargissez les filtres.</p>
-      <button type="button" class="btn" id="empty-reset">Effacer les filtres</button>
-    </div>
-
-    <div id="error" class="state-panel error-panel" role="alert" hidden>
-      <div class="state-ico" aria-hidden="true">!</div>
-      <p class="state-title" id="error-text">La recherche a échoué.</p>
-      <p class="muted">Le serveur local est peut-être indisponible ou l'index doit être reconstruit.</p>
-      <button type="button" class="btn" id="retry-btn">Réessayer</button>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <span>Find-me · recherche visuelle locale · aucune donnée envoyée sur Internet</span>
-</footer>
-
-<div id="modal" class="modal" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-meta" tabindex="-1">
-    <button class="modal-nav prev" id="modal-prev" type="button" aria-label="Résultat précédent" title="Précédent (←)">‹</button>
-    <button class="modal-nav next" id="modal-next" type="button" aria-label="Résultat suivant" title="Suivant (→)">›</button>
-    <button class="close" id="modal-close" type="button" aria-label="Fermer la fenêtre" title="Fermer (Échap)">×</button>
-    <div class="modal-media" id="modal-media"></div>
-    <div class="modal-info">
-      <div class="modal-title">
-        <h2 id="modal-title" class="modal-label">Résultat</h2>
-        <span id="modal-score" class="score-chip"></span>
-      </div>
-      <div class="modal-meta" id="modal-meta"></div>
-      <div class="modal-actions" id="modal-actions"></div>
-    </div>
-  </div>
-</div>
-
-<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-<script src="/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Find-me : recherche visuelle locale dans vos images et vidéos, 100 % hors ligne." />
+    <title>Find-me — recherche visuelle locale</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-D6H9pxau.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CduVgtZ8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

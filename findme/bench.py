@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import DEDUP_GAP, DEFAULT_TOP
+from .config import DEDUP_GAP, DEFAULT_MAX_PER_MEDIA, DEFAULT_TOP
 from .index import VALID_SPACES
 
 
@@ -49,8 +49,15 @@ def validate_queries(queries: list[dict], strict: bool = True) -> list[str]:
                 f"requête dupliquée: {q.get('query')!r} (ids {seen_text[text]} et {qid})")
         seen_text[text] = qid
         targets = q.get("targets")
-        if not isinstance(targets, list) or not targets:
+        negative = bool(q.get("negative"))
+        if not isinstance(targets, list):
+            problems.append(f"id {qid}: cibles invalides")
+            continue
+        if not targets and not negative:
             problems.append(f"id {qid}: aucune cible")
+            continue
+        if negative and targets:
+            problems.append(f"id {qid}: requête négative avec cibles")
             continue
         for t in targets:
             if not t.get("media"):
@@ -148,6 +155,24 @@ def evaluate_query(results: list[dict], query: dict, top_k: int = 10,
                    tolerance: float = 2.0) -> dict:
     results = results[:top_k]
     targets = query.get("targets", [])
+    if query.get("negative"):
+        # Requête négative : aucune cible dans le corpus. On mesure le taux de
+        # faux positifs (@k) et le score maximal renvoyé (marge de calibration).
+        scores = [float(r.get("score", 0.0)) for r in results]
+        return {
+            "hit@1": False, "hit@5": False, "hit@10": False,
+            "recall_targets@10": 0.0, "ap": 0.0,
+            "duplicates": (sum(is_duplicate(r, results[:i])
+                               for i, r in enumerate(results)) / len(results))
+            if results else 0.0,
+            "n_results": len(results), "first_hit_rank": None,
+            "temporal_errors": [],
+            "negative": True,
+            "false_positive@1": bool(results[:1]),
+            "false_positive@5": bool(results[:5]),
+            "false_positive@10": bool(results[:10]),
+            "top_score": max(scores) if scores else None,
+        }
     per_rank_hit: list[bool] = []
     matched: set[int] = set()
     precisions: list[float] = []
@@ -194,21 +219,54 @@ def _percentile(values: list[float], p: float) -> float | None:
     return float(vals[lo] + (vals[hi] - vals[lo]) * (k - lo))
 
 
-def aggregate(per_query: list[dict]) -> dict:
-    n = len(per_query)
+def _bootstrap_ci(values: list[float], n_boot: int = 2000,
+                  seed: int = 42) -> list[float] | None:
+    """IC 95 % percentile par bootstrap sur les requêtes positives."""
+    if not values:
+        return None
+    arr = np.asarray(values, dtype=np.float64)
+    if len(arr) == 1:
+        return [float(arr[0]), float(arr[0])]
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(arr), size=(n_boot, len(arr)))
+    means = arr[idx].mean(axis=1)
+    return [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]
+
+
+def _mean_metrics(subset: list[dict]) -> dict:
+    n = len(subset)
+    if not n:
+        return {"n": 0}
+    return {
+        "n": n,
+        "R@1": sum(q["hit@1"] for q in subset) / n,
+        "R@5": sum(q["hit@5"] for q in subset) / n,
+        "R@10": sum(q["hit@10"] for q in subset) / n,
+        "mAP@10": sum(q["ap"] for q in subset) / n,
+        "duplicates@10": sum(q["duplicates"] for q in subset) / n,
+    }
+
+
+def aggregate(per_query: list[dict], n_boot: int = 2000) -> dict:
+    """Agrège les métriques ; les requêtes négatives sont traitées à part."""
+    positives = [q for q in per_query if not q.get("negative")]
+    negatives = [q for q in per_query if q.get("negative")]
+    n = len(positives)
     if not n:
         return {}
-    temporal = [e for q in per_query for e in q["temporal_errors"]]
+    temporal = [e for q in positives for e in q["temporal_errors"]]
     lat_search = [q["search_ms"] for q in per_query]
     lat_embed = [q["embed_ms"] for q in per_query]
     lat_total = [q["total_ms"] for q in per_query]
-    return {
+    main = _mean_metrics(positives)
+    out = {
         "queries": n,
-        "R@1": sum(q["hit@1"] for q in per_query) / n,
-        "R@5": sum(q["hit@5"] for q in per_query) / n,
-        "R@10": sum(q["hit@10"] for q in per_query) / n,
-        "mAP@10": sum(q["ap"] for q in per_query) / n,
-        "duplicates@10": sum(q["duplicates"] for q in per_query) / n,
+        "queries_total": len(per_query),
+        "R@1": main["R@1"],
+        "R@5": main["R@5"],
+        "R@10": main["R@10"],
+        "mAP@10": main["mAP@10"],
+        "duplicates@10": main["duplicates@10"],
         "temporal_error_median_s": (statistics.median(temporal) if temporal else None),
         "temporal_errors_n": len(temporal),
         "latency_embed_ms_median": statistics.median(lat_embed),
@@ -216,7 +274,37 @@ def aggregate(per_query: list[dict]) -> dict:
         "latency_search_ms_p95": _percentile(lat_search, 0.95),
         "latency_total_ms_median": statistics.median(lat_total),
         "latency_total_ms_p95": _percentile(lat_total, 0.95),
+        "ci95": {
+            "R@1": _bootstrap_ci([float(q["hit@1"]) for q in positives], n_boot),
+            "R@5": _bootstrap_ci([float(q["hit@5"]) for q in positives], n_boot),
+            "R@10": _bootstrap_ci([float(q["hit@10"]) for q in positives], n_boot),
+            "mAP@10": _bootstrap_ci([q["ap"] for q in positives], n_boot),
+        },
     }
+    # Par catégorie de requête (champ optionnel "category").
+    cats: dict[str, list[dict]] = {}
+    for q in positives:
+        cats.setdefault(str(q.get("category") or "non classé"), []).append(q)
+    out["by_category"] = {k: _mean_metrics(v) for k, v in sorted(cats.items())}
+    # Rappel des cibles vidéo et requêtes sans cible retrouvée.
+    video_q = [q for q in positives if q.get("n_video_targets", 0) > 0
+               or q.get("video_target_recall") is not None]
+    if video_q:
+        vals = [q.get("video_target_recall", 0.0) for q in video_q]
+        out["video_target_recall@10_mean"] = sum(vals) / len(vals)
+    out["queries_without_hit@10"] = sum(1 for q in positives if not q["hit@10"])
+    if negatives:
+        k = len(negatives)
+        out["negatives"] = {
+            "n": k,
+            "false_positive@1": sum(q["false_positive@1"] for q in negatives) / k,
+            "false_positive@5": sum(q["false_positive@5"] for q in negatives) / k,
+            "false_positive@10": sum(q["false_positive@10"] for q in negatives) / k,
+            "top_score_median": statistics.median(
+                q["top_score"] for q in negatives if q.get("top_score") is not None)
+            if any(q.get("top_score") is not None for q in negatives) else None,
+        }
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -250,7 +338,12 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
               top_k: int = 10, spaces: str | None = None,
               fusion: str = "context", weights: dict | None = None,
               dedup: bool = True, tolerance: float = 2.0,
-              progress=None, verify_targets: bool = True) -> dict:
+              max_per_media: int | None = DEFAULT_MAX_PER_MEDIA,
+              progress=None, verify_targets: bool = True,
+              expansion: bool = False,
+              expansion_weight: float | None = None) -> dict:
+    from .query import embed_query
+
     validate_queries(queries)
     subset = [q for q in queries if split == "all" or q.get("split") == split]
     if not subset:
@@ -263,23 +356,42 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
             raise ValueError("Cibles absentes de l'index: " + ", ".join(missing[:5]))
 
     sp = resolve_spaces(spaces)
-    texts = [q["query"] for q in subset]
     # Embeddings texte mesurés séparément ; un batching unique fausse la latence
     # unitaire, on encode donc requête par requête pour mesurer la latence réelle.
     per_query: list[dict] = []
     details: list[dict] = []
     for i, q in enumerate(subset):
         t0 = time.perf_counter()
-        vec = embedder.embed_text([q["query"]])[0]
+        vec, expansions = embed_query(
+            embedder, q["query"], expansion=expansion,
+            expansion_weight=expansion_weight)
         t_embed = (time.perf_counter() - t0) * 1000.0
         t1 = time.perf_counter()
         results = index.search(vec, top_k=top_k, spaces=sp, fusion=fusion,
-                               weights=weights, dedup=dedup)
+                               weights=weights, dedup=dedup,
+                               max_per_media=max_per_media)
         t_search = (time.perf_counter() - t1) * 1000.0
         metrics = evaluate_query(results, q, top_k=top_k, tolerance=tolerance)
         temporal_errors = metrics.pop("temporal_errors")
+        # rappel des cibles vidéo parmi les cibles temporelles
+        video_targets = [t for t in q.get("targets", [])
+                         if t.get("t0") is not None and t.get("t1") is not None]
+        video_recall = None
+        if video_targets:
+            matched_v = set()
+            for rank, r in enumerate(results[:top_k]):
+                for ti, t in enumerate(video_targets):
+                    if ti in matched_v:
+                        continue
+                    if match_target(r, t, tolerance):
+                        matched_v.add(ti)
+            video_recall = len(matched_v) / len(video_targets)
         metrics.update({
             "id": q.get("id"), "split": q.get("split"), "query": q["query"],
+            "category": q.get("category"), "negative": bool(q.get("negative")),
+            "expansions": expansions,
+            "n_video_targets": len(video_targets),
+            "video_target_recall": video_recall,
             "embed_ms": t_embed, "search_ms": t_search,
             "total_ms": t_embed + t_search,
             "first_hit_rank": metrics["first_hit_rank"],
@@ -304,7 +416,9 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
     config = {
         "split": split, "top_k": top_k, "spaces": spaces or "both",
         "fusion": fusion, "weights": weights, "dedup": dedup,
-        "tolerance_s": tolerance,
+        "max_per_media": max_per_media,
+        "tolerance_s": tolerance, "expansion": expansion,
+        "expansion_weight": expansion_weight if expansion else None,
     }
     return {"config": config, "summary": summary, "queries": per_query}
 
@@ -325,6 +439,26 @@ def format_summary(report: dict) -> str:
         f"total={s['latency_total_ms_median']:.1f}ms "
         f"(p95 {s['latency_total_ms_p95']:.1f}ms)",
     ]
+    ci = s.get("ci95") or {}
+    if ci.get("R@1") and ci.get("mAP@10"):
+        lines.append(
+            f"  IC95%: R@1=[{ci['R@1'][0]*100:.1f}–{ci['R@1'][1]*100:.1f}] "
+            f"R@5=[{ci['R@5'][0]*100:.1f}–{ci['R@5'][1]*100:.1f}] "
+            f"mAP@10=[{ci['mAP@10'][0]:.3f}–{ci['mAP@10'][1]:.3f}]")
+    cats = s.get("by_category") or {}
+    if len(cats) > 1:
+        parts = [f"{name}(n={m['n']}): R@5={m['R@5']*100:.0f}% mAP={m['mAP@10']:.2f}"
+                 for name, m in cats.items()]
+        lines.append("  catégories: " + " | ".join(parts))
+    neg = s.get("negatives")
+    if neg:
+        lines.append(
+            f"  négatives n={neg['n']}: FP@1={neg['false_positive@1']*100:.0f}% "
+            f"FP@5={neg['false_positive@5']*100:.0f}% "
+            f"FP@10={neg['false_positive@10']*100:.0f}% "
+            f"score max médian={neg['top_score_median']:.3f}"
+            if neg.get("top_score_median") is not None else
+            f"  négatives n={neg['n']}: FP@10={neg['false_positive@10']*100:.0f}%")
     return "\n".join(lines)
 
 
