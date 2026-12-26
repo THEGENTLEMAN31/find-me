@@ -176,12 +176,15 @@ tronqué, type et instant. L'image a un repli textuel si elle échoue.
 
 ## 9. Vérification
 
-- **Playwright/Chromium headless** (script de capture) : accueil, résultats, facettes
-  et reset d'URL, modale image avec overlay, modale vidéo avec seek à `t_best` et
-  boîtes, lien profond `?seg=`, navigation ←/→, fermeture Échap + restauration du
-  focus, état vide, mobile 390×844 (accueil, résultats, modale).
-- **Contrôles automatisés** : 0 message console, 0 requête hors origine, `inert` posé
-  et retiré, `currentTime` vidéo proche de `t_best`, overlay SVG présent.
+- **Playwright/Chromium headless** (`scripts/ui_audit.py`, 21 contrôles) : accueil,
+  résultats, raccourci `/`, modale image (piège de focus, navigation ←/→, Échap +
+  restauration du focus), polices locales, contrastes WCAG AA,
+  `prefers-reduced-motion`, mobile 390×844 (accueil, résultats, modale), 0 erreur
+  console, 0 requête hors origine.
+- **Captures complémentaires** : facettes et reset d'URL, modale image avec overlay,
+  modale vidéo avec seek à `t_best` et boîtes, lien profond `?seg=`, état vide.
+- **Contrôles automatisés** : `inert` posé et retiré, `currentTime` vidéo proche de
+  `t_best`, overlay SVG présent.
 - **Tests pytest** : routes statiques/CSP, assets hachés, polices auto-hébergées,
   `/api/frame/<seg>`, Range/HEAD, validation d'API, `max_per_media`, encodage int8,
   expansion de requêtes, harnais de bench.

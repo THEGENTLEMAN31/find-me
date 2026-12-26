@@ -72,6 +72,9 @@ seule fois (rapport versionné `benchmark/v2/results/test.json`).
 # Statistiques et intégrité du benchmark
 ./.venv/bin/python -m findme.cli stats
 ./.venv/bin/python -m pytest -q
+
+# Audit visuel/accessibilité de l'interface (serveur lancé, Playwright + Chromium requis)
+python3 scripts/ui_audit.py --base-url http://127.0.0.1:8765 --out-dir out/ui-audit
 ```
 
 Le corpus v2 peut être retéléchargé seul avec
@@ -249,7 +252,8 @@ requête FR/EN ─► expansion locale FR→EN ─► SigLIP 2 ─► fusion con
 - `benchmark/v2/` : `queries.json`, `SEALED.json`, `corpus_manifest.json`, `results/`
   (`dev.json`, `dev-noexpand.json`, `dev-all-segments.json`, `test.json`).
 - `frontend/` : sources React 19 + Vite 7 + TypeScript, polices WOFF2 + licences OFL.
-- `scripts/` : `demo.sh`, `fetch_corpus.py`, `make_credits.py`, `bench_clip.py`.
+- `scripts/` : `demo.sh`, `fetch_corpus.py`, `make_credits.py`, `bench_clip.py`,
+  `ui_audit.py` (audit Playwright visuel/accessibilité, 21 contrôles).
 - `tests/` : 80 tests pytest (sans GPU ni poids).
 
 ## Tests et CI
