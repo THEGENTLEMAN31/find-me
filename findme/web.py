@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+from .confidence import assess_confidence
 from .config import CORPUS_DIR, INDEX_DIR, WEBUI_DIR, __version__
 from .index import Index
 from .query import embed_query
@@ -239,11 +240,17 @@ class Handler(BaseHTTPRequestHandler):
             return self._file(WEBUI_DIR / "favicon.svg", "image/svg+xml",
                               cache="public, max-age=86400")
         if p == "/api/stats":
-            try:
-                with _STATE["lock"]:
-                    payload = _stats_payload(_STATE["index"])
-            except Exception as exc:  # noqa: BLE001
-                return self._json({"error": str(exc)}, code=500)
+            # Instantané calculé au démarrage du serveur : évite de recalculer
+            # les facettes et la taille du dossier à chaque chargement de page
+            # (et de bloquer une recherche concurrente derrière le verrou).
+            payload = _STATE.get("stats")
+            if payload is None:
+                try:
+                    with _STATE["lock"]:
+                        payload = _stats_payload(_STATE["index"])
+                        _STATE["stats"] = payload
+                except Exception as exc:  # noqa: BLE001
+                    return self._json({"error": str(exc)}, code=500)
             return self._json(payload)
         if p == "/api/search":
             return self._api_search(u.query)
@@ -326,6 +333,7 @@ class Handler(BaseHTTPRequestHandler):
         return self._json({
             "query": q,
             "expansions": expansions,
+            "confidence": assess_confidence(results),
             "total": total,
             "count": len(results),
             "ms": round((t3 - t0) * 1000, 1),

@@ -341,6 +341,23 @@ export default function App() {
                 onReset={resetFilters}
               />
 
+              {status === 'success' && data && data.count > 0 && data.confidence.level === 'low' && (
+                <div className="confidence-banner" role="status">
+                  <span className="confidence-mark" aria-hidden="true">≈</span>
+                  <div>
+                    <p className="confidence-title">Correspondance ténue</p>
+                    <p className="confidence-copy">
+                      Le meilleur score ({data.confidence.top_score !== null
+                        ? data.confidence.top_score.toFixed(3)
+                        : '—'}) reste bas pour cette recherche
+                      {' '}(repère indicatif {data.confidence.threshold.toFixed(3)}).
+                      L’index ne contient peut-être pas exactement cette scène : vérifiez les
+                      résultats ou essayez une description plus simple.
+                    </p>
+                  </div>
+                </div>
+              )}
+
               {status === 'loading' && (
                 <>
                   <div className="progress" role="progressbar" aria-label="Recherche en cours">

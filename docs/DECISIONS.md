@@ -203,6 +203,9 @@ déduplication visuelle des résultats).
 > valables ; l'interface a été réécrite en React + Vite + TypeScript pour la v2
 > (D-010). Le benchmark de 40 requêtes de D-004 est conservé comme historique ; le
 > protocole v2 est décrit dans D-007.
+>
+> **Actualisation.** L'UI compte désormais 9 captures (`docs/screenshots/`), un audit
+> Playwright à 23 contrôles et une bannière de confiance douce (D-013).
 
 ---
 
@@ -423,10 +426,10 @@ compact sans CDN ; `findme/webui/` versionné garde la démo « une commande » 
 à l'exécution ; la CI reconstruit et vérifie l'absence de divergence. Les polices sont
 auto-hébergées pour garantir la CSP et l'usage hors ligne.
 
-**Mesure.** `npm run build` (tsc + Vite) ~1,3 s ; 8 captures Playwright desktop/mobile
+**Mesure.** `npm run build` (tsc + Vite) ~1,3 s ; 9 captures Playwright desktop/mobile
 (`docs/screenshots/01…08`), vérifications : 0 erreur console, 0 requête externe,
 `inert` posé/retiré, focus restauré, `currentTime` vidéo sur `t_best`, overlay SVG
-présent, contraste des tokens ≥ 4,5:1 ; 80 tests pytest dont assets/polices/CSP/
+présent, contraste des tokens ≥ 4,5:1 ; 83 tests pytest dont assets/polices/CSP/
 `/api/frame` ; job CI `frontend`.
 
 **Sources.** Skills `.opencode/skills/frontend-design` et
@@ -474,3 +477,100 @@ L'écart est documenté dans `README.md` et `TECHNICAL.md`.
 **Sources.** Roadmap v2 ; papiers OWL-ViT / OWLv2 (licences Apache-2.0 à vérifier sur
 la fiche modèle) ; contrainte matérielle RTX 3050 4 Go ; journal de téléchargement
 local.
+
+
+---
+
+## D-012 — Agrégation temporelle gaussienne des scores vidéo
+
+**Contexte.** Le benchmark v2 `dev` (50 positives, 4 négatives) plafonnait à R@1
+84 %, R@5 98 %, mAP@10 0,871 avec la configuration expansion + diversification. Les
+points faibles étaient des requêtes vidéo (`action`, `complexe`) où le bon instant est
+entouré de frames proches mais non ciblées : le score d'un segment isolé peut être
+légèrement inférieur à celui d'un autre plan, alors que le voisinage temporel confirme
+la scène. C'était la dernière piste de la roadmap v2 restée non implémentée.
+
+**Options.**
+1. Ne rien faire : la diversification par média apportait déjà l'essentiel.
+2. Score de piste global (max ou moyenne sur toute la piste ≤ 30 s) : trop grossier,
+   écrase les distinctions entre instants d'une même piste.
+3. Lissage gaussien des scores bruts par frame/objet vidéo avant fusion et classement :
+   `score(t) = Σ w(t−t_i)·score_i / Σ w(t−t_i)`, demi-fenêtre ±2 s, σ = 1 s, images
+   fixes inchangées. Noyaux par média précalculés et mis en cache.
+4. Modèle vidéo dédié (embedding de clips) : hors budget VRAM/latence et non mesurable
+   sans poids additionnels.
+
+**Choix.** Option 3, avec option `--temporal-agg none` pour l'ablation et le réglage
+`TEMPORAL_WINDOW=2.0`, `TEMPORAL_SIGMA=1.0` dans `findme/config.py`. Aucun changement
+de schéma d'index, aucune réindexation nécessaire. Le split `test` n'est **pas**
+relancé : il reste scellé et évalué une seule fois (`test.json`).
+
+**Justification.** Un embedding d'image fixe ne capte pas le mouvement, mais la
+continuité temporelle est une information disponible gratuitement dans l'index vidéo
+existant (frames ~1 img/s + cuts). Le lissage renforce un pic local isolé et réduit le
+bruit des frames voisines sans changer le classement relatif entre médias. Les images
+fixes ne sont pas modifiées (pas de faux voisin). Le coût est d'environ 1 ms par
+requête, avec des noyaux en cache.
+
+**Mesure (`dev`, 50 positives).**
+
+| Configuration | R@1 | R@5 | R@10 | mAP@10 | Sans hit@10 | Recherche médiane | Total médian (p95) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `--temporal-agg none` | 84,0 % | 98,0 % | 100,0 % | 0,871 | 0 | 77,2 ms | 87,9 ms (130,2 ms) |
+| **Gaussien ±2 s, σ = 1 s** | **88,0 %** | **100,0 %** | **100,0 %** | **0,899** | **0** | **76,5 ms** | **87,3 ms (92,2 ms)** |
+
+IC 95 % `dev` temporel : R@1 [0,78 ; 0,96], mAP@10 [0,843 ; 0,951]. Par catégorie :
+`objet_attribut` R@1 100 % / mAP 0,993 ; `scene` 90 % / 0,926 ; `action` 80 % / 0,853 ;
+`relation` 90 % / 0,920 ; `complexe` 80 % / 0,802. Rapports
+`benchmark/v2/results/dev-temporal.json` et `dev-no-temporal.json` (après refactor des
+noyaux précalculés, mêmes métriques). Tests : `tests/test_index.py`,
+`tests/test_bench.py` ; options CLI `--temporal-agg` / `--temporal-window`.
+
+**Sources.** `findme/index.py` (`_build_temporal_kernels`, `_temporal_kernels`),
+`findme/config.py`, `findme/bench.py`, `findme/cli.py` ; mesures locales.
+
+---
+
+## D-013 — Indice de confiance doux sur les requêtes négatives
+
+**Contexte.** Les 4 requêtes négatives `dev` renvoyaient toutes un top-k (FP@10
+100 %) avec des scores maximaux bas (0,119–0,144) ; sans indice, l'utilisateur ne
+pouvait pas savoir que la scène demandée n'existait probablement pas. Un seuil de
+rejet binaire appliqué à l'index aurait masqué des résultats utiles : sur `dev`, un
+seuil à 0,14 aurait aussi pénalisé 12/50 positives (au moins un résultat sous le
+seuil). L'interface ne doit ni inventer ni rejeter à tort.
+
+**Options.**
+1. Seuil de rejet dur (renvoyer 0 résultat sous un seuil) : exclu, trop de pertes sur
+   les positives et comportement opaque.
+2. Ne rien faire : le score est visible mais peu interprétable.
+3. Indice de confiance doux : calculer `top_score` sur les résultats et renvoyer
+   `confidence.level="low"` sous `LOW_CONFIDENCE_SCORE=0.125`, sans retirer aucun
+   résultat. L'UI affiche une bannière « Correspondance ténue » (`role="status"`)
+   au-dessus de la grille, avec le score et le repère.
+4. Calibrer un seuil sur `test` : interdit (test scellé, déjà évalué).
+
+**Choix.** Option 3. `findme/confidence.py` (`assess_confidence`) classe en
+`normal` / `low` / `none` ; `/api/search` expose
+`confidence={level, top_score, threshold}` ; le frontend affiche
+`.confidence-banner` quand `level == "low"` et ne masque jamais les résultats. La
+valeur 0,125 est un repère indicatif issu de l'observation des scores `dev`
+(temporel : négatives 0,119–0,123 ; 4e négative à 0,144 laissée `normal`), pas un
+rejet ni une probabilité.
+
+**Justification.** Honnêteté fonctionnelle : l'utilisateur voit le top-k et
+l'avertissement simultanément ; l'API reste exploitable par un client (niveau lisible
+sans heuristique côté UI) ; aucune régression sur les résultats positifs (top-k
+inchangé) ; aucun coût perceptible (max de la liste).
+
+**Mesure (`dev` temporel).** Négatives : 3/4 signalées `low` (75 %), contre 0/4 sans
+agrégation temporelle (scores alors 0,134–0,144). Positives : 5/50 signalées `low`
+(10 % : #2, #8, #26, #65, #70) — bannière affichée sur 10 % des requêtes positives,
+compromis assumé pour un avertissement non bloquant. `summary.low_confidence_rate`
+= 0,1 ; `summary.negatives.low_confidence_rate` = 0,75. Le rapport `test.json` est
+antérieur et ne contient pas cette métrique ; il n'a pas été relancé. Tests :
+`tests/test_bench.py`, `tests/test_web.py` ; audit UI : `low_confidence_banner` et
+contraste 23/23 PASS ; capture `docs/screenshots/09-confiance-faible.png`.
+
+**Sources.** `findme/confidence.py`, `findme/config.py` (`LOW_CONFIDENCE_SCORE`),
+`findme/bench.py`, `findme/web.py`, `frontend/src/App.tsx` ; mesures locales.

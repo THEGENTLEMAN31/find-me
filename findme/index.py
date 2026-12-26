@@ -18,8 +18,8 @@ from .config import (
     CROP_MAX_SIDE, DEFAULT_MAX_PER_MEDIA, CROP_JPEG_QUALITY, CROP_MIN_SIDE, DEDUP_GAP,
     EMBED_DIM, FFMPEG_SCENE_THRESHOLD, FRAME_JPEG_QUALITY, FRAME_MAX_SIDE,
     INDEX_SCHEMA_VERSION, MAX_TRACK_SECONDS, MIN_SINGLE_SCORE, MIN_TRACK_HITS,
-    SAMPLE_FPS, SCENE_CUT_MIN_GAP, SCENE_CUT_THRESHOLD, SCENE_CUTS, TRACK_MAX_GAP,
-    VECTOR_SCALE,
+    SAMPLE_FPS, SCENE_CUT_MIN_GAP, SCENE_CUT_THRESHOLD, SCENE_CUTS, TEMPORAL_AGG,
+    TEMPORAL_SIGMA, TEMPORAL_WINDOW, TRACK_MAX_GAP, VECTOR_SCALE,
 )
 from .detect import Detector
 from .embed import Embedder
@@ -74,6 +74,51 @@ def _crop_with_pad(img: np.ndarray, box, pad: float = 0.08) -> np.ndarray:
     cx1, cy1 = int(min(w, x1 + px)), int(min(h, y1 + py))
     return img[cy0:cy1, cx0:cx1].copy()
 
+
+def _segment_time(sg: dict) -> float | None:
+    """Instant représentatif d'un segment pour l'agrégation temporelle."""
+    for key in ("t_best", "t_start", "t_end"):
+        val = sg.get(key)
+        if val is not None:
+            return float(val)
+    return None
+
+
+def _build_temporal_kernels(ids: np.ndarray, segs: dict[int, dict], *,
+                            window: float, sigma: float
+                            ) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Construit les noyaux de lissage gaussien par vidéo (cache d'index).
+
+    Chaque noyau associe les positions des frames d'une vidéo dans le tableau
+    de scores à une matrice de poids normalisée (ligne = frame cible, colonne =
+    frame source dans ±``window`` secondes).
+    """
+    groups: dict[int, list[tuple[int, float]]] = {}
+    for pos, seg_id in enumerate(ids):
+        sg = segs.get(int(seg_id))
+        if not sg or sg.get("media_kind") != "video":
+            continue
+        t = _segment_time(sg)
+        if t is None:
+            continue
+        groups.setdefault(int(sg["media_id"]), []).append((pos, t))
+    win = max(float(window), 0.0)
+    sig = max(float(sigma), 1e-6)
+    kernels: list[tuple[np.ndarray, np.ndarray]] = []
+    for items in groups.values():
+        if len(items) < 2:
+            continue
+        items.sort(key=lambda it: it[1])
+        positions = np.fromiter((p for p, _ in items), dtype=np.int64,
+                                count=len(items))
+        times = np.fromiter((t for _, t in items), dtype=np.float64,
+                            count=len(items))
+        d = np.abs(times[:, None] - times[None, :])
+        weights = np.exp(-0.5 * (d / sig) ** 2).astype(np.float32)
+        weights[d > win] = 0.0
+        weights /= weights.sum(axis=1, keepdims=True)
+        kernels.append((positions, weights))
+    return kernels
 
 # --- décodage vidéo rapide (ffmpeg + CUDA si disponible) ---------------------
 FFMPEG = shutil.which("ffmpeg")
@@ -193,6 +238,7 @@ class Index:
         self._migrate()
         self._vectors_cache: dict[str, tuple[np.ndarray, np.ndarray]] | None = None
         self._segments_cache: dict[int, dict] | None = None
+        self._temporal_cache: dict[tuple[float, float], list] | None = None
         self.db.commit()
 
     # --- schéma / méta -------------------------------------------------------
@@ -262,6 +308,23 @@ class Index:
     def _invalidate(self) -> None:
         self._vectors_cache = None
         self._segments_cache = None
+        self._temporal_cache = None
+
+    def _temporal_kernels(self, ids: np.ndarray, segs: dict[int, dict],
+                          window: float, sigma: float
+                          ) -> list[tuple[np.ndarray, np.ndarray]]:
+        key = (round(float(window), 6), round(float(sigma), 6))
+        with self._lock:
+            if self._temporal_cache is None:
+                self._temporal_cache = {}
+            cached = self._temporal_cache.get(key)
+        if cached is not None:
+            return cached
+        kernels = _build_temporal_kernels(ids, segs, window=window, sigma=sigma)
+        with self._lock:
+            if self._temporal_cache is not None:
+                self._temporal_cache[key] = kernels
+        return kernels
 
     # --- écriture ------------------------------------------------------------
     def has_media(self, sha1: str) -> bool:
@@ -462,6 +525,8 @@ class Index:
                kind: str | None = None,
                label: str | None = None,
                sort: str = "relevance",
+               temporal_agg: str | None = None,
+               temporal_window: float | None = None,
                with_total: bool = False):
         """Recherche top-k avec fusion objet/frame optionnelle et dédoublonnage.
 
@@ -482,6 +547,9 @@ class Index:
             raise ValueError(f"tri inconnu: {sort!r}")
         if fusion not in ("max", "weighted", "context", "rrf", "zscore"):
             raise ValueError(f"fusion inconnue: {fusion!r}")
+        agg = TEMPORAL_AGG if temporal_agg is None else str(temporal_agg)
+        if agg not in ("none", "gauss"):
+            raise ValueError(f"agrégation temporelle inconnue: {agg!r}")
         q = np.asarray(qvec, dtype=np.float32).reshape(-1)
         norm = float(np.linalg.norm(q))
         if norm < 1e-12:
@@ -506,6 +574,18 @@ class Index:
                     f"Dimension de requête {q.shape[0]} != index {mat.shape[1]}")
             ids_by_space[sp] = ids
             raw[sp] = mat @ q
+
+        # Agrégation temporelle : les scores bruts des frames vidéo sont lissés
+        # avant la fusion contexte / le classement. Le cache de vecteurs n'est
+        # jamais modifié.
+        if agg != "none" and "frame" in raw:
+            win = TEMPORAL_WINDOW if temporal_window is None else float(temporal_window)
+            kernels = self._temporal_kernels(
+                ids_by_space["frame"], segs, win, TEMPORAL_SIGMA)
+            smoothed = raw["frame"].copy()
+            for positions, kw in kernels:
+                smoothed[positions] = kw @ smoothed[positions]
+            raw["frame"] = smoothed
 
         # masque de filtres (média, type de segment, label) par espace
         masks: dict[str, np.ndarray] = {}

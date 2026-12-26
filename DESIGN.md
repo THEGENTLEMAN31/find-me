@@ -137,6 +137,12 @@ tronqué, type et instant. L'image a un repli textuel si elle échoue.
 - **Vide** : panneau centré, titre avec la requête, conseil adapté (filtres actifs ou
   reformulation), actions « Effacer les filtres » / exemple.
 - **Erreur** : panneau distinct en rouge, message serveur, bouton « Réessayer ».
+- **Confiance faible** : quand le meilleur score d'une recherche reste sous le repère
+  indicatif (`confidence.level == "low"`, seuil 0,125 côté API), une bannière
+  `.confidence-banner` (`role="status"`) s'affiche entre la barre de recherche et la
+  grille : pastille « ≈ », titre « Correspondance ténue », texte avec le score et le
+  repère. Elle **ne masque aucun résultat** et n'apparaît pas pour une recherche vide
+  ou en erreur. Voir `docs/screenshots/09-confiance-faible.png`.
 - **Toast** : confirmation de copie ou d'échec, `role="status"`, disparition 3,2 s.
 
 ## 6. Mouvement
@@ -176,11 +182,11 @@ tronqué, type et instant. L'image a un repli textuel si elle échoue.
 
 ## 9. Vérification
 
-- **Playwright/Chromium headless** (`scripts/ui_audit.py`, 21 contrôles) : accueil,
-  résultats, raccourci `/`, modale image (piège de focus, navigation ←/→, Échap +
-  restauration du focus), polices locales, contrastes WCAG AA,
-  `prefers-reduced-motion`, mobile 390×844 (accueil, résultats, modale), 0 erreur
-  console, 0 requête hors origine.
+- **Playwright/Chromium headless** (`scripts/ui_audit.py`, **23 contrôles PASS**) :
+  accueil, résultats, raccourci `/`, modale image (piège de focus, navigation ←/→,
+  Échap + restauration du focus), bannière de confiance (`role="status"`, « ténue »,
+  contraste), polices locales, contrastes WCAG AA, `prefers-reduced-motion`, mobile
+  390×844 (accueil, résultats, modale), 0 erreur console, 0 requête hors origine.
 - **Captures complémentaires** : facettes et reset d'URL, modale image avec overlay,
   modale vidéo avec seek à `t_best` et boîtes, lien profond `?seg=`, état vide.
 - **Contrôles automatisés** : `inert` posé et retiré, `currentTime` vidéo proche de
@@ -189,7 +195,11 @@ tronqué, type et instant. L'image a un repli textuel si elle échoue.
   `/api/frame/<seg>`, Range/HEAD, validation d'API, `max_per_media`, encodage int8,
   expansion de requêtes, harnais de bench.
 - Captures versionnées : `docs/screenshots/01-accueil.png` à
-  `08-mobile-modale.png`.
+  `09-confiance-faible.png`, reproductibles par `scripts/capture_screenshots.py`.
+- **Storyboard vidéo** : `docs/storyboard/01-titre.png` à `09-fermeture.png`
+  (1920×1080, captures réelles 1920×900 + bandeau de légende), reproductible par
+  `scripts/make_storyboard.py` ; récit et direction dans
+  [`docs/VIDEO-SCENARIO.md`](docs/VIDEO-SCENARIO.md).
 
 ## 10. Build et contraintes
 

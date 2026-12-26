@@ -14,7 +14,9 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import DEDUP_GAP, DEFAULT_MAX_PER_MEDIA, DEFAULT_TOP
+from .confidence import assess_confidence
+from .config import (DEDUP_GAP, DEFAULT_MAX_PER_MEDIA, DEFAULT_TOP,
+                     TEMPORAL_AGG, TEMPORAL_WINDOW)
 from .index import VALID_SPACES
 
 
@@ -293,6 +295,8 @@ def aggregate(per_query: list[dict], n_boot: int = 2000) -> dict:
         vals = [q.get("video_target_recall", 0.0) for q in video_q]
         out["video_target_recall@10_mean"] = sum(vals) / len(vals)
     out["queries_without_hit@10"] = sum(1 for q in positives if not q["hit@10"])
+    out["low_confidence_rate"] = (
+        sum(1 for q in positives if q.get("confidence") == "low") / n)
     if negatives:
         k = len(negatives)
         out["negatives"] = {
@@ -300,6 +304,9 @@ def aggregate(per_query: list[dict], n_boot: int = 2000) -> dict:
             "false_positive@1": sum(q["false_positive@1"] for q in negatives) / k,
             "false_positive@5": sum(q["false_positive@5"] for q in negatives) / k,
             "false_positive@10": sum(q["false_positive@10"] for q in negatives) / k,
+            "low_confidence_rate": (
+                sum(1 for q in negatives
+                    if q.get("confidence") == "low") / k),
             "top_score_median": statistics.median(
                 q["top_score"] for q in negatives if q.get("top_score") is not None)
             if any(q.get("top_score") is not None for q in negatives) else None,
@@ -341,7 +348,9 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
               max_per_media: int | None = DEFAULT_MAX_PER_MEDIA,
               progress=None, verify_targets: bool = True,
               expansion: bool = False,
-              expansion_weight: float | None = None) -> dict:
+              expansion_weight: float | None = None,
+              temporal_agg: str | None = None,
+              temporal_window: float | None = None) -> dict:
     from .query import embed_query
 
     validate_queries(queries)
@@ -369,7 +378,9 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
         t1 = time.perf_counter()
         results = index.search(vec, top_k=top_k, spaces=sp, fusion=fusion,
                                weights=weights, dedup=dedup,
-                               max_per_media=max_per_media)
+                               max_per_media=max_per_media,
+                               temporal_agg=temporal_agg,
+                               temporal_window=temporal_window)
         t_search = (time.perf_counter() - t1) * 1000.0
         metrics = evaluate_query(results, q, top_k=top_k, tolerance=tolerance)
         temporal_errors = metrics.pop("temporal_errors")
@@ -386,10 +397,12 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
                     if match_target(r, t, tolerance):
                         matched_v.add(ti)
             video_recall = len(matched_v) / len(video_targets)
+        confidence = assess_confidence(results)
         metrics.update({
             "id": q.get("id"), "split": q.get("split"), "query": q["query"],
             "category": q.get("category"), "negative": bool(q.get("negative")),
             "expansions": expansions,
+            "confidence": confidence["level"],
             "n_video_targets": len(video_targets),
             "video_target_recall": video_recall,
             "embed_ms": t_embed, "search_ms": t_search,
@@ -419,6 +432,9 @@ def run_bench(index, embedder, queries: list[dict], *, split: str = "all",
         "max_per_media": max_per_media,
         "tolerance_s": tolerance, "expansion": expansion,
         "expansion_weight": expansion_weight if expansion else None,
+        "temporal_agg": TEMPORAL_AGG if temporal_agg is None else temporal_agg,
+        "temporal_window": (TEMPORAL_WINDOW if temporal_window is None
+                            else temporal_window),
     }
     return {"config": config, "summary": summary, "queries": per_query}
 
@@ -428,7 +444,8 @@ def format_summary(report: dict) -> str:
     c = report["config"]
     lines = [
         f"split={c['split']} espaces={c['spaces']} fusion={c['fusion']} "
-        f"poids={c['weights']} dedup={c['dedup']} n={s['queries']}",
+        f"poids={c['weights']} dedup={c['dedup']} "
+        f"temporel={c.get('temporal_agg', 'none')} n={s['queries']}",
         f"  R@1={s['R@1']*100:.1f}%  R@5={s['R@5']*100:.1f}%  "
         f"R@10={s['R@10']*100:.1f}%  mAP@10={s['mAP@10']*100:.1f}%",
         f"  doublons@10={s['duplicates@10']*100:.1f}%  "
@@ -456,6 +473,7 @@ def format_summary(report: dict) -> str:
             f"  négatives n={neg['n']}: FP@1={neg['false_positive@1']*100:.0f}% "
             f"FP@5={neg['false_positive@5']*100:.0f}% "
             f"FP@10={neg['false_positive@10']*100:.0f}% "
+            f"signalées basses={neg.get('low_confidence_rate', 0.0)*100:.0f}% "
             f"score max médian={neg['top_score_median']:.3f}"
             if neg.get("top_score_median") is not None else
             f"  négatives n={neg['n']}: FP@10={neg['false_positive@10']*100:.0f}%")

@@ -28,7 +28,7 @@ import os
 import sys
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 
 def detect_browsers_path() -> str | None:
@@ -246,6 +246,33 @@ def run_audit(base_url: str, out_dir: Path) -> dict[str, Any]:
         )
         details["modal_closed"] = closed
         check("modal_escape_restore_focus", not closed["dialog"] and not closed["inert"] and "result-card" in closed["activeClass"], closed)
+
+        # --- Indice de confiance doux (requête négative) ---------------------
+        low_url = base + "/?q=" + quote("une girafe sur un toit enneigé")
+        page.goto(low_url, wait_until="networkidle")
+        page.wait_for_selector(".confidence-banner", timeout=30000)
+        low_confidence = page.evaluate(
+            """() => {
+              const b = document.querySelector('.confidence-banner');
+              return {
+                role: b?.getAttribute('role') || '',
+                title: b?.querySelector('.confidence-title')?.textContent || '',
+                text: b?.innerText || '',
+                visible: !!b && b.getBoundingClientRect().height > 0,
+                cards: document.querySelectorAll('.result-card').length,
+              };
+            }"""
+        )
+        details["low_confidence"] = low_confidence
+        check(
+            "low_confidence_banner",
+            low_confidence["visible"] and low_confidence["role"] == "status" and "ténue" in low_confidence["title"].lower() and low_confidence["cards"] > 0,
+            low_confidence,
+        )
+        contrast_low = page.evaluate(CONTRAST_JS)
+        details["contrast_low_confidence"] = contrast_low
+        check("contrast_low_confidence", contrast_low["badCount"] == 0, contrast_low)
+        page.screenshot(path=str(out_dir / "desktop-low-confidence.png"), full_page=False)
 
         # --- Mouvement réduit ------------------------------------------------
         page.emulate_media(reduced_motion="reduce")

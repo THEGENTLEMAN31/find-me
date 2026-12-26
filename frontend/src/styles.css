@@ -315,6 +315,44 @@ kbd {
 
 /* --- résultats ------------------------------------------------------------ */
 .results-section { padding-top: 28px; }
+.confidence-banner {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  margin: 16px 0 4px;
+  padding: 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--amber) 42%, transparent);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(242, 181, 107, 0.10), rgba(242, 181, 107, 0.035));
+}
+.confidence-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
+  color: var(--amber-bright);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1;
+}
+.confidence-title {
+  margin: 0 0 2px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.confidence-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 86ch;
+}
 .results-top {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
   scroll-margin-top: 92px; flex-wrap: wrap;

@@ -432,3 +432,40 @@ def test_search_is_deterministic_and_case_accent_insensitive(sample_index):
     vec2 = emb.embed_text(["chien"])[0]
     assert np.allclose(vec1, vec2)
     assert sample_index.search(vec1, top_k=5)[0]["score"] > 0
+
+
+def test_temporal_aggregation_attenuates_isolated_video_frame(tmp_path):
+    """Une frame isolée très proche est lissée ; une scène récurrente reste en tête."""
+    idx = Index(tmp_path / "ix")
+    iso = add_media(idx, "videos/isolated.mp4", kind="video", sha="sha-iso",
+                    duration=10.0)
+    add_segment(idx, iso, "frame", "scene", [1, 0, 0, 0], t0=0, t1=0, t_best=0)
+    add_segment(idx, iso, "frame", "scene", [0, 1, 0, 0], t0=1, t1=1, t_best=1)
+    add_segment(idx, iso, "frame", "scene", [0, 1, 0, 0], t0=2, t1=2, t_best=2)
+    idx.complete_media(iso)
+    sus = add_media(idx, "videos/sustained.mp4", kind="video", sha="sha-sus",
+                    duration=40.0)
+    for t in (30.0, 31.0, 32.0):
+        add_segment(idx, sus, "frame", "scene", [0.7, 0.714, 0, 0],
+                    t0=t, t1=t, t_best=t)
+    idx.complete_media(sus)
+    idx.set_meta("schema_version", "3")
+    idx.set_meta("embedding_model", "fake-siglip")
+    idx.commit()
+
+    q = np.array([1, 0, 0, 0], dtype=np.float32)
+    raw = idx.search(q, top_k=5, spaces=("frame",), fusion="max",
+                     temporal_agg="none")
+    smooth = idx.search(q, top_k=5, spaces=("frame",), fusion="max",
+                        temporal_agg="gauss")
+    default = idx.search(q, top_k=5, spaces=("frame",), fusion="max")
+    assert raw[0]["media_path"] == "videos/isolated.mp4"
+    assert abs(raw[0]["score"] - 1.0) < 1e-5
+    assert smooth[0]["media_path"] == "videos/sustained.mp4"
+    assert abs(smooth[0]["score"] - 0.7) < 1e-3
+    iso_smooth = next(r for r in smooth if r["media_path"] == "videos/isolated.mp4")
+    assert iso_smooth["score"] < 0.6  # pic isolé fortement atténué par ses voisins
+    assert default[0]["media_path"] == smooth[0]["media_path"]
+    with pytest.raises(ValueError):
+        idx.search(q, temporal_agg="moyenne")
+    idx.close()

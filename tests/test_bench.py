@@ -10,6 +10,7 @@ from findme.bench import (aggregate, evaluate_query, format_summary,
                           run_bench, temporal_error, validate_queries,
                           write_report)
 from findme.index import Index
+from findme.confidence import assess_confidence
 from tests.conftest import FakeEmbedder, add_media, add_segment
 
 
@@ -185,6 +186,18 @@ def test_aggregate_metrics():
     assert aggregate([]) == {}
 
 
+def test_assess_confidence_levels():
+    assert assess_confidence([]) == {
+        "level": "none", "top_score": None, "threshold": 0.125}
+    low = assess_confidence([{"score": 0.08}, {"score": 0.11}], threshold=0.125)
+    assert low == {"level": "low", "top_score": 0.11, "threshold": 0.125}
+    ok = assess_confidence([{"score": 0.16}, {"score": 0.12}])
+    assert ok["level"] == "normal" and ok["top_score"] == 0.16
+    # le tri demandé (ex. par nom) ne doit pas fausser le meilleur score
+    rev = assess_confidence([{"score": 0.21}, {"score": 0.13}])
+    assert rev["top_score"] == 0.21 and rev["level"] == "normal"
+
+
 def test_parse_weights_and_spaces():
     assert parse_weights(None) is None
     assert parse_weights("object=0.6, context=0.4,frame=1") == {
@@ -216,6 +229,9 @@ def test_run_bench_end_to_end(tmp_path):
     ]
     rep = run_bench(idx, FakeEmbedder(), queries, split="dev", top_k=5)
     assert rep["config"]["split"] == "dev"
+    assert rep["config"]["temporal_agg"] == "gauss"
+    assert rep["queries"][0]["confidence"] in ("normal", "low")
+    assert "low_confidence_rate" in rep["summary"]
     assert rep["summary"]["queries"] == 1
     assert rep["summary"]["R@1"] == 1.0
     assert rep["summary"]["mAP@10"] == 1.0
@@ -230,6 +246,9 @@ def test_run_bench_end_to_end(tmp_path):
     # cible absente de l'index -> erreur explicite
     bad = [{"id": 9, "split": "dev", "query": "x",
             "targets": [{"media": "images/absente.jpg", "t0": None, "t1": None}]}]
+    rep_none = run_bench(idx, FakeEmbedder(), queries, split="dev", top_k=5,
+                         temporal_agg="none")
+    assert rep_none["config"]["temporal_agg"] == "none"
     with pytest.raises(ValueError):
         run_bench(idx, FakeEmbedder(), bad, split="dev")
     with pytest.raises(ValueError):

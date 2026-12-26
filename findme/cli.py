@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .config import (CORPUS_DIR, DEFAULT_MAX_PER_MEDIA, DEFAULT_TOP, INDEX_DIR,
-                     SAMPLE_FPS, __version__)
+                     SAMPLE_FPS, TEMPORAL_WINDOW, __version__)
 from .index import Index, Indexer
 
 
@@ -49,14 +49,17 @@ def cmd_search(args) -> int:
     embedder = Embedder(_device(args.device))
     t0 = __import__("time").time()
     from .bench import resolve_spaces
+    from .confidence import assess_confidence
     from .query import embed_query
     q, expansions = embed_query(embedder, args.query, expansion=not args.no_expand)
     results = index.search(q, top_k=args.top, fusion=args.fusion,
                            spaces=resolve_spaces(args.spaces),
-                           dedup=not args.no_dedup)
+                           dedup=not args.no_dedup,
+                           temporal_agg=args.temporal_agg)
     dt = (__import__("time").time() - t0) * 1000
     if args.json:
         print(json.dumps({"query": args.query, "expansions": expansions,
+                          "confidence": assess_confidence(results),
                           "ms": round(dt, 1), "results": results},
                          indent=2, ensure_ascii=False))
     else:
@@ -92,7 +95,9 @@ def cmd_bench(args) -> int:
         spaces=args.spaces, fusion=args.fusion, weights=weights,
         dedup=not args.no_dedup,
         max_per_media=(args.max_per_media or None),
-        expansion=not args.no_expand)
+        expansion=not args.no_expand,
+        temporal_agg=args.temporal_agg,
+        temporal_window=args.temporal_window)
     report["elapsed_s"] = round(__import__("time").time() - t0, 2)
     lines = [format_summary(report)]
     if not args.summary:
@@ -145,6 +150,8 @@ def build_parser() -> argparse.ArgumentParser:
     se.add_argument("--no-dedup", action="store_true")
     se.add_argument("--no-expand", action="store_true",
                     help="désactive l'expansion locale FR→EN de la requête")
+    se.add_argument("--temporal-agg", choices=["gauss", "none"], default=None,
+                    help="agrégation temporelle des frames vidéo (défaut config)")
     se.add_argument("--json", action="store_true")
     se.set_defaults(func=cmd_search)
 
@@ -163,6 +170,10 @@ def build_parser() -> argparse.ArgumentParser:
                     help="segments maximum par média (0 = illimité)")
     bn.add_argument("--no-expand", action="store_true",
                     help="désactive l'expansion locale FR→EN")
+    bn.add_argument("--temporal-agg", choices=["gauss", "none"], default=None,
+                    help="agrégation temporelle des frames vidéo (défaut config)")
+    bn.add_argument("--temporal-window", type=float, default=None,
+                    help=f"demi-fenêtre temporelle en s (défaut {TEMPORAL_WINDOW})")
     bn.add_argument("--device", choices=["auto", "cuda", "cpu"], default="auto")
     bn.add_argument("--out", default=None, help="écrit le rapport JSON détaillé")
     bn.add_argument("--summary", action="store_true", help="masque le détail par requête")

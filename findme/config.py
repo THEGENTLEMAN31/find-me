@@ -50,3 +50,17 @@ INDEX_SCHEMA_VERSION = 3
 # que float16 pour un impact cosinus mesuré négligeable.
 VECTOR_SCALE = 127.0
 QUERY_EXPANSION_WEIGHT = 0.7  # poids de la variante anglaise quand activée
+
+# Agrégation temporelle des frames vidéo : lissage gaussien sur une fenêtre de
+# ±TEMPORAL_WINDOW secondes (sigma TEMPORAL_SIGMA), appliqué aux scores bruts
+# des frames avant fusion. Atténue les pics isolés d'une seule frame et renforce
+# les scènes présentes sur plusieurs frames voisines ; les images fixes ne sont
+# pas concernées. Mesuré sur dev (R@1 84 -> 88 %, R@5 98 -> 100 %).
+TEMPORAL_AGG = "gauss"       # "gauss" ou "none"
+TEMPORAL_WINDOW = 2.0        # demi-fenêtre en secondes
+TEMPORAL_SIGMA = 1.0         # écart-type gaussien en secondes
+
+# Indice de confiance doux : sous ce score de meilleure correspondance, l'API
+# signale une « correspondance ténue » sans supprimer de résultat. Seuil
+# indicatif observé sur dev (positifs/négatifs), pas une probabilité calibrée.
+LOW_CONFIDENCE_SCORE = 0.125

@@ -56,9 +56,16 @@ export interface SearchCriteria extends SearchFilters {
   q: string;
 }
 
+export interface Confidence {
+  level: 'normal' | 'low' | 'none';
+  top_score: number | null;
+  threshold: number;
+}
+
 export interface SearchResponse {
   query: string;
   expansions: string[];
+  confidence: Confidence;
   total: number;
   count: number;
   ms: number;

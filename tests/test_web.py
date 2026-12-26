@@ -94,6 +94,23 @@ def test_api_stats_payload(web_server):
     assert headers["cache-control"] == "no-store"
 
 
+def test_api_stats_uses_startup_snapshot(web_server, monkeypatch):
+    base, _, _ = web_server
+    # L'instantané est calculé au démarrage : une requête /api/stats ne doit
+    # pas relancer les agrégats SQLite ni bloquer une recherche concurrente.
+    import findme.web as web
+
+    def boom(*args, **kwargs):  # pragma: no cover - ne doit pas être appelé
+        raise AssertionError("_stats_payload ne doit pas être recalculé")
+
+    monkeypatch.setattr(web, "_stats_payload", boom)
+    status, headers, body = _req(base, "GET", "/api/stats")
+    assert status == 200
+    data = _json(body)
+    assert data["media"] == 3
+    assert headers["cache-control"] == "no-store"
+
+
 @pytest.mark.parametrize("qs", [
     "", "?q=", "?q=%20%20",
 ])
@@ -133,6 +150,9 @@ def test_api_search_success_and_filters(web_server):
     assert status == 200
     data = _json(body)
     assert data["query"] == "chien"
+    conf = data["confidence"]
+    assert conf["level"] in ("normal", "low", "none")
+    assert conf["top_score"] is not None and conf["threshold"] == 0.125
     assert data["count"] == len(data["results"]) <= 5
     assert data["total"] >= data["count"] > 0
     assert set(data["timings"]) == {"embed", "search"}
