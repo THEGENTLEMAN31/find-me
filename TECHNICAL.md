@@ -226,12 +226,15 @@ R@1 70 → 80 % et mAP 0,747 → 0,802, `objet_attribut` 90 → 100 %.
 | `test` (n=4, scellé) | 100 % | 100 % | 100 % | 0,112 | non mesuré (rapport antérieur) |
 
 Le moteur ne rejette aucune requête : le top-k est toujours renvoyé. **Indice de
-confiance doux** (`findme/confidence.py`, `LOW_CONFIDENCE_SCORE=0.125`) : si le
-meilleur score renvoyé est strictement sous 0,125, l'API ajoute
+confiance doux** (`findme/confidence.py`, `LOW_CONFIDENCE_SCORE=0.125`) : le meilleur
+score est arrondi à 3 décimales (précision affichée) puis comparé au seuil ; s'il est
+strictement sous 0,125, l'API ajoute
 `confidence={"level":"low","top_score":…,"threshold":0.125}` et l'UI affiche une
-bannière « Correspondance ténue » sans masquer les résultats. Sur `dev` temporel :
-3/4 négatives signalées (scores 0,119–0,123), mais aussi 5/50 positives (10 %, #2,
-#8, #26, #65, #70), soit une bannière affichée sur 10 % des requêtes positives.
+bannière « Correspondance ténue » sans masquer les résultats (le CLI texte affiche le
+même avertissement). Sur `dev` temporel : 3/4 négatives signalées (scores 0,119–0,123),
+mais aussi 5/50 positives (10 % : #2, #8, #26 et #70 trouvées au rang 1, #65 au rang 5),
+soit une bannière affichée sur 10 % des requêtes positives — même lorsque la cible est
+déjà première, car le repère qualifie un score bas et non un échec de recherche.
 `summary.low_confidence_rate` (positives) = 0,1 ; `summary.negatives.low_confidence_rate`
 = 0,75. Le seuil est un repère indicatif (aucun rejet binaire, aucune calibration sur
 `test`), issu de l'observation de la séparation des scores sur `dev` ; piste v3 :
@@ -303,7 +306,7 @@ segments : 6 474 objets + 8 242 frames) :
 
 ### 5.2 Tests et CI
 
-- **83 tests pytest** verts en ~16 s sans GPU ni téléchargement de poids :
+- **85 tests pytest** verts en ~16 s sans GPU ni téléchargement de poids :
   - `tests/test_tracking.py` : IoU, association même label, trous temporels, cuts,
     découpe 30 s, meilleur crop, appariement glouton global ;
   - `tests/test_index.py` : schéma/migration, méta et refus de modèle incompatible,
@@ -314,8 +317,10 @@ segments : 6 474 objets + 8 242 frames) :
     20 entrées variées, déterminisme ;
   - `tests/test_bench.py` : validation, intégrité scellée du benchmark v2 (hashes,
     108 requêtes, 214 cibles, 32 cibles vidéo), correspondance ±2 s, erreur temporelle,
-    doublons, AP multi-cibles, agrégation, indice de confiance (positif/négatif/faible),
-    `run_bench` de bout en bout ;
+    doublons, AP multi-cibles, agrégation, indice de confiance (positif/négatif/faible,
+    arrondi au seuil), `run_bench` de bout en bout ;
+  - `tests/test_cli.py` : avertissement « Correspondance ténue » du rendu texte de
+    `search` (présent si `low`, absent sinon) ;
   - `tests/test_query.py` : normalisation, pliage des accents/élisions, phrases et
     adjectifs, articles anglais protégés, mélange pondéré/désactivation d'expansion ;
   - `tests/test_web.py` : assets Vite hachés, polices auto-hébergées sans URL externe,
@@ -339,10 +344,12 @@ Le serveur `findme/web.py` (stdlib, `ThreadingHTTPServer`, écoute par défaut
   facettes de labels, instantané calculé au démarrage et mis en cache pour ne pas
   bloquer une recherche concurrente), `/api/search`, `/api/frame/<seg_id>`,
   `/crop/<seg_id>`, `/media/<media_id>` ;
-- `/api/search` renvoie `confidence` (`level` = `normal` / `low` / `none`, `top_score`,
-  `threshold=0.125`), calculé sur le meilleur score des résultats renvoyés ;
-  l'interface affiche `.confidence-banner` (`role="status"`, « Correspondance ténue »)
-  quand `level == "low"`, sans masquer le top-k ;
+- `/api/search` renvoie `confidence` (`level` = `normal` / `low` / `none`, `top_score`
+  arrondi à 3 décimales, `threshold=0.125`), calculé sur le meilleur score des
+  résultats renvoyés puis arrondi avant comparaison ; l'interface affiche
+  `.confidence-banner` (`role="status"`, « Correspondance ténue ») quand
+  `level == "low"`, sans masquer le top-k ; le CLI texte affiche le même avertissement
+  et `search --json` expose le même bloc `confidence` que l'API ;
 - `/api/frame/<seg_id>` renvoie le segment demandé, sa frame parente, les dimensions du
   média, le type et toutes les boîtes de la frame avec `selected` pour le segment
   cliqué — base de l'overlay de bounding boxes image/vidéo ;
@@ -372,6 +379,13 @@ de confiance (`role="status"`, « correspondance ténue », contraste), 0 messag
 console, 0 requête hors origine, polices locales chargées. Contrastes : tous les
 textes porteurs de sens ≥ 4,5:1 (table des tokens dans `DESIGN.md`).
 
+Ces scripts Playwright sont des outils de démonstration liés au corpus/index v2 :
+`ui_audit.py` prend la requête positive depuis le premier exemple de la page mais
+utilise la négative de calibration `une girafe sur un toit enneigé` ; les scénarios de
+`capture_screenshots.py` et `make_storyboard.py` emploient des requêtes fixes et des
+liens profonds `seg=…` du corpus v2 scellé. Toute divergence avec l'index échoue aux
+assertions au lieu de produire une capture silencieusement fausse.
+
 Le **storyboard 16:9** du scénario vidéo de 90 s (`docs/VIDEO-SCENARIO.md`) est
 reproductible par `python3 scripts/make_storyboard.py` : captures réelles 1920×900
 prises sur le serveur local puis composition de 9 planches 1920×1080
@@ -387,7 +401,7 @@ embarquées.
 | Latence ≤ 1 s | 87 ms médian à chaud (`dev` temporel) ; ~6,9 s chargement froid ; ~0,4–0,7 s première requête | Le serveur charge le modèle une fois et met les vecteurs en cache ; démarrage à froid signalé |
 | Indexation ≤ 5 min/h | 3,7 min/h (ffmpeg/CUDA) | Dépend de ffmpeg + GPU CUDA ; repli OpenCV plus lent |
 | Test évalué une seule fois | Oui | `test` évalué une fois après gel moteur (`test.json`), **avant** agrégation temporelle et indice de confiance ; non relancé ; `dev` utilisé pour toutes les ablations |
-| Requêtes négatives | FP@10 100 %, scores bas | Pas de rejet binaire ; indice de confiance doux à 0,125 : signale 3/4 négatives `dev` et 5/50 positives (10 %) ; non mesuré sur `test` |
+| Requêtes négatives | FP@10 100 %, scores bas | Pas de rejet binaire ; indice de confiance doux à 0,125 : signale 3/4 négatives `dev` et 5/50 positives (10 %, dont 4 trouvées au rang 1) ; non mesuré sur `test` |
 | Détecteur open-vocab sur `dev` | Non retenu / non mesuré | Téléchargement OWLv2 bloqué (~1,6 Mo en 150 s) ; architecture per-query incompatible avec ≤ 1 s ; Faster R-CNN conservé (D-011) |
 | Storyboard / scénario vidéo | Livrés | `docs/VIDEO-SCENARIO.md`, 9 planches `docs/storyboard/` 1920×1080, `scripts/make_storyboard.py` |
 | Agrégation temporelle multi-frames | Implémentée et mesurée sur `dev` | Lissage gaussien ±2 s σ=1 s avant fusion : `dev` R@1 84→88 %, R@5 98→100 %, mAP 0,871→0,899 ; non validée sur `test` scellé (non relancé) |

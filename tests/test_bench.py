@@ -198,6 +198,14 @@ def test_assess_confidence_levels():
     assert rev["top_score"] == 0.21 and rev["level"] == "normal"
 
 
+def test_assess_confidence_rounds_before_threshold():
+    # 0,1249 s'affiche 0,125 à trois décimales : pas de bannière sous un repère égal.
+    border = assess_confidence([{"score": 0.1249}])
+    assert border == {"level": "normal", "top_score": 0.125, "threshold": 0.125}
+    below = assess_confidence([{"score": 0.1244}])
+    assert below == {"level": "low", "top_score": 0.124, "threshold": 0.125}
+
+
 def test_parse_weights_and_spaces():
     assert parse_weights(None) is None
     assert parse_weights("object=0.6, context=0.4,frame=1") == {

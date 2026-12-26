@@ -427,10 +427,10 @@ compact sans CDN ; `findme/webui/` versionné garde la démo « une commande » 
 auto-hébergées pour garantir la CSP et l'usage hors ligne.
 
 **Mesure.** `npm run build` (tsc + Vite) ~1,3 s ; 9 captures Playwright desktop/mobile
-(`docs/screenshots/01…08`), vérifications : 0 erreur console, 0 requête externe,
-`inert` posé/retiré, focus restauré, `currentTime` vidéo sur `t_best`, overlay SVG
-présent, contraste des tokens ≥ 4,5:1 ; 83 tests pytest dont assets/polices/CSP/
-`/api/frame` ; job CI `frontend`.
+(`docs/screenshots/01…09`, dont la bannière de confiance), vérifications : 0 erreur
+console, 0 requête externe, `inert` posé/retiré, focus restauré, `currentTime` vidéo
+sur `t_best`, overlay SVG présent, contraste des tokens ≥ 4,5:1 ; 85 tests pytest dont
+assets/polices/CSP/`/api/frame` ; job CI `frontend`.
 
 **Sources.** Skills `.opencode/skills/frontend-design` et
 `.opencode/skills/awesome-design` (inspiration, sans cloner de marque) ; WAI-ARIA
@@ -551,12 +551,14 @@ seuil). L'interface ne doit ni inventer ni rejeter à tort.
 4. Calibrer un seuil sur `test` : interdit (test scellé, déjà évalué).
 
 **Choix.** Option 3. `findme/confidence.py` (`assess_confidence`) classe en
-`normal` / `low` / `none` ; `/api/search` expose
+`normal` / `low` / `none` ; le meilleur score est arrondi à 3 décimales (précision
+affichée) avant la comparaison au seuil, pour qu'un score affiché 0,125 ne soit jamais
+classé `low`. `/api/search` et `search --json` exposent
 `confidence={level, top_score, threshold}` ; le frontend affiche
-`.confidence-banner` quand `level == "low"` et ne masque jamais les résultats. La
-valeur 0,125 est un repère indicatif issu de l'observation des scores `dev`
-(temporel : négatives 0,119–0,123 ; 4e négative à 0,144 laissée `normal`), pas un
-rejet ni une probabilité.
+`.confidence-banner` quand `level == "low"` et ne masque jamais les résultats ; le CLI
+texte affiche le même avertissement. La valeur 0,125 est un repère indicatif issu de
+l'observation des scores `dev` (temporel : négatives 0,119–0,123 ; 4e négative à 0,144
+laissée `normal`), pas un rejet ni une probabilité.
 
 **Justification.** Honnêteté fonctionnelle : l'utilisateur voit le top-k et
 l'avertissement simultanément ; l'API reste exploitable par un client (niveau lisible
@@ -565,12 +567,15 @@ inchangé) ; aucun coût perceptible (max de la liste).
 
 **Mesure (`dev` temporel).** Négatives : 3/4 signalées `low` (75 %), contre 0/4 sans
 agrégation temporelle (scores alors 0,134–0,144). Positives : 5/50 signalées `low`
-(10 % : #2, #8, #26, #65, #70) — bannière affichée sur 10 % des requêtes positives,
-compromis assumé pour un avertissement non bloquant. `summary.low_confidence_rate`
+(10 % : #2, #8, #26, #70 trouvées au rang 1, #65 au rang 5) — bannière affichée sur
+10 % des requêtes positives, même lorsque la cible est déjà première, compromis assumé
+pour un repère de score bas et non un échec de recherche. `summary.low_confidence_rate`
 = 0,1 ; `summary.negatives.low_confidence_rate` = 0,75. Le rapport `test.json` est
 antérieur et ne contient pas cette métrique ; il n'a pas été relancé. Tests :
-`tests/test_bench.py`, `tests/test_web.py` ; audit UI : `low_confidence_banner` et
-contraste 23/23 PASS ; capture `docs/screenshots/09-confiance-faible.png`.
+`tests/test_bench.py`, `tests/test_cli.py`, `tests/test_web.py` ; audit UI :
+`low_confidence_banner` et contraste 23/23 PASS ; capture
+`docs/screenshots/09-confiance-faible.png`.
 
 **Sources.** `findme/confidence.py`, `findme/config.py` (`LOW_CONFIDENCE_SCORE`),
-`findme/bench.py`, `findme/web.py`, `frontend/src/App.tsx` ; mesures locales.
+`findme/bench.py`, `findme/web.py`, `findme/cli.py`, `frontend/src/App.tsx` ;
+mesures locales.

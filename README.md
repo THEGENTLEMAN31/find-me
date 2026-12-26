@@ -25,12 +25,14 @@ public (4 Go de VRAM), sans cloud, sans clé API, sans reconnaissance faciale ni
 - **Indice de confiance doux** : sous `LOW_CONFIDENCE_SCORE=0.125`, l'API renvoie
   `confidence.level="low"` et l'interface affiche une bannière « Correspondance
   ténue » sans masquer le top-k (pas de rejet binaire). Sur `dev`, 3/4 requêtes
-  négatives sont signalées, comme 5/50 positives (10 %).
+  négatives sont signalées, comme 5/50 positives (10 %) : #2, #8, #26 et #70 sont
+  pourtant trouvées au rang 1, #65 au rang 5 — le repère signale un score bas, pas
+  un échec de recherche.
 - **Interface React 19 + Vite 7 + TypeScript** compilée dans `findme/webui/` et servie
   par le serveur HTTP Python local : filtres/facettes dans l'URL, overlay de bounding
   boxes sur image et vidéo, lecteur borné au segment, états chargement/erreur/vide,
   clavier et focus trap, CSP `default-src 'self'`, polices libres auto-hébergées.
-- **83 tests pytest**, CI GitHub Actions (tests Python sans GPU + reconstruction du
+- **85 tests pytest**, CI GitHub Actions (tests Python sans GPU + reconstruction du
   bundle frontend), **9 captures Playwright** desktop/mobile dans `docs/screenshots/`
   (dont la bannière de confiance, régénérables par `scripts/capture_screenshots.py`),
   audit visuel/accessibilité (**23 contrôles**) et **storyboard 16:9** +
@@ -86,7 +88,8 @@ seule fois (rapport versionné `benchmark/v2/results/test.json`).
 # Audit visuel/accessibilité de l'interface (serveur lancé, Playwright + Chromium requis)
 python3 scripts/ui_audit.py --base-url http://127.0.0.1:8765 --out-dir out/ui-audit
 
-# Régénérer captures README et storyboard (serveur lancé, corpus et index présents)
+# Régénérer captures README et storyboard (serveur lancé, corpus/index v2 présents ;
+# scénarios, requêtes de démo et liens profonds seg=… liés au corpus v2 scellé)
 python3 scripts/capture_screenshots.py --base-url http://127.0.0.1:8765 --out-dir docs/screenshots
 python3 scripts/make_storyboard.py --base-url http://127.0.0.1:8765 --out-dir docs/storyboard
 ```
@@ -203,10 +206,11 @@ chevaux montés par des cavaliers » (#91). Détail par requête dans
 
 Le moteur ne comporte **pas de rejet binaire** : toute requête renvoie un top-k. Un
 **indice de confiance doux** (`LOW_CONFIDENCE_SCORE=0.125`) signale les recherches dont
-le meilleur score reste bas : 3/4 négatives `dev` (0,119–0,123) et 5/50 positives
-`dev` (10 % : #2, #8, #26, #65, #70) sont signalées ; la 4e négative (0,144) reste
-`normal`. L'interface affiche la bannière sans masquer les résultats, et le split
-`test` n'a pas été réévalué avec ce réglage.
+le meilleur score (arrondi à 3 décimales comme à l'affichage) reste sous le repère :
+3/4 négatives `dev` (0,119–0,123) et 5/50 positives `dev` (10 % : #2, #8, #26, #70
+trouvées au rang 1, #65 au rang 5) sont signalées ; la 4e négative (0,144) reste
+`normal`. L'interface affiche la bannière sans masquer les résultats, le CLI texte
+affiche le même avertissement, et le split `test` n'a pas été réévalué avec ce réglage.
 
 ### Ablations mesurées sur `dev` uniquement
 
@@ -250,7 +254,7 @@ le meilleur score reste bas : 3/4 négatives `dev` (0,119–0,123) et 5/50 posit
 | Démarrage à froid | — | ~6,9 s (imports + chargement SigLIP 2) | information |
 | Déterminisme | même ordre | tri `(-score, seg_id)`, testé | ✅ |
 | Robustesse | 20 entrées variées | 16 images + 4 vidéos synthétiques, 0 erreur | ✅ |
-| Tests / CI | verts, sans GPU | **83 tests** pytest + job frontend (Node 22, `npm ci`, build vérifié) | ✅ |
+| Tests / CI | verts, sans GPU | **85 tests** pytest + job frontend (Node 22, `npm ci`, build vérifié) | ✅ |
 | 100 % local | aucune requête réseau | serveur/CLI sans appel externe ; 0 requête externe au navigateur (Playwright) | ✅ |
 
 ## Architecture
@@ -275,7 +279,8 @@ requête FR/EN ─► expansion locale FR→EN ─► SigLIP 2 ─► fusion con
   gaussienne des scores vidéo** (noyaux précalculés et mis en cache), dédoublonnage,
   diversification `max_per_media`.
 - `findme/confidence.py` : indice de confiance doux `normal`/`low`/`none`
-  (`LOW_CONFIDENCE_SCORE=0.125`), exposé par `/api/search`.
+  (`LOW_CONFIDENCE_SCORE=0.125`, score arrondi à 3 décimales avant comparaison),
+  exposé par `/api/search`, `search --json` et l'avertissement texte du CLI.
 - `findme/query.py` : normalisation française, lexique local d'expansion FR→EN,
   embedding de requête avec mélange pondéré.
 - `findme/detect.py`, `findme/embed.py`, `findme/tracking.py` : détecteur, SigLIP 2,
@@ -292,12 +297,12 @@ requête FR/EN ─► expansion locale FR→EN ─► SigLIP 2 ─► fusion con
 - `scripts/` : `demo.sh`, `fetch_corpus.py`, `make_credits.py`, `bench_clip.py`,
   `ui_audit.py` (audit Playwright visuel/accessibilité, 23 contrôles),
   `capture_screenshots.py` (captures 01–09), `make_storyboard.py` (9 planches 16:9).
-- `tests/` : 83 tests pytest (sans GPU ni poids).
+- `tests/` : 85 tests pytest (sans GPU ni poids).
 
 ## Tests et CI
 
 ```bash
-./.venv/bin/python -m pytest -q   # 83 tests, ~16 s
+./.venv/bin/python -m pytest -q   # 85 tests, ~16 s
 ```
 
 Les tests utilisent un faux embedder/détecteur et des vidéos synthétiques : aucun GPU
@@ -323,8 +328,9 @@ variées.
   restent fragiles.
 - **Négatives** : pas de rejet binaire → 100 % de faux positifs@10 sur les 4 négatives
   `dev`, même si les scores maximaux sont bas (0,119–0,144). L'indice doux à 0,125 en
-  signale 3/4, au prix de 5/50 positives (10 %) signalées à tort ; sa calibration sur
-  `test` n'a pas été mesurée. Un seuil/marge plus fin est une piste v3.
+  signale 3/4, au prix de 5/50 positives (10 %) signalées à tort (dont 4 trouvées au
+  rang 1) ; sa calibration sur `test` n'a pas été mesurée. Un seuil/marge plus fin est
+  une piste v3.
 - **Détecteur open-vocab** : non retenu à ce stade. Faster R-CNN MobileNetV3 320 est
   conservé (COCO, 20 détections/frame). L'étude séparée d'un détecteur open-vocab
   (OWLv2/OWL-ViT) sur `dev` a été bloquée par le téléchargement des poids

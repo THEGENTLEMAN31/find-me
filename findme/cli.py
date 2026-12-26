@@ -42,6 +42,26 @@ def cmd_index(args) -> int:
     return 0
 
 
+def format_search_text(query: str, results: list[dict], dt_ms: float,
+                       confidence: dict) -> str:
+    """Rendu texte de la commande ``search`` (avertissement de confiance inclus)."""
+    lines = [f"{len(results)} résultats en {dt_ms:.0f} ms pour « {query} »"]
+    if confidence.get("level") == "low":
+        lines.append(
+            "⚠ Correspondance ténue : meilleur score "
+            f"{confidence['top_score']:.3f} sous le repère "
+            f"{confidence['threshold']:.3f} (résultats affichés).")
+    for i, r in enumerate(results, 1):
+        ts = ""
+        if r["t_start"] is not None and r["t_start"] >= 0:
+            ts = (f" [{r['t_start']:.1f}s → {r['t_end']:.1f}s]"
+                  if r["t_end"] != r["t_start"] else f" [{r['t_start']:.1f}s]")
+        lines.append(
+            f"{i:2d}. {r['score']:.3f}  {r['label']:12s} "
+            f"{r['media_path']}{ts}")
+    return "\n".join(lines)
+
+
 def cmd_search(args) -> int:
     from .embed import Embedder
 
@@ -57,18 +77,14 @@ def cmd_search(args) -> int:
                            dedup=not args.no_dedup,
                            temporal_agg=args.temporal_agg)
     dt = (__import__("time").time() - t0) * 1000
+    confidence = assess_confidence(results)
     if args.json:
         print(json.dumps({"query": args.query, "expansions": expansions,
-                          "confidence": assess_confidence(results),
+                          "confidence": confidence,
                           "ms": round(dt, 1), "results": results},
                          indent=2, ensure_ascii=False))
     else:
-        print(f"{len(results)} résultats en {dt:.0f} ms pour « {args.query} »")
-        for i, r in enumerate(results, 1):
-            ts = ""
-            if r["t_start"] is not None and r["t_start"] >= 0:
-                ts = f" [{r['t_start']:.1f}s → {r['t_end']:.1f}s]" if r["t_end"] != r["t_start"] else f" [{r['t_start']:.1f}s]"
-            print(f"{i:2d}. {r['score']:.3f}  {r['label']:12s} {r['media_path']}{ts}")
+        print(format_search_text(args.query, results, dt, confidence))
     index.close()
     return 0
 

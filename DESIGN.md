@@ -137,12 +137,13 @@ tronqué, type et instant. L'image a un repli textuel si elle échoue.
 - **Vide** : panneau centré, titre avec la requête, conseil adapté (filtres actifs ou
   reformulation), actions « Effacer les filtres » / exemple.
 - **Erreur** : panneau distinct en rouge, message serveur, bouton « Réessayer ».
-- **Confiance faible** : quand le meilleur score d'une recherche reste sous le repère
-  indicatif (`confidence.level == "low"`, seuil 0,125 côté API), une bannière
-  `.confidence-banner` (`role="status"`) s'affiche entre la barre de recherche et la
-  grille : pastille « ≈ », titre « Correspondance ténue », texte avec le score et le
-  repère. Elle **ne masque aucun résultat** et n'apparaît pas pour une recherche vide
-  ou en erreur. Voir `docs/screenshots/09-confiance-faible.png`.
+- **Confiance faible** : quand le meilleur score d'une recherche, arrondi à 3 décimales
+  comme à l'affichage, reste sous le repère indicatif (`confidence.level == "low"`,
+  seuil 0,125 côté API), une bannière `.confidence-banner` (`role="status"`) s'affiche
+  entre la barre de recherche et la grille : pastille « ≈ », titre « Correspondance
+  ténue », texte avec le score et le repère. Elle **ne masque aucun résultat** et
+  n'apparaît pas pour une recherche vide ou en erreur. Voir
+  `docs/screenshots/09-confiance-faible.png`.
 - **Toast** : confirmation de copie ou d'échec, `role="status"`, disparition 3,2 s.
 
 ## 6. Mouvement

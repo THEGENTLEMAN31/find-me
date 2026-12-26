@@ -17,6 +17,11 @@ Usage :
 
 Sortie : 01-titre.png … 09-fermeture.png (1920×1080), à mettre en regard du
 scénario détaillé dans `docs/VIDEO-SCENARIO.md`.
+
+Scénario lié au corpus/index v2 scellé : requêtes de démonstration, photos et
+liens profonds `seg=…` (train 0:20 = segment 3589, parapluie/chat = segment
+1933, négative de calibration) sont des constantes du corpus v2 ; relancer avec
+un index différent exige d'adapter ces constantes ou échouera aux attentes.
 """
 
 from __future__ import annotations
@@ -37,13 +42,6 @@ PHOTOS = {
     "flowers": ROOT / "corpus" / "images"
     / "210_flowers_228-parades-de-flors-a-la-rambla-d-egara-terrass.jpg",
 }
-PHOTO_SEGS = {"tram": 1859, "umbrella": 1933, "flowers": 210, "video": 3589}
-
-QUERY_TRAIN = "un train qui traverse un passage à niveau"
-QUERY_UMBRELLA = "un parapluie rouge avec un chat tigré dessous"
-QUERY_NEG = "une girafe sur un toit enneigé"
-
-
 def detect_browsers_path() -> str | None:
     env = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
     if env:

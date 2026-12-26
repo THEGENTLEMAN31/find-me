@@ -7,7 +7,9 @@ index construit, et Playwright Python avec Chromium disponibles côté système.
 Usage :
     python3 scripts/ui_audit.py --base-url http://127.0.0.1:8765
 
-Ce script vérifie, sans dépendance à une marque ou à une requête codée en dur :
+Ce script vérifie, sans dépendance à une marque (la requête positive vient du
+premier exemple de la page ; la requête négative de calibration
+`une girafe sur un toit enneigé` est une constante du corpus v2 scellé) :
   - chargement des polices locales, 0 erreur console, 0 requête hors origine ;
   - clavier : raccourci `/`, recherche Entrée, ouverture de la visionneuse,
     piège de focus (Tab / Maj+Tab), Échap + restauration du focus, flèches ←/→ ;

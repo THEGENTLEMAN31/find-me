@@ -177,11 +177,11 @@ Toutes les innovations sont évaluées sur `dev` uniquement, puis validées une 
 | 2. Corpus v2 | ✅ | 503 images + 78 vidéos, 1 303,4 Mo, 2,085 h, manifeste SHA-256, `docs/CREDITS.*` |
 | 3. Benchmark v2 scellé | ✅ | 100 positives (50/50) + 8 négatives, 214 cibles, `SEALED.json` vérifié par test |
 | 4. Baseline v2 `dev` | ✅ | `benchmark/v2/results/dev-noexpand.json` (R@1 64 %, mAP 0,716) |
-| 5. Améliorations mesurées | ✅ | Expansion FR→EN (poids 0,7), diversification 1/média et **agrégation temporelle gaussienne** (±2 s, σ = 1 s) : `dev` R@1 **88 %**, R@5 **100 %**, R@10 **100 %**, mAP **0,899**, 87 ms ; index int8 + vignettes → 27 Mo/h vidéo ; **indice de confiance doux** (0,125) : 3/4 négatives et 10 % de positives signalées (D-012, D-013). **Non fait** : ré-ranker local, rejet binaire des négatives |
+| 5. Améliorations mesurées | ✅ | Expansion FR→EN (poids 0,7), diversification 1/média et **agrégation temporelle gaussienne** (±2 s, σ = 1 s) : `dev` R@1 **88 %**, R@5 **100 %**, R@10 **100 %**, mAP **0,899**, 87 ms ; index int8 + vignettes → 27 Mo/h vidéo ; **indice de confiance doux** (0,125) : 3/4 négatives et 10 % de positives signalées, dont 4 positives trouvées au rang 1 (D-012, D-013). **Non fait** : ré-ranker local, rejet binaire des négatives |
 | 6. Détecteur open-vocab séparé | ⏸️ reporté | Poids OWLv2 non téléchargeables dans l'environnement ; architecture per-query incompatible ≤ 1 s ; Faster R-CNN conservé (D-011) |
 | 7. Évaluation `test` unique | ✅ | `benchmark/v2/results/test.json` : R@1 64 %, R@5 92 %, R@10 96 %, mAP 0,691, doublons 0 % ; 2 requêtes sans hit@10 ; 8 négatives FP@10 100 % documentées |
 | 8. Frontend React + design | ✅ | `frontend/` (React 19 + Vite 7 + TS), bundle `findme/webui/`, overlay bbox image/vidéo, bannière de confiance, 9 captures Playwright desktop/mobile, audit 23 contrôles, 0 requête externe |
-| 9. Tests, CI, docs | ✅ | 83 tests pytest, CI 2 jobs (Python + build frontend vérifié), README/TECHNICAL/DECISIONS/CREDITS/FONTS à jour ; commit + push `main` |
+| 9. Tests, CI, docs | ✅ | 85 tests pytest, CI 2 jobs (Python + build frontend vérifié), README/TECHNICAL/DECISIONS/CREDITS/FONTS à jour ; commit + push `main` |
 | 10. Scénario et storyboard vidéo | ✅ | `docs/VIDEO-SCENARIO.md` (90 s, variantes 30 s / 9:16), 9 planches 1920×1080 `docs/storyboard/`, `scripts/make_storyboard.py` |
 
 Contraintes v2 respectées : 100 % local à l'exécution, aucune clé API, pas de RAG ni de

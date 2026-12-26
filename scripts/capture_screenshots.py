@@ -12,6 +12,11 @@ Produit les captures 01…09 utilisées par le README et DESIGN.md. Le script
 échoue si une requête quitte l'origine locale, si la console signale une erreur
 ou si les invariants clés (focus, inert, lecteur vidéo, bannière de confiance)
 ne sont plus vérifiés.
+
+Scénario lié au corpus/index v2 scellé : les requêtes d'exemple, la négative de
+calibration (`une girafe sur un toit enneigé`) et le lien profond vidéo
+(`seg=3589`, train 0:20) sont des constantes de démonstration ; toute divergence
+d'index fait échouer les assertions plutôt que de produire une capture fausse.
 """
 
 from __future__ import annotations
